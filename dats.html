@@ -1,0 +1,1496 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DAT Operators — TouchDesigner Довідник</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+  <div class="sb-header">
+    <div class="sb-logo">TD Довідник</div>
+    <div class="sb-title">DAT Operators</div>
+  </div>
+  <nav class="sb-nav">
+    <div class="sb-section">Розділи</div>
+    <a class="sb-link" href="index.html"><span class="sb-dot d-acc"></span>Головна</a>
+    <a class="sb-link sb-top" href="tops.html"><span class="sb-dot d-top"></span>TOP Operators</a>
+    <a class="sb-link sb-chop" href="chops.html"><span class="sb-dot d-chop"></span>CHOP Operators</a>
+    <a class="sb-link sb-sop" href="sops.html"><span class="sb-dot d-sop"></span>SOP Operators</a>
+    <a class="sb-link sb-dat active" href="dats.html"><span class="sb-dot d-dat"></span>DAT Operators</a>
+    <a class="sb-link sb-mat" href="mats.html"><span class="sb-dot d-mat"></span>MAT Operators</a>
+    <a class="sb-link sb-comp" href="comps.html"><span class="sb-dot d-comp"></span>COMP Operators</a>
+    <div class="sb-divider"></div>
+    <div class="sb-section" style="color:var(--dat-col)">Генератори</div>
+    <a class="sb-link sb-dat" href="#text-dat"><span class="sb-dot d-dat"></span>Text DAT</a>
+    <a class="sb-link sb-dat" href="#table-dat"><span class="sb-dot d-dat"></span>Table DAT</a>
+    <a class="sb-link sb-dat" href="#script-dat"><span class="sb-dot d-dat"></span>Script DAT</a>
+    <a class="sb-link sb-dat" href="#constant-dat"><span class="sb-dot d-dat"></span>Constant DAT</a>
+    <div class="sb-section" style="color:var(--dat-col)">Мережа</div>
+    <a class="sb-link sb-dat" href="#oscin-dat"><span class="sb-dot d-dat"></span>OSC In DAT</a>
+    <a class="sb-link sb-dat" href="#oscout-dat"><span class="sb-dot d-dat"></span>OSC Out DAT</a>
+    <a class="sb-link sb-dat" href="#tcpip-dat"><span class="sb-dot d-dat"></span>TCP/IP DAT</a>
+    <a class="sb-link sb-dat" href="#udpin-dat"><span class="sb-dot d-dat"></span>UDP In DAT</a>
+    <a class="sb-link sb-dat" href="#udpout-dat"><span class="sb-dot d-dat"></span>UDP Out DAT</a>
+    <a class="sb-link sb-dat" href="#serial-dat"><span class="sb-dot d-dat"></span>Serial DAT</a>
+    <a class="sb-link sb-dat" href="#webclient-dat"><span class="sb-dot d-dat"></span>Web Client DAT</a>
+    <a class="sb-link sb-dat" href="#webserver-dat"><span class="sb-dot d-dat"></span>Web Server DAT</a>
+    <a class="sb-link sb-dat" href="#websocket-dat"><span class="sb-dot d-dat"></span>WebSocket DAT</a>
+    <a class="sb-link sb-dat" href="#mqtt-dat"><span class="sb-dot d-dat"></span>MQTT Client DAT</a>
+    <div class="sb-section" style="color:var(--dat-col)">Обробка</div>
+    <a class="sb-link sb-dat" href="#convert-dat"><span class="sb-dot d-dat"></span>Convert DAT</a>
+    <a class="sb-link sb-dat" href="#select-dat"><span class="sb-dot d-dat"></span>Select DAT</a>
+    <a class="sb-link sb-dat" href="#merge-dat"><span class="sb-dot d-dat"></span>Merge DAT</a>
+    <a class="sb-link sb-dat" href="#sort-dat"><span class="sb-dot d-dat"></span>Sort DAT</a>
+    <a class="sb-link sb-dat" href="#substitute-dat"><span class="sb-dot d-dat"></span>Substitute DAT</a>
+    <a class="sb-link sb-dat" href="#evaluate-dat"><span class="sb-dot d-dat"></span>Evaluate DAT</a>
+    <a class="sb-link sb-dat" href="#info-dat"><span class="sb-dot d-dat"></span>Info DAT</a>
+    <a class="sb-link sb-dat" href="#inspect-dat"><span class="sb-dot d-dat"></span>Inspect DAT</a>
+    <div class="sb-section" style="color:var(--dat-col)">Виконання / Events</div>
+    <a class="sb-link sb-dat" href="#chopexecute-dat"><span class="sb-dot d-dat"></span>CHOP Execute DAT</a>
+    <a class="sb-link sb-dat" href="#datexecute-dat"><span class="sb-dot d-dat"></span>DAT Execute DAT</a>
+    <a class="sb-link sb-dat" href="#opexecute-dat"><span class="sb-dot d-dat"></span>OP Execute DAT</a>
+    <a class="sb-link sb-dat" href="#paramexecute-dat"><span class="sb-dot d-dat"></span>Parameter Execute DAT</a>
+    <a class="sb-link sb-dat" href="#keyboardin-dat"><span class="sb-dot d-dat"></span>Keyboard In DAT</a>
+    <a class="sb-link sb-dat" href="#touchin-dat"><span class="sb-dot d-dat"></span>Touch In DAT</a>
+    <a class="sb-link sb-dat" href="#touchout-dat"><span class="sb-dot d-dat"></span>Touch Out DAT</a>
+  </nav>
+</aside>
+<main class="main">
+  <div class="qnav">
+    <a class="qn qn-top" href="tops.html">TOP</a>
+    <a class="qn qn-chop" href="chops.html">CHOP</a>
+    <a class="qn qn-sop" href="sops.html">SOP</a>
+    <a class="qn qn-dat" href="dats.html">DAT</a>
+    <a class="qn qn-mat" href="mats.html">MAT</a>
+    <a class="qn qn-comp" href="comps.html">COMP</a>
+  </div>
+
+  <div class="page-header">
+    <div class="ph-tag" style="color:var(--dat-col)">04 · Data Operators</div>
+    <h1 class="ph-h1" style="color:var(--dat-col)">DAT Operators</h1>
+    <p class="ph-desc">Data Operators (DAT) — оператори даних та тексту. Таблиці, JSON, Python-скрипти, мережеві протоколи (OSC/UDP/TCP/WebSocket/MQTT/HTTP) та system events. Основний інструмент для управління, автоматизації та інтеграції зовнішніх систем.</p>
+    <div class="ph-meta">
+      <span class="ph-badge" style="background:rgba(184,124,212,0.15);color:var(--dat-col);border:1px solid rgba(184,124,212,0.3);">~28 операторів</span>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════ ГЕНЕРАТОРИ -->
+  <div class="cat-header">
+    <h2 class="cat-h2" style="color:var(--dat-col)">Генератори</h2>
+    <p class="cat-desc">Базові DAT для створення тексту, таблиць та виконання Python-скриптів. Присутні майже в кожному патчі TouchDesigner.</p>
+  </div>
+  <div class="ops-wrap">
+
+    <!-- Text DAT ─────────────────────────────────────────── -->
+    <div class="op" id="text-dat">
+      <a class="back" href="#text-dat">↑ Text DAT</a>
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(184,124,212,0.15);color:var(--dat-col);border:1px solid rgba(184,124,212,0.3);">DAT</span>
+        <div class="op-tb">
+          <div class="op-h3">Text DAT</div>
+          <div class="op-sub">textDAT · генератор · текстовий редактор</div>
+        </div>
+      </div>
+      <div class="io">
+        <div class="io-i"><span class="io-dot" style="background:var(--dat-col)"></span>вхід: немає</div>
+        <div class="io-i"><span class="io-dot" style="background:var(--dat-col)"></span>вихід: текст / таблиця</div>
+      </div>
+      <div class="cols">
+        <div class="block">
+          <div class="block-lbl">Опис</div>
+          <p>Вбудований текстовий редактор з підтримкою синтаксису. Може містити Python-код, GLSL-шейдер, JSON, CSV, HTML або будь-який довільний текст. Найчастіше використовувана DAT — майже в кожному патчі.</p>
+          <br>
+          <p>При підключенні до Script DAT або GLSL TOP вміст виступає як вихідний код. Viewer Active дозволяє редагувати текст безпосередньо у вьюпорті.</p>
+        </div>
+        <div class="block">
+          <div class="block-lbl">Поради</div>
+          <ul>
+            <li>Для Python: підключіть до Script DAT — Text DAT стає файлом коду.</li>
+            <li>JSON і CSV можна передати в Convert DAT для автоматичного парсингу.</li>
+            <li>Натисніть <code>E</code> у вьюпорті або ввімкніть Viewer Active для редагування на льоту.</li>
+            <li>Великий текст краще зберігати в зовнішньому файлі та читати через File параметр.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-lbl">Параметри</div>
+        <table class="pt">
+          <thead><tr><th>Параметр</th><th>Тип / Значення</th><th>Опис</th></tr></thead>
+          <tbody>
+            <tr><td>Mode</td><td>Read / Write</td><td>Read — тільки читання, Write — редагування у вьюпорті.</td></tr>
+            <tr><td>Viewer Active</td><td>toggle</td><td>Активує редактор тексту безпосередньо на ноді.</td></tr>
+            <tr><td>File</td><td>path</td><td>Шлях до зовнішнього файлу для читання або запису.</td></tr>
+            <tr><td>Sync to File</td><td>toggle</td><td>Автоматично синхронізує вміст із зовнішнім файлом.</td></tr>
+            <tr><td>Language</td><td>Plain / Python / GLSL / JSON</td><td>Підсвічування синтаксису у вьюпорті.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="block">
+        <div class="block-lbl">Приклад: Text DAT як Python-модуль</div>
+        <div class="net">
+          <div class="nr"><span class="nn nn-dat">text1 (Text DAT)</span><span class="na"> → </span><span class="nn nn-dat">script1 (Script DAT)</span><span class="nl">· вміст text1 = Python-код</span></div>
+          <div class="nr"><span class="nn nn-dat">script1</span><span class="na"> → </span><span class="nn nn-top">render1 (Render TOP)</span><span class="nl">· script генерує список об'єктів</span></div>
+        </div>
+        <pre># Вміст Text DAT — просто текст, який зчитується іншими операторами
+# Наприклад, JSON-конфігурація:
+{
+  "scenes": ["scene_a", "scene_b"],
+  "bpm": 120,
+  "resolution": [1920, 1080]
+}</pre>
+      </div>
+      <div class="tags">
+        <span class="tag">генератор</span>
+        <span class="tag">текст</span>
+        <span class="tag">python</span>
+        <span class="tag">json</span>
+        <span class="tag">glsl</span>
+        <span class="tag">csv</span>
+      </div>
+      <a class="doclink" href="https://docs.derivative.ca/Text_DAT" target="_blank">docs.derivative.ca/Text_DAT ↗</a>
+    </div>
+
+    <!-- Table DAT ────────────────────────────────────────── -->
+    <div class="op" id="table-dat">
+      <a class="back" href="#table-dat">↑ Table DAT</a>
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(184,124,212,0.15);color:var(--dat-col);border:1px solid rgba(184,124,212,0.3);">DAT</span>
+        <div class="op-tb">
+          <div class="op-h3">Table DAT</div>
+          <div class="op-sub">tableDAT · генератор · редактор таблиць</div>
+        </div>
+      </div>
+      <div class="io">
+        <div class="io-i"><span class="io-dot" style="background:var(--dat-col)"></span>вхід: немає</div>
+        <div class="io-i"><span class="io-dot" style="background:var(--dat-col)"></span>вихід: таблиця (рядки × стовпці)</div>
+      </div>
+      <div class="cols">
+        <div class="block">
+          <div class="block-lbl">Опис</div>
+          <p>Вбудований редактор таблиць — аналог CSV-файлу всередині TD. Кожна комірка може містити рядок або число. Доступ через Python: <code>op('table1')[0, 'name']</code> або <code>op('table1')[row, col]</code>.</p>
+          <br>
+          <p>Широко використовується для зберігання конфігурацій, маппінгу пристроїв, списків сцен, параметрів анімації та будь-яких структурованих даних.</p>
+        </div>
+        <div class="block">
+          <div class="block-lbl">Поради</div>
+          <ul>
+            <li>Перший рядок зазвичай — заголовки стовпців (доступ за назвою).</li>
+            <li><code>op('t').numRows</code> / <code>op('t').numCols</code> — кількість рядків/стовпців.</li>
+            <li>Для динамічного наповнення через Python: <code>op('t').appendRow([val1, val2])</code>.</li>
+            <li>CSV-файл можна відкрити прямо в Table DAT через параметр File.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-lbl">Параметри</div>
+        <table class="pt">
+          <thead><tr><th>Параметр</th><th>Тип / Значення</th><th>Опис</th></tr></thead>
+          <tbody>
+            <tr><td>Rows</td><td>int</td><td>Кількість рядків у таблиці.</td></tr>
+            <tr><td>Cols</td><td>int</td><td>Кількість стовпців у таблиці.</td></tr>
+            <tr><td>Cell Width</td><td>int (пікс.)</td><td>Ширина комірки у вьюпорті.</td></tr>
+            <tr><td>File</td><td>path</td><td>Шлях до CSV-файлу для читання.</td></tr>
+            <tr><td>Reload File</td><td>pulse</td><td>Перезавантажує дані з файлу.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="block">
+        <div class="block-lbl">Python API — основні операції</div>
+        <pre># Читання
+t = op('table1')
+val = t[0, 'color']          # за рядком та назвою стовпця
+val2 = t[2, 1]               # за індексом рядка та стовпця
+rows = t.numRows             # кількість рядків
+
+# Запис
+t[1, 'name'] = 'scene_B'
+
+# Додавання рядка
+t.appendRow(['scene_C', 0.5, 255])
+
+# Очищення таблиці
+t.clear(keepFirstRow=True)   # залишити заголовки
+
+# Ітерація
+for row in range(1, t.numRows):
+    print(t[row, 'name'], t[row, 'value'])</pre>
+        <div class="net">
+          <div class="nr"><span class="nn nn-dat">table1 (Table DAT)</span><span class="na"> → </span><span class="nn nn-chop">chop_exec (CHOP Execute DAT)</span><span class="nl">· маппінг CC→параметр</span></div>
+        </div>
+      </div>
+      <div class="tags">
+        <span class="tag">генератор</span>
+        <span class="tag">таблиця</span>
+        <span class="tag">csv</span>
+        <span class="tag">конфігурація</span>
+        <span class="tag">python</span>
+      </div>
+      <a class="doclink" href="https://docs.derivative.ca/Table_DAT" target="_blank">docs.derivative.ca/Table_DAT ↗</a>
+    </div>
+
+    <!-- Script DAT ───────────────────────────────────────── -->
+    <div class="op" id="script-dat">
+      <a class="back" href="#script-dat">↑ Script DAT</a>
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(184,124,212,0.15);color:var(--dat-col);border:1px solid rgba(184,124,212,0.3);">DAT</span>
+        <div class="op-tb">
+          <div class="op-h3">Script DAT</div>
+          <div class="op-sub">scriptDAT · генератор · Python-виконання</div>
+        </div>
+      </div>
+      <div class="io">
+        <div class="io-i"><span class="io-dot" style="background:var(--dat-col)"></span>вхід 0: Text DAT зі скриптом</div>
+        <div class="io-i"><span class="io-dot" style="background:var(--dat-col)"></span>вихід: динамічна таблиця / текст</div>
+      </div>
+      <div class="cols">
+        <div class="block">
+          <div class="block-lbl">Опис</div>
+          <p>Python-скрипт, що виконується при кожному cook. Дозволяє програмно генерувати вміст DAT: таблиці, текст, JSON. Основний інструмент для динамічного контенту.</p>
+          <br>
+          <p>Скрипт зазвичай зберігається у підключеному Text DAT. Функція <code>cook(dat)</code> — основна точка входу, виконується кожного разу, коли DAT потрібно оновити.</p>
+        </div>
+        <div class="block">
+          <div class="block-lbl">Поради</div>
+          <ul>
+            <li>Використовуйте <code>scriptOp.clear()</code> на початку <code>cook()</code> щоразу, якщо генеруєте таблицю з нуля.</li>
+            <li><code>onTableChange</code> / <code>onRowChange</code> — реагують на зміни вхідного DAT.</li>
+            <li>Не зловживайте важкими операціями всередині <code>cook()</code> — це сповільнює FPS.</li>
+            <li>Для налагодження: <code>print()</code> виводить у Textport TD.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-lbl">Параметри</div>
+        <table class="pt">
+          <thead><tr><th>Параметр</th><th>Тип / Значення</th><th>Опис</th></tr></thead>
+          <tbody>
+            <tr><td>DAT</td><td>DAT path</td><td>Посилання на Text DAT з Python-кодом (альтернатива вбудованому редактору).</td></tr>
+            <tr><td>Edit DAT</td><td>button</td><td>Відкриває вбудований редактор Script DAT.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="block">
+        <div class="block-lbl">Python — функції зворотного виклику</div>
+        <pre># cook(dat) — виконується при кожному cook
+def cook(dat):
+    dat.clear()
+    # Генеруємо таблицю зі списком сцен
+    dat.appendRow(['name', 'duration', 'active'])
+    scenes = [('intro', 10, 1), ('main', 60, 1), ('outro', 5, 0)]
+    for s in scenes:
+        dat.appendRow(list(s))
+
+# onTableChange(dat) — спрацьовує при зміні вхідного DAT (вхід 0)
+def onTableChange(dat):
+    print('Вхідна таблиця змінилась:', dat.numRows, 'рядків')
+
+# onRowChange(dat, row) — зміна конкретного рядка
+def onRowChange(dat, row):
+    print('Змінився рядок:', row)</pre>
+        <div class="net">
+          <div class="nr"><span class="nn nn-dat">text_code (Text DAT)</span><span class="na"> → </span><span class="nn nn-dat">script1 (Script DAT)</span><span class="nl">· script = код</span></div>
+          <div class="nr"><span class="nn nn-dat">script1</span><span class="na"> → </span><span class="nn nn-dat">select1 (Select DAT)</span><span class="nl">· фільтрація результату</span></div>
+        </div>
+      </div>
+      <div class="tags">
+        <span class="tag">генератор</span>
+        <span class="tag">python</span>
+        <span class="tag">скрипт</span>
+        <span class="tag">cook</span>
+        <span class="tag">динамічний</span>
+      </div>
+      <a class="doclink" href="https://docs.derivative.ca/Script_DAT" target="_blank">docs.derivative.ca/Script_DAT ↗</a>
+    </div>
+
+    <!-- Constant DAT ─────────────────────────────────────── -->
+    <div class="op op-compact" id="constant-dat">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(184,124,212,0.15);color:var(--dat-col);border:1px solid rgba(184,124,212,0.3);">DAT</span>
+        <div class="op-tb">
+          <div class="op-h3">Constant DAT</div>
+          <div class="op-sub">constantDAT · генератор · незмінний текст</div>
+        </div>
+      </div>
+      <div class="cols">
+        <div class="block">
+          <div class="block-lbl">Опис</div>
+          <p>Зберігає незмінний текстовий рядок. Корисний для зберігання URL, ключів API, шаблонів рядків, фіксованих конфігурацій. Легший за Text DAT — без редактора.</p>
+        </div>
+        <div class="block">
+          <div class="block-lbl">Параметри</div>
+          <table class="pt">
+            <thead><tr><th>Параметр</th><th>Опис</th></tr></thead>
+            <tbody>
+              <tr><td>Text</td><td>Рядок тексту — вміст оператора.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="tags"><span class="tag">генератор</span><span class="tag">текст</span><span class="tag">константа</span></div>
+      <a class="doclink" href="https://docs.derivative.ca/Constant_DAT" target="_blank">docs.derivative.ca/Constant_DAT ↗</a>
+    </div>
+
+  </div><!-- /ops-wrap генератори -->
+
+  <!-- ═══════════════════════════════════════════════════════ МЕРЕЖА -->
+  <div class="cat-header">
+    <h2 class="cat-h2" style="color:var(--dat-col)">Введення / Мережа</h2>
+    <p class="cat-desc">Протоколи зв'язку: OSC, TCP/IP, UDP, Serial, HTTP, WebSocket, MQTT. Ядро інтеграції TD із зовнішніми системами та пристроями.</p>
+  </div>
+  <div class="ops-wrap">
+
+    <!-- OSC In DAT ───────────────────────────────────────── -->
+    <div class="op" id="oscin-dat">
+      <a class="back" href="#oscin-dat">↑ OSC In DAT</a>
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(184,124,212,0.15);color:var(--dat-col);border:1px solid rgba(184,124,212,0.3);">DAT</span>
+        <div class="op-tb">
+          <div class="op-h3">OSC In DAT</div>
+          <div class="op-sub">oscInDAT · мережа · прийом OSC-повідомлень</div>
+        </div>
+      </div>
+      <div class="io">
+        <div class="io-i"><span class="io-dot" style="background:var(--dat-col)"></span>вхід: мережа (UDP)</div>
+        <div class="io-i"><span class="io-dot" style="background:var(--dat-col)"></span>вихід: таблиця (address, args...)</div>
+      </div>
+      <div class="cols">
+        <div class="block">
+          <div class="block-lbl">Опис</div>
+          <p>Приймає OSC-повідомлення по UDP. Кожне вхідне повідомлення додається як рядок у таблицю зі стовпцями: <code>address</code> та аргументи. Найпоширеніший протокол для зв'язку між мультимедійними додатками.</p>
+          <br>
+          <p>OSC-адреса — ієрархічний шлях: <code>/scene/brightness</code>. Глоб-фільтр дозволяє приймати лише потрібні адреси.</p>
+        </div>
+        <div class="block">
+          <div class="block-lbl">Поради</div>
+          <ul>
+            <li>Зазвичай з'єднується з DAT Execute DAT для реакції на кожне повідомлення.</li>
+            <li>OSC In CHOP — альтернатива, якщо потрібно числове значення напряму в CHOP.</li>
+            <li>Порт має бути унікальним на машині — конфлікт портів блокує прийом.</li>
+            <li>Пакети надходять асинхронно — DAT Execute гарантує обробку кожного.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-lbl">Параметри</div>
+        <table class="pt">
+          <thead><tr><th>Параметр</th><th>Тип / Значення</th><th>Опис</th></tr></thead>
+          <tbody>
+            <tr><td>Network Port</td><td>int (напр. 7000)</td><td>UDP-порт для прийому пакетів.</td></tr>
+            <tr><td>OSC Address Pattern</td><td>glob (напр. /scene/*)</td><td>Фільтр адрес — приймати лише відповідні.</td></tr>
+            <tr><td>Active</td><td>toggle</td><td>Вмикає/вимикає прийом пакетів.</td></tr>
+            <tr><td>Queue</td><td>int</td><td>Максимальна кількість пакетів у черзі.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="block">
+        <div class="block-lbl">Приклад: OSC In → DAT Execute</div>
+        <div class="net">
+          <div class="nr"><span class="nn nn-dat">oscin1 (OSC In DAT)</span><span class="na"> → </span><span class="nn nn-dat">datexec1 (DAT Execute DAT)</span><span class="nl">· обробка кожного пакету</span></div>
+        </div>
+        <pre># У DAT Execute DAT:
+def onRowChange(dat, rows):
+    for row in rows:
+        addr = dat[row, 'address'].val
+        arg  = dat[row, 1].val      # перший аргумент
+        if addr == '/scene/next':
+            op('scene_ctrl').par.Index += 1</pre>
+      </div>
+      <div class="tags"><span class="tag">мережа</span><span class="tag">osc</span><span class="tag">udp</span><span class="tag">прийом</span><span class="tag">realtime</span></div>
+      <a class="doclink" href="https://docs.derivative.ca/OSC_In_DAT" target="_blank">docs.derivative.ca/OSC_In_DAT ↗</a>
+    </div>
+
+    <!-- OSC Out DAT ──────────────────────────────────────── -->
+    <div class="op op-compact" id="oscout-dat">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(184,124,212,0.15);color:var(--dat-col);border:1px solid rgba(184,124,212,0.3);">DAT</span>
+        <div class="op-tb">
+          <div class="op-h3">OSC Out DAT</div>
+          <div class="op-sub">oscOutDAT · мережа · відправка OSC-повідомлень</div>
+        </div>
+      </div>
+      <div class="cols">
+        <div class="block">
+          <div class="block-lbl">Опис</div>
+          <p>Відправляє OSC-повідомлення на вказаний IP та порт по UDP. Викликається з Python: <code>op('oscout1').sendOSC('/addr', [val1, val2])</code>. Використовується для керування зовнішніми системами (Ableton, Max/MSP, другий TD-процес).</p>
+        </div>
+        <div class="block">
+          <div class="block-lbl">Параметри</div>
+          <table class="pt">
+            <thead><tr><th>Параметр</th><th>Опис</th></tr></thead>
+            <tbody>
+              <tr><td>Network Address</td><td>IP-адреса одержувача (напр. 127.0.0.1).</td></tr>
+              <tr><td>Network Port</td><td>UDP-порт одержувача.</td></tr>
+              <tr><td>OSC Address</td><td>Адреса за замовчуванням для відправки.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="tags"><span class="tag">мережа</span><span class="tag">osc</span><span class="tag">udp</span><span class="tag">відправка</span></div>
+      <a class="doclink" href="https://docs.derivative.ca/OSC_Out_DAT" target="_blank">docs.derivative.ca/OSC_Out_DAT ↗</a>
+    </div>
+
+    <!-- TCP/IP DAT ───────────────────────────────────────── -->
+    <div class="op" id="tcpip-dat">
+      <a class="back" href="#tcpip-dat">↑ TCP/IP DAT</a>
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(184,124,212,0.15);color:var(--dat-col);border:1px solid rgba(184,124,212,0.3);">DAT</span>
+        <div class="op-tb">
+          <div class="op-h3">TCP/IP DAT</div>
+          <div class="op-sub">tcpipDAT · мережа · TCP з'єднання</div>
+        </div>
+      </div>
+      <div class="io">
+        <div class="io-i"><span class="io-dot" style="background:var(--dat-col)"></span>вхід: мережа (TCP)</div>
+        <div class="io-i"><span class="io-dot" style="background:var(--dat-col)"></span>вихід: таблиця прийнятих повідомлень</div>
+      </div>
+      <div class="cols">
+        <div class="block">
+          <div class="block-lbl">Опис</div>
+          <p>TCP/IP з'єднання у режимі клієнта або сервера. TCP гарантує доставку пакетів (на відміну від UDP). Підтримує бінарний та ASCII-протоколи. Callbacks повідомляють про підключення, відключення та нові дані.</p>
+          <br>
+          <p>Режим Server: TD слухає порт і приймає підключення від клієнтів. Режим Client: TD з'єднується із зовнішнім сервером.</p>
+        </div>
+        <div class="block">
+          <div class="block-lbl">Поради</div>
+          <ul>
+            <li>Для ASCII-протоколу визначте роздільник рядків (Terminator параметр).</li>
+            <li><code>onReceive</code> — найважливіший callback для обробки вхідних даних.</li>
+            <li>В Server Mode кілька клієнтів можуть підключитися одночасно.</li>
+            <li>Для бінарних даних використовуйте <code>byteData</code> у callback.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-lbl">Параметри</div>
+        <table class="pt">
+          <thead><tr><th>Параметр</th><th>Тип / Значення</th><th>Опис</th></tr></thead>
+          <tbody>
+            <tr><td>Mode</td><td>Client / Server</td><td>Режим роботи з'єднання.</td></tr>
+            <tr><td>Network Address</td><td>IP-рядок</td><td>Адреса сервера (для Client Mode).</td></tr>
+            <tr><td>Port</td><td>int</td><td>TCP-порт.</td></tr>
+            <tr><td>Protocol</td><td>Binary / ASCII</td><td>Формат переданих даних.</td></tr>
+            <tr><td>Active</td><td>toggle</td><td>Встановлює або розриває з'єднання.</td></tr>
+            <tr><td>Callbacks DAT</td><td>DAT path</td><td>DAT з Python-callbacks (onConnect/onReceive/onDisconnect).</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="block">
+        <div class="block-lbl">Python — callbacks</div>
+        <pre># У Callbacks DAT:
+def onConnect(dat, peer):
+    print('Підключено:', peer.address)
+
+def onDisconnect(dat, peer):
+    print('Відключено:', peer.address)
+
+def onReceive(dat, peer, message, bytes):
+    # message — рядок, bytes — bytearray
+    print('Отримано від', peer.address, ':', message)
+    # Відповідь:
+    dat.sendText('OK\n', peer)</pre>
+      </div>
+      <div class="tags"><span class="tag">мережа</span><span class="tag">tcp</span><span class="tag">клієнт</span><span class="tag">сервер</span><span class="tag">бінарний</span></div>
+      <a class="doclink" href="https://docs.derivative.ca/TCPIP_DAT" target="_blank">docs.derivative.ca/TCPIP_DAT ↗</a>
+    </div>
+
+    <!-- UDP In DAT ───────────────────────────────────────── -->
+    <div class="op op-compact" id="udpin-dat">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(184,124,212,0.15);color:var(--dat-col);border:1px solid rgba(184,124,212,0.3);">DAT</span>
+        <div class="op-tb">
+          <div class="op-h3">UDP In DAT</div>
+          <div class="op-sub">udpInDAT · мережа · прийом UDP-пакетів</div>
+        </div>
+      </div>
+      <div class="cols">
+        <div class="block">
+          <div class="block-lbl">Опис</div>
+          <p>Прийом сирих UDP-пакетів (не OSC). Низькорівневіший за OSC In DAT — отримує довільні байти або текст. Використовується для кастомних протоколів, ігрових рушіїв, апаратних пристроїв.</p>
+        </div>
+        <div class="block">
+          <div class="block-lbl">Параметри</div>
+          <table class="pt">
+            <thead><tr><th>Параметр</th><th>Опис</th></tr></thead>
+            <tbody>
+              <tr><td>Port</td><td>UDP-порт для прийому пакетів.</td></tr>
+              <tr><td>Multi-cast Address</td><td>Адреса multicast-групи (опціонально).</td></tr>
+              <tr><td>Callbacks DAT</td><td>DAT з onReceive callback.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="tags"><span class="tag">мережа</span><span class="tag">udp</span><span class="tag">прийом</span><span class="tag">raw</span></div>
+      <a class="doclink" href="https://docs.derivative.ca/UDP_In_DAT" target="_blank">docs.derivative.ca/UDP_In_DAT ↗</a>
+    </div>
+
+    <!-- UDP Out DAT ──────────────────────────────────────── -->
+    <div class="op op-compact" id="udpout-dat">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(184,124,212,0.15);color:var(--dat-col);border:1px solid rgba(184,124,212,0.3);">DAT</span>
+        <div class="op-tb">
+          <div class="op-h3">UDP Out DAT</div>
+          <div class="op-sub">udpOutDAT · мережа · відправка UDP-пакетів</div>
+        </div>
+      </div>
+      <div class="cols">
+        <div class="block">
+          <div class="block-lbl">Опис</div>
+          <p>Відправляє сирі UDP-пакети (текст або байти) на вказаний IP та порт. Виклик з Python: <code>op('udpout1').sendText('hello')</code> або <code>op('udpout1').sendBytes(b'\x01\x02')</code>.</p>
+        </div>
+        <div class="block">
+          <div class="block-lbl">Параметри</div>
+          <table class="pt">
+            <thead><tr><th>Параметр</th><th>Опис</th></tr></thead>
+            <tbody>
+              <tr><td>Network Address</td><td>IP-адреса одержувача.</td></tr>
+              <tr><td>Port</td><td>UDP-порт одержувача.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="tags"><span class="tag">мережа</span><span class="tag">udp</span><span class="tag">відправка</span><span class="tag">raw</span></div>
+      <a class="doclink" href="https://docs.derivative.ca/UDP_Out_DAT" target="_blank">docs.derivative.ca/UDP_Out_DAT ↗</a>
+    </div>
+
+    <!-- Serial DAT ───────────────────────────────────────── -->
+    <div class="op op-compact" id="serial-dat">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(184,124,212,0.15);color:var(--dat-col);border:1px solid rgba(184,124,212,0.3);">DAT</span>
+        <div class="op-tb">
+          <div class="op-h3">Serial DAT</div>
+          <div class="op-sub">serialDAT · мережа · COM-порт</div>
+        </div>
+      </div>
+      <div class="cols">
+        <div class="block">
+          <div class="block-lbl">Опис</div>
+          <p>Двостороннє з'єднання через COM-порт у текстовому або бінарному режимі. Використовується для Arduino, MIDI-контролерів, DMX-адаптерів, промислових пристроїв. Callbacks: <code>onReceive(dat, rowIndex, message, bytes)</code>.</p>
+        </div>
+        <div class="block">
+          <div class="block-lbl">Параметри</div>
+          <table class="pt">
+            <thead><tr><th>Параметр</th><th>Опис</th></tr></thead>
+            <tbody>
+              <tr><td>Port</td><td>COM-порт (COM1, COM3, /dev/ttyUSB0 тощо).</td></tr>
+              <tr><td>Baud Rate</td><td>Швидкість: 9600, 115200 та ін.</td></tr>
+              <tr><td>Data Bits</td><td>Бітів даних: 5–8.</td></tr>
+              <tr><td>Parity</td><td>None / Even / Odd.</td></tr>
+              <tr><td>Callbacks DAT</td><td>DAT з onReceive callback.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="tags"><span class="tag">serial</span><span class="tag">com</span><span class="tag">arduino</span><span class="tag">hardware</span><span class="tag">dmx</span></div>
+      <a class="doclink" href="https://docs.derivative.ca/Serial_DAT" target="_blank">docs.derivative.ca/Serial_DAT ↗</a>
+    </div>
+
+    <!-- Web Client DAT ───────────────────────────────────── -->
+    <div class="op" id="webclient-dat">
+      <a class="back" href="#webclient-dat">↑ Web Client DAT</a>
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(184,124,212,0.15);color:var(--dat-col);border:1px solid rgba(184,124,212,0.3);">DAT</span>
+        <div class="op-tb">
+          <div class="op-h3">Web Client DAT</div>
+          <div class="op-sub">webClientDAT · мережа · HTTP REST-клієнт</div>
+        </div>
+      </div>
+      <div class="io">
+        <div class="io-i"><span class="io-dot" style="background:var(--dat-col)"></span>вхід: немає</div>
+        <div class="io-i"><span class="io-dot" style="background:var(--dat-col)"></span>вихід: відповідь HTTP (текст/JSON)</div>
+      </div>
+      <div class="cols">
+        <div class="block">
+          <div class="block-lbl">Опис</div>
+          <p>HTTP GET/POST/PUT/DELETE клієнт для роботи з REST API. Запити виконуються асинхронно — відповідь потрапляє у callback <code>onHTTPResponse</code>. Підтримує заголовки, тіло запиту (JSON, form-data), автентифікацію.</p>
+          <br>
+          <p>Типовий сценарій: отримати JSON з зовнішнього API, розпарсити через Convert DAT і використати дані в патчі.</p>
+        </div>
+        <div class="block">
+          <div class="block-lbl">Поради</div>
+          <ul>
+            <li>Запит запускається пульсом кнопки або з Python: <code>op('wc').request()</code>.</li>
+            <li>JSON відповідь → передайте в Convert DAT (JSON→Table) для зручного доступу.</li>
+            <li>Rate Limit: уникайте надто частих запитів до зовнішніх API.</li>
+            <li>Для Bearer-токена: додайте у Request Headers: <code>{"Authorization": "Bearer TOKEN"}</code>.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-lbl">Параметри</div>
+        <table class="pt">
+          <thead><tr><th>Параметр</th><th>Тип / Значення</th><th>Опис</th></tr></thead>
+          <tbody>
+            <tr><td>URL</td><td>рядок</td><td>Повна URL-адреса запиту.</td></tr>
+            <tr><td>Request Method</td><td>GET / POST / PUT / DELETE</td><td>HTTP-метод.</td></tr>
+            <tr><td>Request Headers</td><td>JSON-рядок</td><td>Заголовки у форматі <code>{"key":"value"}</code>.</td></tr>
+            <tr><td>Request Body</td><td>рядок / JSON</td><td>Тіло запиту (для POST/PUT).</td></tr>
+            <tr><td>Submit Request</td><td>pulse</td><td>Відправити запит негайно.</td></tr>
+            <tr><td>Callbacks DAT</td><td>DAT path</td><td>DAT з onHTTPResponse callback.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="block">
+        <div class="block-lbl">Python — callback та запит</div>
+        <pre># Callbacks DAT для Web Client DAT:
+def onHTTPResponse(webClientDAT, statusCode, headerDict, data, id):
+    print('Статус:', statusCode)
+    if statusCode == 200:
+        # data — рядок відповіді
+        op('text_response').text = data
+
+# Запуск запиту з Python:
+op('webclient1').par.Url = 'https://api.example.com/data'
+op('webclient1').par.Requestmethod.val = 'GET'
+op('webclient1').par.Submitrequest.pulse()</pre>
+        <div class="net">
+          <div class="nr"><span class="nn nn-dat">webclient1</span><span class="na"> → </span><span class="nn nn-dat">convert1 (Convert DAT)</span><span class="nl">· JSON → Table</span></div>
+          <div class="nr"><span class="nn nn-dat">convert1</span><span class="na"> → </span><span class="nn nn-dat">select1 (Select DAT)</span><span class="nl">· вибрати потрібні поля</span></div>
+        </div>
+      </div>
+      <div class="tags"><span class="tag">http</span><span class="tag">rest</span><span class="tag">api</span><span class="tag">get</span><span class="tag">post</span><span class="tag">json</span></div>
+      <a class="doclink" href="https://docs.derivative.ca/Web_Client_DAT" target="_blank">docs.derivative.ca/Web_Client_DAT ↗</a>
+    </div>
+
+    <!-- Web Server DAT ───────────────────────────────────── -->
+    <div class="op" id="webserver-dat">
+      <a class="back" href="#webserver-dat">↑ Web Server DAT</a>
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(184,124,212,0.15);color:var(--dat-col);border:1px solid rgba(184,124,212,0.3);">DAT</span>
+        <div class="op-tb">
+          <div class="op-h3">Web Server DAT</div>
+          <div class="op-sub">webServerDAT · мережа · вбудований HTTP-сервер</div>
+        </div>
+      </div>
+      <div class="io">
+        <div class="io-i"><span class="io-dot" style="background:var(--dat-col)"></span>вхід: HTTP-запити від клієнтів</div>
+        <div class="io-i"><span class="io-dot" style="background:var(--dat-col)"></span>вихід: таблиця активних з'єднань</div>
+      </div>
+      <div class="cols">
+        <div class="block">
+          <div class="block-lbl">Опис</div>
+          <p>Запускає HTTP-сервер всередині TouchDesigner. Дозволяє керувати TD з браузера, мобільного телефону або будь-якого HTTP-клієнта. Callback <code>onHTTPRequest</code> обробляє кожен запит і формує відповідь.</p>
+          <br>
+          <p>Можна роздавати HTML-сторінки, JSON-API, статичні файли. Ідеально для інтерфейсів управління перформансом без додаткового ПЗ.</p>
+        </div>
+        <div class="block">
+          <div class="block-lbl">Поради</div>
+          <ul>
+            <li>Порт 9980 — типовий для TD Web Server. Відкрийте <code>http://localhost:9980</code> у браузері.</li>
+            <li>Для роздачі файлів: поверніть вміст файлу як тіло відповіді з правильним Content-Type.</li>
+            <li>WebSocket через Web Server — використовуйте окремий WebSocket DAT.</li>
+            <li>Quiet Errors вимикає повідомлення про помилки в консолі TD.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-lbl">Параметри</div>
+        <table class="pt">
+          <thead><tr><th>Параметр</th><th>Тип / Значення</th><th>Опис</th></tr></thead>
+          <tbody>
+            <tr><td>Port</td><td>int (напр. 9980)</td><td>TCP-порт HTTP-сервера.</td></tr>
+            <tr><td>Active</td><td>toggle</td><td>Запуск/зупинка сервера.</td></tr>
+            <tr><td>Quiet Errors</td><td>toggle</td><td>Не виводити помилки 404/500 у Textport.</td></tr>
+            <tr><td>Callbacks DAT</td><td>DAT path</td><td>DAT з onHTTPRequest callback.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="block">
+        <div class="block-lbl">Python — обробка HTTP-запиту</div>
+        <pre># Callbacks DAT для Web Server DAT:
+def onHTTPRequest(webServerDAT, request, response):
+    # request.method: 'GET', 'POST' тощо
+    # request.uri: '/api/scene'
+    # request.data: тіло запиту (рядок)
+
+    if request.uri == '/api/status':
+        import json
+        status = {'fps': project.cookRate, 'scene': op('scene').par.Index.val}
+        response.statusCode = 200
+        response.statusMessage = 'OK'
+        response['Content-Type'] = 'application/json'
+        response.data = json.dumps(status)
+    else:
+        response.statusCode = 404
+        response.data = 'Not Found'
+    return response</pre>
+      </div>
+      <div class="tags"><span class="tag">http</span><span class="tag">сервер</span><span class="tag">браузер</span><span class="tag">api</span><span class="tag">інтерфейс</span></div>
+      <a class="doclink" href="https://docs.derivative.ca/Web_Server_DAT" target="_blank">docs.derivative.ca/Web_Server_DAT ↗</a>
+    </div>
+
+    <!-- WebSocket DAT ────────────────────────────────────── -->
+    <div class="op" id="websocket-dat">
+      <a class="back" href="#websocket-dat">↑ WebSocket DAT</a>
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(184,124,212,0.15);color:var(--dat-col);border:1px solid rgba(184,124,212,0.3);">DAT</span>
+        <div class="op-tb">
+          <div class="op-h3">WebSocket DAT</div>
+          <div class="op-sub">webSocketDAT · мережа · двостороннє WebSocket-з'єднання</div>
+        </div>
+      </div>
+      <div class="io">
+        <div class="io-i"><span class="io-dot" style="background:var(--dat-col)"></span>вхід: WS-повідомлення</div>
+        <div class="io-i"><span class="io-dot" style="background:var(--dat-col)"></span>вихід: таблиця прийнятих повідомлень</div>
+      </div>
+      <div class="cols">
+        <div class="block">
+          <div class="block-lbl">Опис</div>
+          <p>WebSocket — постійне двостороннє з'єднання між TD та браузером або Node.js. Низька затримка, real-time обмін даними без HTTP-overhead. Ідеально для live-перформансу, синхронізації між системами.</p>
+          <br>
+          <p>TD може бути як клієнтом (підключається до сервера), так і сервером через Web Server DAT з WS-апгрейдом.</p>
+        </div>
+        <div class="block">
+          <div class="block-lbl">Поради</div>
+          <ul>
+            <li>URL формат: <code>ws://localhost:9980</code> або <code>wss://</code> для SSL.</li>
+            <li>Для відправки: <code>op('ws1').sendText('{"event":"trigger"}')</code>.</li>
+            <li>JSON-повідомлення — стандартний підхід для структурованих даних.</li>
+            <li>Перевіряйте статус з'єднання через <code>op('ws1').isConnected</code>.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-lbl">Параметри</div>
+        <table class="pt">
+          <thead><tr><th>Параметр</th><th>Тип / Значення</th><th>Опис</th></tr></thead>
+          <tbody>
+            <tr><td>URL</td><td>ws:// або wss://</td><td>Адреса WebSocket-сервера.</td></tr>
+            <tr><td>Active</td><td>toggle</td><td>Встановити/розірвати з'єднання.</td></tr>
+            <tr><td>Callbacks DAT</td><td>DAT path</td><td>DAT з onConnect/onReceive/onClose.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="block">
+        <div class="block-lbl">Python — callbacks</div>
+        <pre># Callbacks DAT для WebSocket DAT:
+def onConnect(dat):
+    print('WebSocket підключено')
+    dat.sendText('{"type":"hello","client":"TD"}')
+
+def onReceive(dat, message):
+    import json
+    try:
+        data = json.loads(message)
+        if data.get('type') == 'trigger':
+            op('lfo1').par.Reset.pulse()
+    except:
+        pass
+
+def onClose(dat):
+    print('WebSocket з\'єднання закрито')</pre>
+        <div class="net">
+          <div class="nr"><span class="nn nn-dat">websocket1 (WebSocket DAT)</span><span class="na"> ↔ </span><span class="nn nn-top">Browser / Node.js</span><span class="nl">· real-time дані</span></div>
+        </div>
+      </div>
+      <div class="tags"><span class="tag">websocket</span><span class="tag">realtime</span><span class="tag">браузер</span><span class="tag">двостороннє</span><span class="tag">json</span></div>
+      <a class="doclink" href="https://docs.derivative.ca/WebSocket_DAT" target="_blank">docs.derivative.ca/WebSocket_DAT ↗</a>
+    </div>
+
+    <!-- MQTT Client DAT ──────────────────────────────────── -->
+    <div class="op op-compact" id="mqtt-dat">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(184,124,212,0.15);color:var(--dat-col);border:1px solid rgba(184,124,212,0.3);">DAT</span>
+        <div class="op-tb">
+          <div class="op-h3">MQTT Client DAT</div>
+          <div class="op-sub">mqttClientDAT · мережа · IoT протокол MQTT</div>
+        </div>
+      </div>
+      <div class="cols">
+        <div class="block">
+          <div class="block-lbl">Опис</div>
+          <p>Підключення до MQTT-брокера (Mosquitto, HiveMQ тощо) для IoT-інтеграції. Публікація та підписка на topics. Callback <code>onMessage(mqttDAT, topic, payload)</code> отримує кожне повідомлення. Для смарт-будинків, сенсорних мереж, промислових систем.</p>
+        </div>
+        <div class="block">
+          <div class="block-lbl">Параметри</div>
+          <table class="pt">
+            <thead><tr><th>Параметр</th><th>Опис</th></tr></thead>
+            <tbody>
+              <tr><td>Server Address</td><td>IP або hostname MQTT-брокера.</td></tr>
+              <tr><td>Port</td><td>MQTT-порт (зазвичай 1883).</td></tr>
+              <tr><td>Username / Password</td><td>Автентифікація (опціонально).</td></tr>
+              <tr><td>Subscriptions</td><td>Список topics через кому (glob: sensor/#).</td></tr>
+              <tr><td>Callbacks DAT</td><td>DAT з onMessage callback.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="tags"><span class="tag">mqtt</span><span class="tag">iot</span><span class="tag">broker</span><span class="tag">sensor</span><span class="tag">subscribe</span></div>
+      <a class="doclink" href="https://docs.derivative.ca/MQTT_Client_DAT" target="_blank">docs.derivative.ca/MQTT_Client_DAT ↗</a>
+    </div>
+
+  </div><!-- /ops-wrap мережа -->
+
+  <!-- ═══════════════════════════════════════════════════════ ОБРОБКА -->
+  <div class="cat-header">
+    <h2 class="cat-h2" style="color:var(--dat-col)">Обробка даних</h2>
+    <p class="cat-desc">Конвертація форматів, вибірка, злиття, сортування та обчислення — трансформація табличних та текстових даних у патчі.</p>
+  </div>
+  <div class="ops-wrap">
+
+    <!-- Convert DAT ──────────────────────────────────────── -->
+    <div class="op" id="convert-dat">
+      <a class="back" href="#convert-dat">↑ Convert DAT</a>
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(184,124,212,0.15);color:var(--dat-col);border:1px solid rgba(184,124,212,0.3);">DAT</span>
+        <div class="op-tb">
+          <div class="op-h3">Convert DAT</div>
+          <div class="op-sub">convertDAT · обробка · конвертація форматів</div>
+        </div>
+      </div>
+      <div class="io">
+        <div class="io-i"><span class="io-dot" style="background:var(--dat-col)"></span>вхід: Text / Table / CSV / JSON DAT</div>
+        <div class="io-i"><span class="io-dot" style="background:var(--dat-col)"></span>вихід: сконвертований формат</div>
+      </div>
+      <div class="cols">
+        <div class="block">
+          <div class="block-lbl">Опис</div>
+          <p>Конвертує вміст DAT між форматами: Text, Table, CSV, JSON, XML. JSON→Table автоматично розгортає об'єкт у двовимірну таблицю. CSV→Table парсить роздільник. Table→JSON упаковує рядки в масив об'єктів.</p>
+          <br>
+          <p>Незамінний у ланцюжку: Web Client DAT (JSON) → Convert DAT (JSON→Table) → Select DAT.</p>
+        </div>
+        <div class="block">
+          <div class="block-lbl">Поради</div>
+          <ul>
+            <li>JSON→Table: перший рядок стає заголовками (ключі об'єкта).</li>
+            <li>CSV: налаштуйте Delimiter (кома, крапка з комою, Tab) під свій формат.</li>
+            <li>Table→JSON: кожен рядок стає об'єктом, перший рядок — ключами.</li>
+            <li>XML підтримується але повільніший за JSON — уникайте для realtime.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-lbl">Параметри</div>
+        <table class="pt">
+          <thead><tr><th>Параметр</th><th>Тип / Значення</th><th>Опис</th></tr></thead>
+          <tbody>
+            <tr><td>Input Type</td><td>Auto / Text / Table / CSV / JSON / XML</td><td>Формат вхідних даних (Auto визначає автоматично).</td></tr>
+            <tr><td>Output Type</td><td>Text / Table / CSV / JSON / XML</td><td>Цільовий формат виходу.</td></tr>
+            <tr><td>Delimiter</td><td>рядок (напр. ,)</td><td>Роздільник для CSV-формату.</td></tr>
+            <tr><td>First Row Is Names</td><td>toggle</td><td>Перший рядок CSV/таблиці — заголовки.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="block">
+        <div class="block-lbl">Приклад: JSON API → Table</div>
+        <div class="net">
+          <div class="nr"><span class="nn nn-dat">webclient1 (Web Client DAT)</span><span class="na"> → </span><span class="nn nn-dat">convert1 (Convert DAT)</span><span class="nl">· JSON→Table</span></div>
+          <div class="nr"><span class="nn nn-dat">convert1</span><span class="na"> → </span><span class="nn nn-dat">select1 (Select DAT)</span><span class="nl">· вибрати col 'name'</span></div>
+        </div>
+        <pre># JSON що надійшов від API:
+# [{"name":"Alice","score":42},{"name":"Bob","score":87}]
+# Після Convert DAT (JSON→Table):
+# name   score
+# Alice  42
+# Bob    87
+
+# Доступ:
+t = op('convert1')
+print(t[1, 'name'].val)  # 'Alice'</pre>
+      </div>
+      <div class="tags"><span class="tag">конвертація</span><span class="tag">json</span><span class="tag">csv</span><span class="tag">таблиця</span><span class="tag">парсинг</span></div>
+      <a class="doclink" href="https://docs.derivative.ca/Convert_DAT" target="_blank">docs.derivative.ca/Convert_DAT ↗</a>
+    </div>
+
+    <!-- Select DAT ───────────────────────────────────────── -->
+    <div class="op" id="select-dat">
+      <a class="back" href="#select-dat">↑ Select DAT</a>
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(184,124,212,0.15);color:var(--dat-col);border:1px solid rgba(184,124,212,0.3);">DAT</span>
+        <div class="op-tb">
+          <div class="op-h3">Select DAT</div>
+          <div class="op-sub">selectDAT · обробка · вибірка рядків та стовпців</div>
+        </div>
+      </div>
+      <div class="io">
+        <div class="io-i"><span class="io-dot" style="background:var(--dat-col)"></span>вхід: Table / Text DAT</div>
+        <div class="io-i"><span class="io-dot" style="background:var(--dat-col)"></span>вихід: відфільтрована таблиця/текст</div>
+      </div>
+      <div class="cols">
+        <div class="block">
+          <div class="block-lbl">Опис</div>
+          <p>Вибирає підмножину рядків та/або стовпців із вхідної таблиці. Вибір за індексом, діапазоном або назвою. Еквівалент SQL SELECT або pandas iloc/loc для DAT.</p>
+          <br>
+          <p>Також може посилатись на будь-який DAT у мережі за шляхом (DAT параметр) — як посилання без з'єднання дротом.</p>
+        </div>
+        <div class="block">
+          <div class="block-lbl">Поради</div>
+          <ul>
+            <li>By Name: введіть назву стовпця у Col Name для точного вибору.</li>
+            <li>Row Start/End = 0/-1 вибирає всі рядки; Col Start = 1 — пропускає заголовок.</li>
+            <li>Select DAT без дроту (з DAT параметром) — зручно для перехресних посилань у великих патчах.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-lbl">Параметри</div>
+        <table class="pt">
+          <thead><tr><th>Параметр</th><th>Тип / Значення</th><th>Опис</th></tr></thead>
+          <tbody>
+            <tr><td>DAT</td><td>DAT path</td><td>Джерело даних (альтернатива вхідному дроту).</td></tr>
+            <tr><td>Select Rows</td><td>By Index / By Name / By Expression</td><td>Метод вибору рядків.</td></tr>
+            <tr><td>Row Start / Row End</td><td>int або назва</td><td>Діапазон рядків.</td></tr>
+            <tr><td>Select Cols</td><td>By Index / By Name / By Expression</td><td>Метод вибору стовпців.</td></tr>
+            <tr><td>Col Start / Col End</td><td>int або назва</td><td>Діапазон стовпців.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="block">
+        <div class="block-lbl">Приклад: вибір стовпця за назвою</div>
+        <div class="net">
+          <div class="nr"><span class="nn nn-dat">table1 (Table DAT)</span><span class="na"> → </span><span class="nn nn-dat">select1 (Select DAT)</span><span class="nl">· Col Name = "score"</span></div>
+          <div class="nr"><span class="nn nn-dat">select1</span><span class="na"> → </span><span class="nn nn-chop">datTo1 (DAT to CHOP)</span><span class="nl">· числові значення у CHOP</span></div>
+        </div>
+      </div>
+      <div class="tags"><span class="tag">вибірка</span><span class="tag">фільтр</span><span class="tag">таблиця</span><span class="tag">рядки</span><span class="tag">стовпці</span></div>
+      <a class="doclink" href="https://docs.derivative.ca/Select_DAT" target="_blank">docs.derivative.ca/Select_DAT ↗</a>
+    </div>
+
+    <!-- Merge DAT ────────────────────────────────────────── -->
+    <div class="op op-compact" id="merge-dat">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(184,124,212,0.15);color:var(--dat-col);border:1px solid rgba(184,124,212,0.3);">DAT</span>
+        <div class="op-tb">
+          <div class="op-h3">Merge DAT</div>
+          <div class="op-sub">mergeDAT · обробка · об'єднання таблиць</div>
+        </div>
+      </div>
+      <div class="cols">
+        <div class="block">
+          <div class="block-lbl">Опис</div>
+          <p>Об'єднує кілька DAT в один. Режим Append Rows: додає рядки знизу (як UNION). Режим Append Cols: додає стовпці праворуч. Multi-input — підключайте скільки завгодно джерел. Корисно для агрегації даних з кількох протоколів або джерел.</p>
+        </div>
+        <div class="block">
+          <div class="block-lbl">Параметри</div>
+          <table class="pt">
+            <thead><tr><th>Параметр</th><th>Опис</th></tr></thead>
+            <tbody>
+              <tr><td>Merge Method</td><td>Append Rows — вертикальне злиття; Append Cols — горизонтальне.</td></tr>
+              <tr><td>Include First Row</td><td>Чи включати перший рядок кожного вхідного DAT (заголовки).</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="tags"><span class="tag">злиття</span><span class="tag">таблиця</span><span class="tag">агрегація</span><span class="tag">multi-input</span></div>
+      <a class="doclink" href="https://docs.derivative.ca/Merge_DAT" target="_blank">docs.derivative.ca/Merge_DAT ↗</a>
+    </div>
+
+    <!-- Sort DAT ─────────────────────────────────────────── -->
+    <div class="op op-compact" id="sort-dat">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(184,124,212,0.15);color:var(--dat-col);border:1px solid rgba(184,124,212,0.3);">DAT</span>
+        <div class="op-tb">
+          <div class="op-h3">Sort DAT</div>
+          <div class="op-sub">sortDAT · обробка · сортування таблиці</div>
+        </div>
+      </div>
+      <div class="cols">
+        <div class="block">
+          <div class="block-lbl">Опис</div>
+          <p>Сортує рядки таблиці за значеннями вказаного стовпця. Підтримує сортування за індексом або назвою стовпця. Напрямок: Ascending (зростання) або Descending (спадання). Числове та алфавітне сортування.</p>
+        </div>
+        <div class="block">
+          <div class="block-lbl">Параметри</div>
+          <table class="pt">
+            <thead><tr><th>Параметр</th><th>Опис</th></tr></thead>
+            <tbody>
+              <tr><td>Sort By</td><td>Індекс або назва стовпця для сортування.</td></tr>
+              <tr><td>Direction</td><td>Ascending / Descending.</td></tr>
+              <tr><td>Data Type</td><td>String / Number — тип даних для порівняння.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="tags"><span class="tag">сортування</span><span class="tag">таблиця</span><span class="tag">ascending</span></div>
+      <a class="doclink" href="https://docs.derivative.ca/Sort_DAT" target="_blank">docs.derivative.ca/Sort_DAT ↗</a>
+    </div>
+
+    <!-- Substitute DAT ───────────────────────────────────── -->
+    <div class="op op-compact" id="substitute-dat">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(184,124,212,0.15);color:var(--dat-col);border:1px solid rgba(184,124,212,0.3);">DAT</span>
+        <div class="op-tb">
+          <div class="op-h3">Substitute DAT</div>
+          <div class="op-sub">substituteDAT · обробка · заміна тексту (find &amp; replace)</div>
+        </div>
+      </div>
+      <div class="cols">
+        <div class="block">
+          <div class="block-lbl">Опис</div>
+          <p>Find &amp; Replace для DAT-вмісту. Підтримує регулярні вирази (regex). Застосовується до кожного рядка або всього тексту. Корисно для нормалізації даних, видалення небажаних символів, шаблонних замін.</p>
+        </div>
+        <div class="block">
+          <div class="block-lbl">Параметри</div>
+          <table class="pt">
+            <thead><tr><th>Параметр</th><th>Опис</th></tr></thead>
+            <tbody>
+              <tr><td>Pattern</td><td>Пошуковий рядок або regex-паттерн.</td></tr>
+              <tr><td>Replacement</td><td>Рядок заміни (regex: \1, \2 для груп).</td></tr>
+              <tr><td>Regular Expressions</td><td>Увімкнути regex-режим.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="tags"><span class="tag">replace</span><span class="tag">regex</span><span class="tag">текст</span><span class="tag">нормалізація</span></div>
+      <a class="doclink" href="https://docs.derivative.ca/Substitute_DAT" target="_blank">docs.derivative.ca/Substitute_DAT ↗</a>
+    </div>
+
+    <!-- Evaluate DAT ─────────────────────────────────────── -->
+    <div class="op op-compact" id="evaluate-dat">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(184,124,212,0.15);color:var(--dat-col);border:1px solid rgba(184,124,212,0.3);">DAT</span>
+        <div class="op-tb">
+          <div class="op-h3">Evaluate DAT</div>
+          <div class="op-sub">evaluateDAT · обробка · обчислення виразів у комірках</div>
+        </div>
+      </div>
+      <div class="cols">
+        <div class="block">
+          <div class="block-lbl">Опис</div>
+          <p>Обчислює TD-вирази у кожній комірці таблиці. Вираз у комірці: <code>me.par.Rows * 2</code> → результат підставляється замість тексту. Дозволяє динамічно генерувати значення прямо у таблиці без Python-скрипта.</p>
+        </div>
+        <div class="block">
+          <div class="block-lbl">Параметри</div>
+          <table class="pt">
+            <thead><tr><th>Параметр</th><th>Опис</th></tr></thead>
+            <tbody>
+              <tr><td>Evaluate Expressions</td><td>Увімкнути обчислення TD-виразів у комірках.</td></tr>
+              <tr><td>Col Range</td><td>Обмежити обчислення до певних стовпців.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="tags"><span class="tag">вирази</span><span class="tag">обчислення</span><span class="tag">динамічний</span><span class="tag">таблиця</span></div>
+      <a class="doclink" href="https://docs.derivative.ca/Evaluate_DAT" target="_blank">docs.derivative.ca/Evaluate_DAT ↗</a>
+    </div>
+
+    <!-- Info DAT ─────────────────────────────────────────── -->
+    <div class="op" id="info-dat">
+      <a class="back" href="#info-dat">↑ Info DAT</a>
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(184,124,212,0.15);color:var(--dat-col);border:1px solid rgba(184,124,212,0.3);">DAT</span>
+        <div class="op-tb">
+          <div class="op-h3">Info DAT</div>
+          <div class="op-sub">infoDAT · обробка · інформація про оператор</div>
+        </div>
+      </div>
+      <div class="io">
+        <div class="io-i"><span class="io-dot" style="background:var(--dat-col)"></span>вхід: будь-який OP (опціонально)</div>
+        <div class="io-i"><span class="io-dot" style="background:var(--dat-col)"></span>вихід: таблиця параметрів та значень</div>
+      </div>
+      <div class="cols">
+        <div class="block">
+          <div class="block-lbl">Опис</div>
+          <p>Виводить повну таблицю інформації про будь-який оператор: параметри, типи, поточні значення, вхідні/вихідні з'єднання. Незамінний для налагодження та документування патчів.</p>
+          <br>
+          <p>Також може показувати інформацію про систему: FPS, GPU, пам'ять — якщо вказати системний шлях.</p>
+        </div>
+        <div class="block">
+          <div class="block-lbl">Поради</div>
+          <ul>
+            <li>Підключіть до будь-якого оператора або вкажіть шлях в Operator Path.</li>
+            <li>Для швидкого дебагу: Info DAT → переглянути всі параметри поточного OP.</li>
+            <li>Type = Parameters — список усіх параметрів; Type = Inputs — вхідні з'єднання.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-lbl">Параметри</div>
+        <table class="pt">
+          <thead><tr><th>Параметр</th><th>Тип / Значення</th><th>Опис</th></tr></thead>
+          <tbody>
+            <tr><td>Operator Path</td><td>OP path</td><td>Шлях до оператора, про який збирати інформацію.</td></tr>
+            <tr><td>Type</td><td>Parameters / Inputs / Outputs / Flags</td><td>Який тип інформації виводити.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="block">
+        <div class="block-lbl">Приклад</div>
+        <div class="net">
+          <div class="nr"><span class="nn nn-top">noise1 (Noise TOP)</span><span class="na"> → </span><span class="nn nn-dat">info1 (Info DAT)</span><span class="nl">· всі параметри Noise TOP</span></div>
+        </div>
+        <div class="tip"><strong>Підказка</strong>Результат Info DAT — звичайна таблиця. Можна читати з Python: <code>op('info1')['Frequency', 1].val</code></div>
+      </div>
+      <div class="tags"><span class="tag">інфо</span><span class="tag">дебаг</span><span class="tag">параметри</span><span class="tag">інспекція</span></div>
+      <a class="doclink" href="https://docs.derivative.ca/Info_DAT" target="_blank">docs.derivative.ca/Info_DAT ↗</a>
+    </div>
+
+    <!-- Inspect DAT ──────────────────────────────────────── -->
+    <div class="op op-compact" id="inspect-dat">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(184,124,212,0.15);color:var(--dat-col);border:1px solid rgba(184,124,212,0.3);">DAT</span>
+        <div class="op-tb">
+          <div class="op-h3">Inspect DAT</div>
+          <div class="op-sub">inspectDAT · обробка · детальні метадані виходу</div>
+        </div>
+      </div>
+      <div class="cols">
+        <div class="block">
+          <div class="block-lbl">Опис</div>
+          <p>Відображає детальні метадані виходу підключеного оператора: розмір таблиці, кількість каналів, тип даних, розмір текстури тощо. Більш технічний, ніж Info DAT — показує внутрішню структуру виходу.</p>
+        </div>
+        <div class="block">
+          <div class="block-lbl">Параметри</div>
+          <table class="pt">
+            <thead><tr><th>Параметр</th><th>Опис</th></tr></thead>
+            <tbody>
+              <tr><td>OP</td><td>Шлях до оператора або підключення вхідним дротом.</td></tr>
+              <tr><td>Output Index</td><td>Індекс виходу оператора (для multi-output OP).</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="tags"><span class="tag">інспекція</span><span class="tag">метадані</span><span class="tag">дебаг</span><span class="tag">структура</span></div>
+      <a class="doclink" href="https://docs.derivative.ca/Inspect_DAT" target="_blank">docs.derivative.ca/Inspect_DAT ↗</a>
+    </div>
+
+  </div><!-- /ops-wrap обробка -->
+
+  <!-- ═══════════════════════════════════════════════════════ ВИКОНАННЯ / EVENTS -->
+  <div class="cat-header">
+    <h2 class="cat-h2" style="color:var(--dat-col)">Виконання / Events</h2>
+    <p class="cat-desc">Execute DAT-оператори та event-handlers — Python-скрипти що реагують на зміни значень, параметрів, стану операторів та введення з пристроїв.</p>
+  </div>
+  <div class="ops-wrap">
+
+    <!-- CHOP Execute DAT ─────────────────────────────────── -->
+    <div class="op" id="chopexecute-dat">
+      <a class="back" href="#chopexecute-dat">↑ CHOP Execute DAT</a>
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(184,124,212,0.15);color:var(--dat-col);border:1px solid rgba(184,124,212,0.3);">DAT</span>
+        <div class="op-tb">
+          <div class="op-h3">CHOP Execute DAT</div>
+          <div class="op-sub">chopExecuteDAT · виконання · реакція на зміни CHOP</div>
+        </div>
+      </div>
+      <div class="io">
+        <div class="io-i"><span class="io-dot" style="background:var(--chop-col)"></span>CHOP параметр (відстежуваний CHOP)</div>
+        <div class="io-i"><span class="io-dot" style="background:var(--dat-col)"></span>вихід: лог подій (таблиця)</div>
+      </div>
+      <div class="cols">
+        <div class="block">
+          <div class="block-lbl">Опис</div>
+          <p>Виконує Python-функції при зміні значень CHOP-каналів. Основний механізм для перетворення числових даних CHOP (MIDI, OSC, сенсори) на дії: зміна параметрів, тригери, відправка даних.</p>
+          <br>
+          <p>Функції <code>onValueChange</code> та <code>onPulse</code> — найчастіше використовувані. <code>onPulse</code> спрацьовує при переході значення через поріг (зазвичай 0→1).</p>
+        </div>
+        <div class="block">
+          <div class="block-lbl">Поради</div>
+          <ul>
+            <li>CHOP параметр: вкажіть шлях до CHOP, зміни якого потрібно відстежувати.</li>
+            <li><code>channel.name</code> — назва каналу, <code>val</code> — поточне значення.</li>
+            <li>Для MIDI: LFO CHOP або MIDI In CHOP → CHOP Execute → дія.</li>
+            <li>Уникайте важких операцій всередині callbacks — викликається на кожен фрейм при зміні.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-lbl">Параметри</div>
+        <table class="pt">
+          <thead><tr><th>Параметр</th><th>Тип / Значення</th><th>Опис</th></tr></thead>
+          <tbody>
+            <tr><td>CHOP</td><td>CHOP path</td><td>Шлях до CHOP для відстеження змін.</td></tr>
+            <tr><td>Value Change</td><td>toggle</td><td>Активувати callback onValueChange.</td></tr>
+            <tr><td>Pulse</td><td>toggle</td><td>Активувати callback onPulse (поріг значення).</td></tr>
+            <tr><td>Off to On</td><td>toggle</td><td>Спрацювання при переході 0→non-zero.</td></tr>
+            <tr><td>On to Off</td><td>toggle</td><td>Спрацювання при переході non-zero→0.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="block">
+        <div class="block-lbl">Python — callbacks</div>
+        <pre>def onValueChange(channel, sampleIndex, val, prev):
+    # channel.name — назва CHOP-каналу
+    # val — поточне значення
+    # prev — попереднє значення
+    if channel.name == 'ch1':
+        op('noise1').par.Amplitude = val
+
+def onPulse(channel, sampleIndex, val, prev):
+    # Спрацьовує при переході через поріг
+    if channel.name == 'kick':
+        op('feedback1').par.Feedback.pulse()
+
+def onOffToOn(channel, sampleIndex, val, prev):
+    print(channel.name, 'увімкнено')
+
+def onOnToOff(channel, sampleIndex, val, prev):
+    print(channel.name, 'вимкнено')</pre>
+        <div class="net">
+          <div class="nr"><span class="nn nn-chop">audioin1 (Audio In CHOP)</span><span class="na"> → </span><span class="nn nn-chop">audiospectrum1</span><span class="na"> → </span><span class="nn nn-dat">chopexec1 (CHOP Execute DAT)</span></div>
+        </div>
+      </div>
+      <div class="tags"><span class="tag">execute</span><span class="tag">chop</span><span class="tag">events</span><span class="tag">python</span><span class="tag">midi</span><span class="tag">реактивний</span></div>
+      <a class="doclink" href="https://docs.derivative.ca/CHOP_Execute_DAT" target="_blank">docs.derivative.ca/CHOP_Execute_DAT ↗</a>
+    </div>
+
+    <!-- DAT Execute DAT ──────────────────────────────────── -->
+    <div class="op" id="datexecute-dat">
+      <a class="back" href="#datexecute-dat">↑ DAT Execute DAT</a>
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(184,124,212,0.15);color:var(--dat-col);border:1px solid rgba(184,124,212,0.3);">DAT</span>
+        <div class="op-tb">
+          <div class="op-h3">DAT Execute DAT</div>
+          <div class="op-sub">datExecuteDAT · виконання · реакція на зміни DAT</div>
+        </div>
+      </div>
+      <div class="io">
+        <div class="io-i"><span class="io-dot" style="background:var(--dat-col)"></span>DAT параметр (відстежуваний DAT)</div>
+        <div class="io-i"><span class="io-dot" style="background:var(--dat-col)"></span>вихід: лог подій</div>
+      </div>
+      <div class="cols">
+        <div class="block">
+          <div class="block-lbl">Опис</div>
+          <p>Виконує Python при зміні таблиці або тексту DAT. Основний спосіб реагувати на нові дані від OSC In DAT, Web Client DAT, Serial DAT та інших джерел. Функції дозволяють обробляти зміни на рівні всієї таблиці, окремих рядків або комірок.</p>
+          <br>
+          <p>Найчастіше використовується разом із мережевими DAT для обробки вхідних повідомлень у реальному часі.</p>
+        </div>
+        <div class="block">
+          <div class="block-lbl">Поради</div>
+          <ul>
+            <li><code>onTableChange</code> — спрацьовує при будь-якій зміні таблиці.</li>
+            <li><code>onRowChange</code> — ефективніший, якщо таблиця велика (отримуєте лише змінені рядки).</li>
+            <li>Для OSC In: нові повідомлення додаються рядками → <code>onRowChange</code> ідеальний.</li>
+            <li>DAT параметр — може посилатись на DAT в іншому компоненті.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-lbl">Параметри</div>
+        <table class="pt">
+          <thead><tr><th>Параметр</th><th>Тип / Значення</th><th>Опис</th></tr></thead>
+          <tbody>
+            <tr><td>DAT</td><td>DAT path</td><td>Шлях до DAT для відстеження змін.</td></tr>
+            <tr><td>Table Change</td><td>toggle</td><td>Активувати onTableChange.</td></tr>
+            <tr><td>Row Change</td><td>toggle</td><td>Активувати onRowChange.</td></tr>
+            <tr><td>Cell Change</td><td>toggle</td><td>Активувати onCellChange.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="block">
+        <div class="block-lbl">Python — callbacks</div>
+        <pre>def onTableChange(dat):
+    # Вся таблиця змінилась
+    print('DAT оновлено:', dat.numRows, 'рядків')
+
+def onRowChange(dat, rows):
+    # rows — список індексів змінених рядків
+    for row in rows:
+        addr = dat[row, 'address'].val
+        val  = dat[row, 1].val
+        print(f'OSC {addr} = {val}')
+        # Застосуємо значення до параметра
+        if addr == '/brightness':
+            op('level1').par.Opacity = float(val)
+
+def onCellChange(dat, cells, prev):
+    # cells — список об'єктів Cell
+    for cell in cells:
+        print(f'Комірка [{cell.row},{cell.col}]: {prev} → {cell.val}')</pre>
+        <div class="net">
+          <div class="nr"><span class="nn nn-dat">oscin1 (OSC In DAT)</span><span class="na"> → </span><span class="nn nn-dat">datexec1 (DAT Execute DAT)</span><span class="nl">· обробка OSC</span></div>
+        </div>
+      </div>
+      <div class="tags"><span class="tag">execute</span><span class="tag">dat</span><span class="tag">events</span><span class="tag">python</span><span class="tag">osc</span><span class="tag">реактивний</span></div>
+      <a class="doclink" href="https://docs.derivative.ca/DAT_Execute_DAT" target="_blank">docs.derivative.ca/DAT_Execute_DAT ↗</a>
+    </div>
+
+    <!-- OP Execute DAT ───────────────────────────────────── -->
+    <div class="op op-compact" id="opexecute-dat">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(184,124,212,0.15);color:var(--dat-col);border:1px solid rgba(184,124,212,0.3);">DAT</span>
+        <div class="op-tb">
+          <div class="op-h3">OP Execute DAT</div>
+          <div class="op-sub">opExecuteDAT · виконання · події оператора</div>
+        </div>
+      </div>
+      <div class="cols">
+        <div class="block">
+          <div class="block-lbl">Опис</div>
+          <p>Виконує Python при системних подіях оператора: початок/кінець cook, виділення, активація viewer. Використовується для профілювання, логування, автоматизації робочого процесу. Events: Cook Start, Cook End, Select, Viewer Active/Inactive.</p>
+        </div>
+        <div class="block">
+          <div class="block-lbl">Параметри</div>
+          <table class="pt">
+            <thead><tr><th>Параметр</th><th>Опис</th></tr></thead>
+            <tbody>
+              <tr><td>OP</td><td>Шлях до оператора для відстеження подій.</td></tr>
+              <tr><td>Cook Start / Cook End</td><td>Callbacks на початку та кінці cook.</td></tr>
+              <tr><td>Select</td><td>Callback при виділенні оператора.</td></tr>
+              <tr><td>Viewer Active</td><td>Callback при активації viewer.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="tags"><span class="tag">execute</span><span class="tag">cook</span><span class="tag">події</span><span class="tag">python</span><span class="tag">профілювання</span></div>
+      <a class="doclink" href="https://docs.derivative.ca/OP_Execute_DAT" target="_blank">docs.derivative.ca/OP_Execute_DAT ↗</a>
+    </div>
+
+    <!-- Parameter Execute DAT ────────────────────────────── -->
+    <div class="op" id="paramexecute-dat">
+      <a class="back" href="#paramexecute-dat">↑ Parameter Execute DAT</a>
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(184,124,212,0.15);color:var(--dat-col);border:1px solid rgba(184,124,212,0.3);">DAT</span>
+        <div class="op-tb">
+          <div class="op-h3">Parameter Execute DAT</div>
+          <div class="op-sub">parameterExecuteDAT · виконання · моніторинг параметрів</div>
+        </div>
+      </div>
+      <div class="io">
+        <div class="io-i"><span class="io-dot" style="background:var(--dat-col)"></span>вхід: немає (конфігурується через параметри)</div>
+        <div class="io-i"><span class="io-dot" style="background:var(--dat-col)"></span>вихід: лог змін параметрів</div>
+      </div>
+      <div class="cols">
+        <div class="block">
+          <div class="block-lbl">Опис</div>
+          <p>Виконує Python при зміні конкретного параметра будь-якого оператора. Вказуєте шлях до OP та список параметрів для відстеження. Функція <code>onValueChange(par, prev)</code> отримує об'єкт параметра та попереднє значення.</p>
+          <br>
+          <p>Незамінний для реактивних патчів, де зміна одного параметра повинна автоматично оновлювати пов'язані значення.</p>
+        </div>
+        <div class="block">
+          <div class="block-lbl">Поради</div>
+          <ul>
+            <li>Parameters — список назв параметрів через пробіл: <code>Tx Ty Tz</code>.</li>
+            <li>Wildcard <code>*</code> відстежує всі параметри OP (обережно — може бути повільним).</li>
+            <li><code>par.owner</code> — оператор, якому належить параметр.</li>
+            <li>Використовуйте для синхронізації стану між компонентами.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-lbl">Параметри</div>
+        <table class="pt">
+          <thead><tr><th>Параметр</th><th>Тип / Значення</th><th>Опис</th></tr></thead>
+          <tbody>
+            <tr><td>OP</td><td>OP path</td><td>Шлях до оператора, параметри якого відстежувати.</td></tr>
+            <tr><td>Parameters</td><td>рядок (список назв)</td><td>Назви параметрів через пробіл або * для всіх.</td></tr>
+            <tr><td>Value Change</td><td>toggle</td><td>Активувати onValueChange.</td></tr>
+            <tr><td>Pulse</td><td>toggle</td><td>Активувати onPulse для кнопкових параметрів.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="block">
+        <div class="block-lbl">Python — callback</div>
+        <pre>def onValueChange(par, prev):
+    # par.name — назва параметра
+    # par.val — поточне значення
+    # par.owner — оператор-власник
+    # prev — попереднє значення
+    print(f'{par.owner.name}.{par.name}: {prev} → {par.val}')
+
+    if par.name == 'Level':
+        # Синхронізуємо з іншим оператором
+        op('level_copy').par.Level = par.val
+
+def onPulse(par):
+    print('Пульс:', par.name)</pre>
+        <div class="net">
+          <div class="nr"><span class="nn nn-top">composite1 (Composite TOP)</span><span class="na"> ← </span><span class="nn nn-dat">paramexec1 (Param Execute DAT)</span><span class="nl">· відстежує par.Level</span></div>
+        </div>
+      </div>
+      <div class="tags"><span class="tag">execute</span><span class="tag">параметри</span><span class="tag">events</span><span class="tag">python</span><span class="tag">моніторинг</span><span class="tag">реактивний</span></div>
+      <a class="doclink" href="https://docs.derivative.ca/Parameter_Execute_DAT" target="_blank">docs.derivative.ca/Parameter_Execute_DAT ↗</a>
+    </div>
+
+    <!-- Keyboard In DAT ──────────────────────────────────── -->
+    <div class="op op-compact" id="keyboardin-dat">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(184,124,212,0.15);color:var(--dat-col);border:1px solid rgba(184,124,212,0.3);">DAT</span>
+        <div class="op-tb">
+          <div class="op-h3">Keyboard In DAT</div>
+          <div class="op-sub">keyboardInDAT · введення · потік клавіатури</div>
+        </div>
+      </div>
+      <div class="cols">
+        <div class="block">
+          <div class="block-lbl">Опис</div>
+          <p>Отримує текстовий потік введення з клавіатури (символи, не коди клавіш). Кожен введений символ або рядок потрапляє у таблицю DAT. Корисно для текстових інтерфейсів, чату, інтерактивних інсталяцій із клавіатурним введенням.</p>
+          <div class="warn"><strong>Увага</strong>Keyboard In DAT отримує текстові символи, а не натискання клавіш (не F1, Ctrl тощо). Для клавіш-команд — використовуйте CHOP Execute з Keyboard CHOP.</div>
+        </div>
+        <div class="block">
+          <div class="block-lbl">Параметри</div>
+          <table class="pt">
+            <thead><tr><th>Параметр</th><th>Опис</th></tr></thead>
+            <tbody>
+              <tr><td>Active</td><td>Активує прийом вводу з клавіатури.</td></tr>
+              <tr><td>Max Lines</td><td>Максимальна кількість рядків у таблиці.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="tags"><span class="tag">клавіатура</span><span class="tag">введення</span><span class="tag">текст</span><span class="tag">інтерактивний</span></div>
+      <a class="doclink" href="https://docs.derivative.ca/Keyboard_In_DAT" target="_blank">docs.derivative.ca/Keyboard_In_DAT ↗</a>
+    </div>
+
+    <!-- Touch In DAT ─────────────────────────────────────── -->
+    <div class="op op-compact" id="touchin-dat">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(184,124,212,0.15);color:var(--dat-col);border:1px solid rgba(184,124,212,0.3);">DAT</span>
+        <div class="op-tb">
+          <div class="op-h3">Touch In DAT</div>
+          <div class="op-sub">touchInDAT · мережа · прийом DAT між TD-процесами</div>
+        </div>
+      </div>
+      <div class="cols">
+        <div class="block">
+          <div class="block-lbl">Опис</div>
+          <p>Приймає DAT-таблицю від іншого TouchDesigner-процесу по мережі (TouchOut DAT → TouchIn DAT). Використовується для розподілених систем та multi-machine сетапів. Пара Touch In/Out — стандарт для синхронізації між TD-інсталяціями.</p>
+        </div>
+        <div class="block">
+          <div class="block-lbl">Параметри</div>
+          <table class="pt">
+            <thead><tr><th>Параметр</th><th>Опис</th></tr></thead>
+            <tbody>
+              <tr><td>Network Port</td><td>Порт для прийому даних від Touch Out DAT.</td></tr>
+              <tr><td>Active</td><td>Активує прийом.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="tags"><span class="tag">мережа</span><span class="tag">multi-machine</span><span class="tag">синхронізація</span><span class="tag">dat</span></div>
+      <a class="doclink" href="https://docs.derivative.ca/Touch_In_DAT" target="_blank">docs.derivative.ca/Touch_In_DAT ↗</a>
+    </div>
+
+    <!-- Touch Out DAT ────────────────────────────────────── -->
+    <div class="op op-compact" id="touchout-dat">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(184,124,212,0.15);color:var(--dat-col);border:1px solid rgba(184,124,212,0.3);">DAT</span>
+        <div class="op-tb">
+          <div class="op-h3">Touch Out DAT</div>
+          <div class="op-sub">touchOutDAT · мережа · відправка DAT між TD-процесами</div>
+        </div>
+      </div>
+      <div class="cols">
+        <div class="block">
+          <div class="block-lbl">Опис</div>
+          <p>Відправляє DAT-таблицю в інший TouchDesigner-процес по мережі. Є парою для Touch In DAT. Ідеальний для multi-machine перформансних сетапів де потрібно синхронізувати таблиці конфігурацій або списків сцен.</p>
+        </div>
+        <div class="block">
+          <div class="block-lbl">Параметри</div>
+          <table class="pt">
+            <thead><tr><th>Параметр</th><th>Опис</th></tr></thead>
+            <tbody>
+              <tr><td>Network Address</td><td>IP-адреса машини-одержувача.</td></tr>
+              <tr><td>Network Port</td><td>Порт Touch In DAT на стороні одержувача.</td></tr>
+              <tr><td>Active</td><td>Активує відправку.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="tags"><span class="tag">мережа</span><span class="tag">multi-machine</span><span class="tag">синхронізація</span><span class="tag">dat</span></div>
+      <a class="doclink" href="https://docs.derivative.ca/Touch_Out_DAT" target="_blank">docs.derivative.ca/Touch_Out_DAT ↗</a>
+    </div>
+
+  </div><!-- /ops-wrap виконання -->
+
+  <footer class="footer">
+    <div>TouchDesigner Довідник · DAT Operators</div>
+    <div><a href="https://docs.derivative.ca" target="_blank">docs.derivative.ca</a></div>
+    <div>2023.x+ · Українська</div>
+  </footer>
+</main>
+</div>
+</body>
+</html>

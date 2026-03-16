@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MAT Operators — TouchDesigner Довідник</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+  <div class="sb-header">
+    <div class="sb-logo">TD Довідник</div>
+    <div class="sb-title">MAT Operators</div>
+  </div>
+  <nav class="sb-nav">
+    <div class="sb-section">Розділи</div>
+    <a class="sb-link" href="index.html"><span class="sb-dot d-acc"></span>Головна</a>
+    <a class="sb-link sb-top" href="tops.html"><span class="sb-dot d-top"></span>TOP Operators</a>
+    <a class="sb-link sb-chop" href="chops.html"><span class="sb-dot d-chop"></span>CHOP Operators</a>
+    <a class="sb-link sb-sop" href="sops.html"><span class="sb-dot d-sop"></span>SOP Operators</a>
+    <a class="sb-link sb-dat" href="dats.html"><span class="sb-dot d-dat"></span>DAT Operators</a>
+    <a class="sb-link sb-mat active" href="mats.html"><span class="sb-dot d-mat"></span>MAT Operators</a>
+    <a class="sb-link sb-comp" href="comps.html"><span class="sb-dot d-comp"></span>COMP Operators</a>
+    <div class="sb-divider"></div>
+    <div class="sb-section" style="color:var(--mat-col)">Матеріали</div>
+    <a class="sb-link sb-mat" href="#phong-mat"><span class="sb-dot d-mat"></span>Phong MAT</a>
+    <a class="sb-link sb-mat" href="#pbr-mat"><span class="sb-dot d-mat"></span>PBR MAT</a>
+    <a class="sb-link sb-mat" href="#glsl-mat"><span class="sb-dot d-mat"></span>GLSL MAT</a>
+    <a class="sb-link sb-mat" href="#constant-mat"><span class="sb-dot d-mat"></span>Constant MAT</a>
+    <a class="sb-link sb-mat" href="#wireframe-mat"><span class="sb-dot d-mat"></span>Wireframe MAT</a>
+    <a class="sb-link sb-mat" href="#depth-mat"><span class="sb-dot d-mat"></span>Depth MAT</a>
+    <a class="sb-link sb-mat" href="#shadow-mat"><span class="sb-dot d-mat"></span>Shadow MAT</a>
+    <a class="sb-link sb-mat" href="#in-mat"><span class="sb-dot d-mat"></span>In MAT</a>
+    <a class="sb-link sb-mat" href="#out-mat"><span class="sb-dot d-mat"></span>Out MAT</a>
+    <a class="sb-link sb-mat" href="#null-mat"><span class="sb-dot d-mat"></span>Null MAT</a>
+    <a class="sb-link sb-mat" href="#select-mat"><span class="sb-dot d-mat"></span>Select MAT</a>
+  </nav>
+</aside>
+<main class="main">
+  <div class="qnav">
+    <a class="qn qn-top" href="tops.html">TOP</a>
+    <a class="qn qn-chop" href="chops.html">CHOP</a>
+    <a class="qn qn-sop" href="sops.html">SOP</a>
+    <a class="qn qn-dat" href="dats.html">DAT</a>
+    <a class="qn qn-mat" href="mats.html">MAT</a>
+    <a class="qn qn-comp" href="comps.html">COMP</a>
+  </div>
+  <div class="page-header">
+    <div class="ph-tag" style="color:var(--mat-col)">05 · Material Operators</div>
+    <h1 class="ph-h1" style="color:var(--mat-col)">MAT Operators</h1>
+    <p class="ph-desc">Material Operators (MAT) визначають зовнішній вигляд 3D-геометрії при рендерингу через Render TOP. Від класичного освітлення Phong до фізично коректного PBR та кастомних GLSL шейдерів.</p>
+    <div class="ph-meta">
+      <span class="ph-badge" style="background:rgba(212,132,64,0.15);color:var(--mat-col);border:1px solid rgba(212,132,64,0.3);">11 операторів</span>
+    </div>
+  </div>
+
+  <!-- ─── КАТЕГОРІЯ: Стандартні матеріали ─── -->
+  <div class="cat-header">
+    <h2 class="cat-h2" style="color:var(--mat-col)">Стандартні матеріали</h2>
+    <p class="cat-desc">Готові матеріали з вбудованими моделями освітлення — від класичного Phong до сучасного PBR.</p>
+  </div>
+  <div class="ops-wrap">
+
+    <!-- Phong MAT -->
+    <div id="phong-mat" class="op">
+      <a class="back" href="#">↑ Повернутися</a>
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(212,132,64,0.15);color:var(--mat-col);border:1px solid rgba(212,132,64,0.3);">MAT</span>
+        <div class="op-tb">
+          <h3 class="op-h3">Phong MAT</h3>
+          <div class="op-sub">Класичне освітлення Phong — Ambient + Diffuse + Specular</div>
+        </div>
+      </div>
+      <div class="io">
+        <div class="io-i"><span class="io-dot" style="background:var(--text-dim);opacity:0.4"></span>Вхід: немає (підключається до Geometry COMP через параметр Material)</div>
+        <div class="io-i"><span class="io-dot" style="background:var(--mat-col)"></span>Вихід: 1 MAT (матеріал для рендерингу)</div>
+      </div>
+      <div class="cols">
+        <div class="block">
+          <div class="block-lbl">Опис</div>
+          <p>Phong MAT реалізує класичну модель освітлення Phong/Blinn-Phong. Включає три компоненти: Ambient (фонове освітлення), Diffuse (розсіяне від джерела світла), Specular (дзеркальний відблиск). Підтримує текстури, прозорість та bump mapping. Швидший за PBR — ідеальний вибір для більшості не-фотореалістичних проєктів.</p>
+        </div>
+        <div class="block">
+          <div class="block-lbl">Поради</div>
+          <ul>
+            <li>Color Map — основна текстура поверхні (Diffuse map)</li>
+            <li>Specular Map — маска блиску (де блищить, а де ні)</li>
+            <li>Bump Map — псевдо-рельєф без додаткової геометрії</li>
+            <li>Shininess — чим більше значення, тим менший і яскравіший відблиск</li>
+            <li>Alpha — прозорість 0–1 або через маску</li>
+            <li>Для відключення освітлення — використовуй Constant MAT</li>
+          </ul>
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-lbl">Параметри (вкладка Phong)</div>
+        <table class="pt">
+          <thead><tr><th>Параметр</th><th>Тип</th><th>Опис</th></tr></thead>
+          <tbody>
+            <tr><td>Color</td><td>RGBA</td><td>Основний diffuse колір матеріалу</td></tr>
+            <tr><td>Color Map</td><td>TOP</td><td>Текстура для diffuse кольору (перемножується з Color)</td></tr>
+            <tr><td>Ambient</td><td>RGBA</td><td>Фоновий колір — видний навіть на боці без прямого освітлення</td></tr>
+            <tr><td>Ambient Map</td><td>TOP</td><td>Текстура ambient кольору</td></tr>
+            <tr><td>Specular Color</td><td>RGBA</td><td>Колір specular-відблиску (зазвичай білий або світлий)</td></tr>
+            <tr><td>Shininess</td><td>Float 1–256</td><td>Розмір specular-відблиску. 1=великий/розмитий, 256=маленький/чіткий</td></tr>
+            <tr><td>Specular Map</td><td>TOP</td><td>Маска інтенсивності specular — R-канал визначає яскравість відблиску</td></tr>
+            <tr><td>Emit Color</td><td>RGBA</td><td>Колір самосвічення (не освітлює інші об'єкти)</td></tr>
+            <tr><td>Emit Map</td><td>TOP</td><td>Текстура самосвічення</td></tr>
+            <tr><td>Bump Map</td><td>TOP</td><td>Карта рельєфу (grayscale = bump, RGB = normal map)</td></tr>
+            <tr><td>Bump Scale</td><td>Float</td><td>Сила ефекту bump mapping</td></tr>
+            <tr><td>Alpha</td><td>Float 0–1</td><td>Глобальна прозорість матеріалу</td></tr>
+            <tr><td>Alpha Map</td><td>TOP</td><td>Текстура прозорості (A-канал або grayscale)</td></tr>
+            <tr><td>Alpha Test</td><td>Toggle + Float</td><td>Відсікання пікселів нижче порогу прозорості (різкий cutout)</td></tr>
+            <tr><td>Cull Face</td><td>Menu</td><td>Яка сторона полігона не рендериться: Back / Front / Off</td></tr>
+            <tr><td>Depth Test</td><td>Toggle</td><td>Перевірка глибини — вимкнути для завжди видимих об'єктів</td></tr>
+            <tr><td>Depth Write</td><td>Toggle</td><td>Запис у буфер глибини</td></tr>
+            <tr><td>Blend Mode</td><td>Menu</td><td>Режим змішування: Solid / Alpha Blend / Additive / Premultiplied Alpha</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="block">
+        <div class="block-lbl">Параметри (вкладка Deform)</div>
+        <table class="pt">
+          <thead><tr><th>Параметр</th><th>Тип</th><th>Опис</th></tr></thead>
+          <tbody>
+            <tr><td>Deform</td><td>Toggle</td><td>Увімкнути деформацію вершин (skinning)</td></tr>
+            <tr><td>Skeleton Root Path</td><td>Path</td><td>Шлях до кореневого COMP скелета</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="block">
+        <div class="block-lbl">Приклад мережі</div>
+        <div class="net">
+          <div class="nr">
+            <span class="nn nn-top">Noise TOP</span>
+            <span class="na">→</span>
+            <span class="nn nn-mat">Phong MAT</span>
+            <span class="nl">(Color Map)</span>
+          </div>
+          <div class="nr" style="margin-top:4px;">
+            <span class="nn nn-sop">Box SOP</span>
+            <span class="na">→</span>
+            <span class="nn nn-comp">Geometry COMP</span>
+            <span class="nl">(Material = phong1)</span>
+          </div>
+          <div class="nr" style="margin-top:4px;">
+            <span class="nn nn-comp">Geometry COMP</span>
+            <span class="na">+</span>
+            <span class="nn nn-comp">Camera COMP</span>
+            <span class="na">+</span>
+            <span class="nn nn-comp">Light COMP</span>
+            <span class="na">→</span>
+            <span class="nn nn-top">Render TOP</span>
+          </div>
+        </div>
+      </div>
+      <div class="tags">
+        <span class="tag">Rendering</span><span class="tag">3D</span><span class="tag">Lighting</span><span class="tag">Texture</span>
+      </div>
+      <a class="doclink" href="https://docs.derivative.ca/Phong_MAT" target="_blank">↗ docs.derivative.ca/Phong_MAT</a>
+    </div>
+
+    <!-- PBR MAT -->
+    <div id="pbr-mat" class="op">
+      <a class="back" href="#">↑ Повернутися</a>
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(212,132,64,0.15);color:var(--mat-col);border:1px solid rgba(212,132,64,0.3);">MAT</span>
+        <div class="op-tb">
+          <h3 class="op-h3">PBR MAT</h3>
+          <div class="op-sub">Physically Based Rendering — фізично коректна модель матеріалу</div>
+        </div>
+      </div>
+      <div class="io">
+        <div class="io-i"><span class="io-dot" style="background:var(--text-dim);opacity:0.4"></span>Вхід: немає (підключається до Geometry COMP через параметр Material)</div>
+        <div class="io-i"><span class="io-dot" style="background:var(--mat-col)"></span>Вихід: 1 MAT (фізично коректний матеріал)</div>
+      </div>
+      <div class="cols">
+        <div class="block">
+          <div class="block-lbl">Опис</div>
+          <p>PBR MAT реалізує модель Physically Based Rendering на основі metallic/roughness workflow. Фізично коректно симулює взаємодію світла з матеріалом — метали, діелектрики, шорсткі та гладкі поверхні. Підтримує Image-Based Lighting (IBL) через Environment Map. Стандарт для фотореалістичної 3D-графіки, але дорожчий за Phong.</p>
+        </div>
+        <div class="block">
+          <div class="block-lbl">Поради</div>
+          <ul>
+            <li>Metallic 0 = діелектрик (пластик, каміння), 1 = метал</li>
+            <li>Roughness 0 = ідеально гладка дзеркальна поверхня, 1 = матова</li>
+            <li>Environment Map суттєво впливає на реалістичність відображень</li>
+            <li>Normal Map (не Bump Map!) для детальних рельєфів</li>
+            <li>Occlusion Map потемнює западини — подарує глибину деталям</li>
+            <li>Emissive Map для самосвітних частин (LED, вогонь тощо)</li>
+          </ul>
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-lbl">Параметри (вкладка PBR)</div>
+        <table class="pt">
+          <thead><tr><th>Параметр</th><th>Тип</th><th>Опис</th></tr></thead>
+          <tbody>
+            <tr><td>Base Color</td><td>RGBA</td><td>Основний колір матеріалу (albedo). Для металів — колір відображення, для діелектриків — diffuse колір</td></tr>
+            <tr><td>Base Color Map</td><td>TOP</td><td>Albedo текстура (лінійний простір кольорів)</td></tr>
+            <tr><td>Metallic</td><td>Float 0–1</td><td>Ступінь металічності поверхні. 0 = діелектрик, 1 = метал</td></tr>
+            <tr><td>Metallic Map</td><td>TOP</td><td>Текстура metallic (зазвичай B-канал ORM map)</td></tr>
+            <tr><td>Roughness</td><td>Float 0–1</td><td>Шорсткість поверхні. 0 = гладка дзеркальна, 1 = повністю матова</td></tr>
+            <tr><td>Roughness Map</td><td>TOP</td><td>Текстура roughness (зазвичай G-канал ORM map)</td></tr>
+            <tr><td>Normal Map</td><td>TOP</td><td>Карта нормалей RGB для деталізації рельєфу без зміни геометрії</td></tr>
+            <tr><td>Normal Scale</td><td>Float</td><td>Сила ефекту normal map</td></tr>
+            <tr><td>Emissive Color</td><td>RGBA</td><td>Колір самосвічення матеріалу (не освітлює сцену)</td></tr>
+            <tr><td>Emissive Map</td><td>TOP</td><td>Текстура самосвічення</td></tr>
+            <tr><td>Emissive Scale</td><td>Float</td><td>Інтенсивність самосвічення (HDR значення &gt;1 для bloom)</td></tr>
+            <tr><td>Occlusion Map</td><td>TOP</td><td>Ambient occlusion map — затемнення западин і кутів (R-канал ORM map)</td></tr>
+            <tr><td>Occlusion Scale</td><td>Float 0–1</td><td>Сила ефекту ambient occlusion</td></tr>
+            <tr><td>Environment Map</td><td>TOP</td><td>IBL (Image-Based Lighting) — кубічна або equirectangular текстура оточення для відображень</td></tr>
+            <tr><td>Environment Level</td><td>Float</td><td>Інтенсивність Environment Map</td></tr>
+            <tr><td>Alpha</td><td>Float 0–1</td><td>Глобальна прозорість матеріалу</td></tr>
+            <tr><td>Alpha Map</td><td>TOP</td><td>Текстура прозорості</td></tr>
+            <tr><td>Cull Face</td><td>Menu</td><td>Яка сторона не рендериться: Back / Front / Off</td></tr>
+            <tr><td>Blend Mode</td><td>Menu</td><td>Режим змішування: Solid / Alpha Blend / Additive</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="block">
+        <div class="block-lbl">ORM Texture Packing</div>
+        <p>Стандартна практика: пакувати Occlusion (R), Roughness (G), Metallic (B) в одну текстуру — ORM map. Економить пам'ять і текстурні слоти. В TouchDesigner це можна зробити через Shuffle TOP або GLSL TOP.</p>
+      </div>
+      <div class="block">
+        <div class="block-lbl">Приклад мережі</div>
+        <div class="net">
+          <div class="nr">
+            <span class="nn nn-top">Movie File In TOP</span>
+            <span class="nl">(albedo.png)</span>
+            <span class="na">→</span>
+            <span class="nn nn-mat">PBR MAT</span>
+            <span class="nl">(Base Color Map)</span>
+          </div>
+          <div class="nr" style="margin-top:4px;">
+            <span class="nn nn-top">Movie File In TOP</span>
+            <span class="nl">(orm.png)</span>
+            <span class="na">→</span>
+            <span class="nn nn-mat">PBR MAT</span>
+            <span class="nl">(Occlusion/Roughness/Metallic Maps)</span>
+          </div>
+          <div class="nr" style="margin-top:4px;">
+            <span class="nn nn-sop">Sphere SOP</span>
+            <span class="na">→</span>
+            <span class="nn nn-comp">Geometry COMP</span>
+            <span class="nl">(Material = pbr1)</span>
+            <span class="na">→</span>
+            <span class="nn nn-top">Render TOP</span>
+          </div>
+        </div>
+      </div>
+      <div class="tags">
+        <span class="tag">Rendering</span><span class="tag">PBR</span><span class="tag">Photorealistic</span><span class="tag">IBL</span>
+      </div>
+      <a class="doclink" href="https://docs.derivative.ca/PBR_MAT" target="_blank">↗ docs.derivative.ca/PBR_MAT</a>
+    </div>
+
+  </div><!-- /ops-wrap -->
+
+  <!-- ─── КАТЕГОРІЯ: Програмовані матеріали ─── -->
+  <div class="cat-header">
+    <h2 class="cat-h2" style="color:var(--mat-col)">Програмовані матеріали</h2>
+    <p class="cat-desc">Матеріали з повним контролем над шейдерним кодом — для кастомних ефектів та алгоритмічної графіки.</p>
+  </div>
+  <div class="ops-wrap">
+
+    <!-- GLSL MAT -->
+    <div id="glsl-mat" class="op">
+      <a class="back" href="#">↑ Повернутися</a>
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(212,132,64,0.15);color:var(--mat-col);border:1px solid rgba(212,132,64,0.3);">MAT</span>
+        <div class="op-tb">
+          <h3 class="op-h3">GLSL MAT</h3>
+          <div class="op-sub">Кастомний vertex + fragment шейдер для 3D-геометрії</div>
+        </div>
+      </div>
+      <div class="io">
+        <div class="io-i"><span class="io-dot" style="background:var(--text-dim);opacity:0.4"></span>Вхід: до 8 TOP (як sampler2D uniforms)</div>
+        <div class="io-i"><span class="io-dot" style="background:var(--mat-col)"></span>Вихід: 1 MAT (кастомний шейдерний матеріал)</div>
+      </div>
+      <div class="cols">
+        <div class="block">
+          <div class="block-lbl">Опис</div>
+          <p>GLSL MAT — найгнучкіший матеріал у TouchDesigner. Дозволяє написати власний vertex shader (трансформація вершин) та fragment/pixel shader (колір кожного пікселя). Підтримує до 64 кастомних uniforms (float, vec2, vec3, vec4, sampler2D). Необхідне знання GLSL 3.30+.</p>
+        </div>
+        <div class="block">
+          <div class="block-lbl">Поради</div>
+          <ul>
+            <li>TouchDesigner надає вбудовані функції: <code>TDDeform(P)</code>, <code>TDWorldToProj()</code></li>
+            <li>Uniforms додаються через Custom Parameters на вкладці Vectors/Samplers</li>
+            <li>Підключені TOP автоматично стають sampler2D uniforms (sTD2DInputs[])</li>
+            <li>Використовуй <code>uv[0]</code> для UV-координат з геометрії</li>
+            <li>Vertex shader — можна анімувати геометрію без SOP</li>
+          </ul>
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-lbl">Параметри</div>
+        <table class="pt">
+          <thead><tr><th>Параметр</th><th>Тип</th><th>Опис</th></tr></thead>
+          <tbody>
+            <tr><td>Vertex Shader</td><td>DAT</td><td>Посилання на DAT з GLSL-кодом vertex shader</td></tr>
+            <tr><td>Pixel Shader</td><td>DAT</td><td>Посилання на DAT з GLSL-кодом fragment (pixel) shader</td></tr>
+            <tr><td>Output</td><td>Menu</td><td>Кількість color outputs: 1–8 (для MRT — Multiple Render Targets)</td></tr>
+            <tr><td>Cull Face</td><td>Menu</td><td>Back / Front / Off — яка сторона полігона прихована</td></tr>
+            <tr><td>Depth Test</td><td>Toggle</td><td>Перевірка z-buffer</td></tr>
+            <tr><td>Depth Write</td><td>Toggle</td><td>Запис у буфер глибини</td></tr>
+            <tr><td>Blend Mode</td><td>Menu</td><td>Solid / Alpha Blend / Additive / Premultiplied Alpha</td></tr>
+            <tr><td>Vectors 1–4</td><td>vec4</td><td>Кастомні float/vec2/vec3/vec4 uniforms</td></tr>
+            <tr><td>Samplers 1–N</td><td>TOP</td><td>Текстурні uniforms (доступні як sTD2DInputs[N] або через ім'я)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="block">
+        <div class="block-lbl">Приклад: Vertex Shader</div>
+        <pre>// GLSL MAT — Vertex Shader (мінімальний)
+// TouchDesigner передає стандартні атрибути через in-змінні
+
+out vec3 vNorm;     // передаємо нормаль у fragment shader
+out vec2 vUV;       // передаємо UV координати
+
+void main() {
+    // TDDeform(P) — застосовує деформацію (skinning, instancing тощо)
+    // TDWorldToProj() — переводить з world space у clip space
+    gl_Position = TDWorldToProj(TDDeform(P));
+
+    // Нормаль у world space для освітлення
+    vNorm = TDDeformNorm(N);
+
+    // UV з першого UV-каналу геометрії
+    vUV = uv[0].st;
+}</pre>
+      </div>
+      <div class="block">
+        <div class="block-lbl">Приклад: Fragment Shader</div>
+        <pre>// GLSL MAT — Fragment Shader
+// Простий градієнтний матеріал з текстурою
+
+uniform sampler2D sTD2DInputs[1]; // перший підключений TOP
+uniform float uTime;              // кастомний uniform (додай у Custom Params)
+
+in vec3 vNorm;
+in vec2 vUV;
+out vec4 fragColor;   // вихідний колір пікселя
+
+void main() {
+    // Зразок кольору з текстури
+    vec4 texColor = texture(sTD2DInputs[0], vUV);
+
+    // Просте diffuse освітлення (dot product нормалі та напрямку світла)
+    vec3 lightDir = normalize(vec3(0.5, 1.0, 0.5));
+    float diff = max(dot(normalize(vNorm), lightDir), 0.0);
+
+    // Анімований колір через uTime
+    vec3 tintColor = vec3(
+        sin(uTime * 0.5) * 0.5 + 0.5,
+        cos(uTime * 0.3) * 0.5 + 0.5,
+        0.7
+    );
+
+    fragColor = vec4(texColor.rgb * tintColor * (diff + 0.2), texColor.a);
+}</pre>
+      </div>
+      <div class="block">
+        <div class="block-lbl">Вбудовані змінні TouchDesigner</div>
+        <table class="pt">
+          <thead><tr><th>Змінна/Функція</th><th>Де</th><th>Опис</th></tr></thead>
+          <tbody>
+            <tr><td>P</td><td>Vertex</td><td>Позиція вершини (vec4) у local space</td></tr>
+            <tr><td>N</td><td>Vertex</td><td>Нормаль вершини (vec3)</td></tr>
+            <tr><td>uv[0..7]</td><td>Vertex</td><td>UV-координати по каналах (vec4)</td></tr>
+            <tr><td>Cd</td><td>Vertex</td><td>Vertex color (vec4)</td></tr>
+            <tr><td>TDDeform(P)</td><td>Vertex</td><td>Застосовує instancing та deform до позиції</td></tr>
+            <tr><td>TDWorldToProj()</td><td>Vertex</td><td>Переводить world-координати у clip space</td></tr>
+            <tr><td>TDDeformNorm(N)</td><td>Vertex</td><td>Деформована нормаль у world space</td></tr>
+            <tr><td>sTD2DInputs[N]</td><td>Fragment</td><td>Підключені 2D текстури (TOP на входах)</td></tr>
+            <tr><td>sTDCubeInputs[N]</td><td>Fragment</td><td>Підключені Cube Map текстури</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="block">
+        <div class="block-lbl">Приклад мережі</div>
+        <div class="net">
+          <div class="nr">
+            <span class="nn nn-dat">Text DAT</span>
+            <span class="nl">(vertex.glsl)</span>
+            <span class="na">→</span>
+            <span class="nn nn-mat">GLSL MAT</span>
+            <span class="nl">(Vertex Shader)</span>
+          </div>
+          <div class="nr" style="margin-top:4px;">
+            <span class="nn nn-dat">Text DAT</span>
+            <span class="nl">(pixel.glsl)</span>
+            <span class="na">→</span>
+            <span class="nn nn-mat">GLSL MAT</span>
+            <span class="nl">(Pixel Shader)</span>
+          </div>
+          <div class="nr" style="margin-top:4px;">
+            <span class="nn nn-top">Noise TOP</span>
+            <span class="na">→</span>
+            <span class="nn nn-mat">GLSL MAT</span>
+            <span class="nl">(Input 0 → sTD2DInputs[0])</span>
+          </div>
+        </div>
+      </div>
+      <div class="tags">
+        <span class="tag">GLSL</span><span class="tag">Shader</span><span class="tag">Custom</span><span class="tag">Procedural</span>
+      </div>
+      <a class="doclink" href="https://docs.derivative.ca/GLSL_MAT" target="_blank">↗ docs.derivative.ca/GLSL_MAT</a>
+    </div>
+
+  </div><!-- /ops-wrap -->
+
+  <!-- ─── КАТЕГОРІЯ: Спеціальні матеріали ─── -->
+  <div class="cat-header">
+    <h2 class="cat-h2" style="color:var(--mat-col)">Спеціальні матеріали</h2>
+    <p class="cat-desc">Матеріали для конкретних задач — debug, wireframe, depth pass, тіні.</p>
+  </div>
+  <div class="ops-wrap">
+
+    <!-- Constant MAT -->
+    <div id="constant-mat" class="op">
+      <a class="back" href="#">↑ Повернутися</a>
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(212,132,64,0.15);color:var(--mat-col);border:1px solid rgba(212,132,64,0.3);">MAT</span>
+        <div class="op-tb">
+          <h3 class="op-h3">Constant MAT</h3>
+          <div class="op-sub">Суцільний колір без освітлення — unlit матеріал</div>
+        </div>
+      </div>
+      <div class="io">
+        <div class="io-i"><span class="io-dot" style="background:var(--text-dim);opacity:0.4"></span>Вхід: немає</div>
+        <div class="io-i"><span class="io-dot" style="background:var(--mat-col)"></span>Вихід: 1 MAT (unlit матеріал)</div>
+      </div>
+      <div class="cols">
+        <div class="block">
+          <div class="block-lbl">Опис</div>
+          <p>Constant MAT рендерить геометрію суцільним кольором або текстурою без будь-якого освітлення. Не реагує на Light COMP у сцені. Корисний для: DEBUG-рендерингу (перевірка форми геометрії), wireframe overlay, елементів де освітлення зайве (skybox, UI-елементи у 3D, маски).</p>
+        </div>
+        <div class="block">
+          <div class="block-lbl">Поради</div>
+          <ul>
+            <li>Найшвидший MAT — ідеальний для великої кількості об'єктів без освітлення</li>
+            <li>Color Map перемножується на Color — використовуй білий Color для "чистої" текстури</li>
+            <li>Alpha через Color.A або Alpha Map</li>
+            <li>Blend Mode Additive — для емісійних ефектів (іскри, свічення)</li>
+          </ul>
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-lbl">Параметри</div>
+        <table class="pt">
+          <thead><tr><th>Параметр</th><th>Тип</th><th>Опис</th></tr></thead>
+          <tbody>
+            <tr><td>Color</td><td>RGBA</td><td>Основний колір матеріалу (без освітлення)</td></tr>
+            <tr><td>Color Map</td><td>TOP</td><td>Текстура кольору — перемножується з Color</td></tr>
+            <tr><td>Alpha</td><td>Float 0–1</td><td>Глобальна прозорість</td></tr>
+            <tr><td>Alpha Map</td><td>TOP</td><td>Текстура прозорості</td></tr>
+            <tr><td>Cull Face</td><td>Menu</td><td>Back / Front / Off</td></tr>
+            <tr><td>Depth Test</td><td>Toggle</td><td>Перевірка буфера глибини</td></tr>
+            <tr><td>Depth Write</td><td>Toggle</td><td>Запис у буфер глибини</td></tr>
+            <tr><td>Blend Mode</td><td>Menu</td><td>Solid / Alpha Blend / Additive / Premultiplied Alpha</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="block">
+        <div class="block-lbl">Приклад мережі</div>
+        <div class="net">
+          <div class="nr">
+            <span class="nn nn-sop">Sphere SOP</span>
+            <span class="na">→</span>
+            <span class="nn nn-comp">Geometry COMP</span>
+            <span class="nl">(Material = constant1)</span>
+          </div>
+          <div class="nr" style="margin-top:4px;">
+            <span class="nn nn-mat">Constant MAT</span>
+            <span class="nl">(Color = 1,0.5,0,1 · Blend = Additive)</span>
+          </div>
+        </div>
+      </div>
+      <div class="tags">
+        <span class="tag">Unlit</span><span class="tag">Debug</span><span class="tag">Fast</span>
+      </div>
+      <a class="doclink" href="https://docs.derivative.ca/Constant_MAT" target="_blank">↗ docs.derivative.ca/Constant_MAT</a>
+    </div>
+
+    <!-- Wireframe MAT -->
+    <div id="wireframe-mat" class="op">
+      <a class="back" href="#">↑ Повернутися</a>
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(212,132,64,0.15);color:var(--mat-col);border:1px solid rgba(212,132,64,0.3);">MAT</span>
+        <div class="op-tb">
+          <h3 class="op-h3">Wireframe MAT</h3>
+          <div class="op-sub">Рендеринг геометрії як сітки ліній та точок</div>
+        </div>
+      </div>
+      <div class="io">
+        <div class="io-i"><span class="io-dot" style="background:var(--text-dim);opacity:0.4"></span>Вхід: немає</div>
+        <div class="io-i"><span class="io-dot" style="background:var(--mat-col)"></span>Вихід: 1 MAT (wireframe матеріал)</div>
+      </div>
+      <div class="cols">
+        <div class="block">
+          <div class="block-lbl">Опис</div>
+          <p>Wireframe MAT відображає геометрію як сітку ліній (edges) та точок (vertices). Корисний для DEBUG (перевірка topology меша), для стилістичних wireframe-ефектів у проєктах, та для відображення структури SOP-геометрії. Не реагує на освітлення.</p>
+        </div>
+        <div class="block">
+          <div class="block-lbl">Поради</div>
+          <ul>
+            <li>Можна комбінувати з Phong MAT через Render TOP (два passes)</li>
+            <li>Line Width в пікселях — не залежить від відстані до камери</li>
+            <li>Point Width — видимість вершин незалежно від ліній</li>
+            <li>Для wireframe поверх solid — увімкни Depth Test з Polygon Offset</li>
+          </ul>
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-lbl">Параметри</div>
+        <table class="pt">
+          <thead><tr><th>Параметр</th><th>Тип</th><th>Опис</th></tr></thead>
+          <tbody>
+            <tr><td>Color</td><td>RGBA</td><td>Колір ліній сітки</td></tr>
+            <tr><td>Line Width</td><td>Float (px)</td><td>Товщина ліній у пікселях</td></tr>
+            <tr><td>Point Color</td><td>RGBA</td><td>Колір вершин (точок)</td></tr>
+            <tr><td>Point Width</td><td>Float (px)</td><td>Розмір вершин у пікселях</td></tr>
+            <tr><td>Depth Test</td><td>Toggle</td><td>Перевірка z-buffer (вимкни для накладання поверх)</td></tr>
+            <tr><td>Blend Mode</td><td>Menu</td><td>Solid / Alpha Blend / Additive</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="block">
+        <div class="block-lbl">Приклад мережі</div>
+        <div class="net">
+          <div class="nr">
+            <span class="nn nn-sop">Grid SOP</span>
+            <span class="na">→</span>
+            <span class="nn nn-comp">Geometry COMP</span>
+            <span class="nl">(Material = wireframe1)</span>
+            <span class="na">→</span>
+            <span class="nn nn-top">Render TOP</span>
+          </div>
+        </div>
+      </div>
+      <div class="tags">
+        <span class="tag">Debug</span><span class="tag">Wireframe</span><span class="tag">Topology</span>
+      </div>
+      <a class="doclink" href="https://docs.derivative.ca/Wireframe_MAT" target="_blank">↗ docs.derivative.ca/Wireframe_MAT</a>
+    </div>
+
+    <!-- Depth MAT -->
+    <div id="depth-mat" class="op">
+      <a class="back" href="#">↑ Повернутися</a>
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(212,132,64,0.15);color:var(--mat-col);border:1px solid rgba(212,132,64,0.3);">MAT</span>
+        <div class="op-tb">
+          <h3 class="op-h3">Depth MAT</h3>
+          <div class="op-sub">Візуалізація глибини (z-buffer) як колір</div>
+        </div>
+      </div>
+      <div class="io">
+        <div class="io-i"><span class="io-dot" style="background:var(--text-dim);opacity:0.4"></span>Вхід: немає</div>
+        <div class="io-i"><span class="io-dot" style="background:var(--mat-col)"></span>Вихід: 1 MAT (depth-based матеріал)</div>
+      </div>
+      <div class="cols">
+        <div class="block">
+          <div class="block-lbl">Опис</div>
+          <p>Depth MAT записує відстань від камери (z-значення) як градієнт кольору. Близькі об'єкти — світліші або темніші (залежно від Invert), далекі — навпаки. Використовується для depth-based ефектів у пост-обробці: fog, depth of field, volumetric ефекти. Рендериться у окремий Render TOP depth pass.</p>
+        </div>
+        <div class="block">
+          <div class="block-lbl">Поради</div>
+          <ul>
+            <li>Near/Far Range мають відповідати відстані об'єктів від камери</li>
+            <li>Invert — близько=чорний, далеко=білий (або навпаки)</li>
+            <li>Результат передається у Render TOP і далі обробляється в TOP-мережі</li>
+            <li>Корисно для маскування за глибиною через Composite TOP</li>
+          </ul>
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-lbl">Параметри</div>
+        <table class="pt">
+          <thead><tr><th>Параметр</th><th>Тип</th><th>Опис</th></tr></thead>
+          <tbody>
+            <tr><td>Near</td><td>Float</td><td>Відстань від камери, що відповідає 0 (чорному або білому)</td></tr>
+            <tr><td>Far</td><td>Float</td><td>Відстань від камери, що відповідає 1 (повний колір)</td></tr>
+            <tr><td>Invert</td><td>Toggle</td><td>Інвертувати градієнт глибини</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="block">
+        <div class="block-lbl">Приклад мережі</div>
+        <div class="net">
+          <div class="nr">
+            <span class="nn nn-sop">Sphere SOP</span>
+            <span class="na">→</span>
+            <span class="nn nn-comp">Geometry COMP</span>
+            <span class="nl">(Material = depth1)</span>
+          </div>
+          <div class="nr" style="margin-top:4px;">
+            <span class="nn nn-comp">Geometry COMP</span>
+            <span class="na">+</span>
+            <span class="nn nn-comp">Camera COMP</span>
+            <span class="na">→</span>
+            <span class="nn nn-top">Render TOP</span>
+            <span class="nl">(depth pass)</span>
+            <span class="na">→</span>
+            <span class="nn nn-top">Level TOP</span>
+            <span class="nl">(post-process)</span>
+          </div>
+        </div>
+      </div>
+      <div class="tags">
+        <span class="tag">Depth</span><span class="tag">Post-process</span><span class="tag">Z-buffer</span>
+      </div>
+      <a class="doclink" href="https://docs.derivative.ca/Depth_MAT" target="_blank">↗ docs.derivative.ca/Depth_MAT</a>
+    </div>
+
+    <!-- Shadow MAT -->
+    <div id="shadow-mat" class="op">
+      <a class="back" href="#">↑ Повернутися</a>
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(212,132,64,0.15);color:var(--mat-col);border:1px solid rgba(212,132,64,0.3);">MAT</span>
+        <div class="op-tb">
+          <h3 class="op-h3">Shadow MAT</h3>
+          <div class="op-sub">Матеріал для поверхонь, що приймають тіні (shadow receiver)</div>
+        </div>
+      </div>
+      <div class="io">
+        <div class="io-i"><span class="io-dot" style="background:var(--text-dim);opacity:0.4"></span>Вхід: немає</div>
+        <div class="io-i"><span class="io-dot" style="background:var(--mat-col)"></span>Вихід: 1 MAT (shadow receiver матеріал)</div>
+      </div>
+      <div class="cols">
+        <div class="block">
+          <div class="block-lbl">Опис</div>
+          <p>Shadow MAT призначений для поверхонь, які повинні відображати тіні від інших об'єктів (shadow receiver), при цьому залишаючись невидимими або прозорими. Типове використання — невидима підлога/площина що показує лише тіні від 3D-об'єктів поверх відеопотоку або фону. Потребує Light COMP з увімкненими тінями.</p>
+        </div>
+        <div class="block">
+          <div class="block-lbl">Поради</div>
+          <ul>
+            <li>Opacity 0 = повністю прозора поверхня, видно тільки тінь</li>
+            <li>Opacity 1 = чорна тінь на видимій поверхні</li>
+            <li>Light COMP потребує Shadow Map увімкненого для роботи</li>
+            <li>Blur пом'якшує краї тіні (PCF — Percentage Closer Filtering)</li>
+          </ul>
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-lbl">Параметри</div>
+        <table class="pt">
+          <thead><tr><th>Параметр</th><th>Тип</th><th>Опис</th></tr></thead>
+          <tbody>
+            <tr><td>Opacity</td><td>Float 0–1</td><td>Непрозорість поверхні поза тінню. 0 = повністю прозора (тільки тінь)</td></tr>
+            <tr><td>Shadow Color</td><td>RGBA</td><td>Колір тіні (зазвичай темний, напівпрозорий)</td></tr>
+            <tr><td>Blur</td><td>Float</td><td>Розмиття країв тіні (м'яка тінь)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="block">
+        <div class="block-lbl">Приклад мережі</div>
+        <div class="net">
+          <div class="nr">
+            <span class="nn nn-sop">Grid SOP</span>
+            <span class="nl">(підлога)</span>
+            <span class="na">→</span>
+            <span class="nn nn-comp">Geometry COMP</span>
+            <span class="nl">(Material = shadow1)</span>
+          </div>
+          <div class="nr" style="margin-top:4px;">
+            <span class="nn nn-comp">Light COMP</span>
+            <span class="nl">(Shadow Map = ON)</span>
+            <span class="na">+</span>
+            <span class="nn nn-comp">Geometry COMP</span>
+            <span class="nl">(shadow caster)</span>
+            <span class="na">→</span>
+            <span class="nn nn-top">Render TOP</span>
+          </div>
+        </div>
+      </div>
+      <div class="tags">
+        <span class="tag">Shadow</span><span class="tag">Lighting</span><span class="tag">Compositing</span>
+      </div>
+      <a class="doclink" href="https://docs.derivative.ca/Shadow_MAT" target="_blank">↗ docs.derivative.ca/Shadow_MAT</a>
+    </div>
+
+  </div><!-- /ops-wrap -->
+
+  <!-- ─── КАТЕГОРІЯ: Утилітарні матеріали ─── -->
+  <div class="cat-header">
+    <h2 class="cat-h2" style="color:var(--mat-col)">Утилітарні оператори</h2>
+    <p class="cat-desc">Оператори для організації потоків матеріалів в середині компонентів та між мережами.</p>
+  </div>
+  <div class="ops-wrap">
+
+    <!-- In MAT -->
+    <div id="in-mat" class="op">
+      <a class="back" href="#">↑ Повернутися</a>
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(212,132,64,0.15);color:var(--mat-col);border:1px solid rgba(212,132,64,0.3);">MAT</span>
+        <div class="op-tb">
+          <h3 class="op-h3">In MAT</h3>
+          <div class="op-sub">Вхідний порт для MAT усередині компонента</div>
+        </div>
+      </div>
+      <div class="io">
+        <div class="io-i"><span class="io-dot" style="background:var(--mat-col)"></span>Вхід: MAT ззовні компонента</div>
+        <div class="io-i"><span class="io-dot" style="background:var(--mat-col)"></span>Вихід: 1 MAT (переданий ззовні)</div>
+      </div>
+      <div class="cols">
+        <div class="block">
+          <div class="block-lbl">Опис</div>
+          <p>In MAT створює вхідний порт для матеріалу всередині COMP-контейнера. Аналог In TOP для TOP-мереж. Дозволяє передавати матеріал ззовні компонента всередину — для реюзабельних компонентів де матеріал підключається зовні.</p>
+        </div>
+        <div class="block">
+          <div class="block-lbl">Поради</div>
+          <ul>
+            <li>Використовується парно: зовні підключаємо MAT до порту компонента, всередині — In MAT отримує його</li>
+            <li>Корисно для reusable компонентів з параметризованими матеріалами</li>
+            <li>Index визначає номер вхідного порту компонента</li>
+          </ul>
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-lbl">Параметри</div>
+        <table class="pt">
+          <thead><tr><th>Параметр</th><th>Тип</th><th>Опис</th></tr></thead>
+          <tbody>
+            <tr><td>Index</td><td>Int</td><td>Номер вхідного порту (0-based) для компонента</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="tags">
+        <span class="tag">Component</span><span class="tag">Routing</span><span class="tag">Utility</span>
+      </div>
+      <a class="doclink" href="https://docs.derivative.ca/In_MAT" target="_blank">↗ docs.derivative.ca/In_MAT</a>
+    </div>
+
+    <!-- Out MAT -->
+    <div id="out-mat" class="op">
+      <a class="back" href="#">↑ Повернутися</a>
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(212,132,64,0.15);color:var(--mat-col);border:1px solid rgba(212,132,64,0.3);">MAT</span>
+        <div class="op-tb">
+          <h3 class="op-h3">Out MAT</h3>
+          <div class="op-sub">Вихідний порт для MAT з компонента</div>
+        </div>
+      </div>
+      <div class="io">
+        <div class="io-i"><span class="io-dot" style="background:var(--mat-col)"></span>Вхід: 1 MAT (результат всередині компонента)</div>
+        <div class="io-i"><span class="io-dot" style="background:var(--mat-col)"></span>Вихід: MAT назовні компонента</div>
+      </div>
+      <div class="cols">
+        <div class="block">
+          <div class="block-lbl">Опис</div>
+          <p>Out MAT створює вихідний порт для матеріалу з COMP-контейнера. Аналог Out TOP для TOP-мереж. Визначає який MAT виходить з компонента назовні. Використовується разом з In MAT для побудови модульних реюзабельних компонентів.</p>
+        </div>
+        <div class="block">
+          <div class="block-lbl">Поради</div>
+          <ul>
+            <li>Один компонент може мати кілька Out MAT (різні порти)</li>
+            <li>Index визначає номер вихідного порту компонента</li>
+            <li>Результуючий MAT доступний ззовні через порт компонента</li>
+          </ul>
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-lbl">Параметри</div>
+        <table class="pt">
+          <thead><tr><th>Параметр</th><th>Тип</th><th>Опис</th></tr></thead>
+          <tbody>
+            <tr><td>Index</td><td>Int</td><td>Номер вихідного порту (0-based) для компонента</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="tags">
+        <span class="tag">Component</span><span class="tag">Routing</span><span class="tag">Utility</span>
+      </div>
+      <a class="doclink" href="https://docs.derivative.ca/Out_MAT" target="_blank">↗ docs.derivative.ca/Out_MAT</a>
+    </div>
+
+    <!-- Null MAT -->
+    <div id="null-mat" class="op">
+      <a class="back" href="#">↑ Повернутися</a>
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(212,132,64,0.15);color:var(--mat-col);border:1px solid rgba(212,132,64,0.3);">MAT</span>
+        <div class="op-tb">
+          <h3 class="op-h3">Null MAT</h3>
+          <div class="op-sub">Прохідний матеріал без змін — маркер та точка розгалуження</div>
+        </div>
+      </div>
+      <div class="io">
+        <div class="io-i"><span class="io-dot" style="background:var(--mat-col)"></span>Вхід: 1 MAT</div>
+        <div class="io-i"><span class="io-dot" style="background:var(--mat-col)"></span>Вихід: 1 MAT (без змін)</div>
+      </div>
+      <div class="cols">
+        <div class="block">
+          <div class="block-lbl">Опис</div>
+          <p>Null MAT пропускає матеріал наскрізь без будь-яких змін. Використовується як: іменована точка у мережі (маркер), точка розгалуження для підключення до кількох Geometry COMP, тимчасовий "відключатель" матеріалу (вимкни вхід — Geometry стане без матеріалу).</p>
+        </div>
+        <div class="block">
+          <div class="block-lbl">Поради</div>
+          <ul>
+            <li>Дай зрозумілу назву — наприклад <code>final_material</code> або <code>player_mat_out</code></li>
+            <li>Зручний для посилань з інших мереж (замість довгих шляхів до оригінального MAT)</li>
+            <li>При вимкненому вході — Geometry COMP рендериться без матеріалу (default сірий)</li>
+          </ul>
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-lbl">Параметри</div>
+        <table class="pt">
+          <thead><tr><th>Параметр</th><th>Тип</th><th>Опис</th></tr></thead>
+          <tbody>
+            <tr><td>(немає)</td><td>—</td><td>Null MAT не має власних параметрів — лише прохідний оператор</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="block">
+        <div class="block-lbl">Приклад мережі</div>
+        <div class="net">
+          <div class="nr">
+            <span class="nn nn-mat">Phong MAT</span>
+            <span class="na">→</span>
+            <span class="nn nn-mat">Null MAT</span>
+            <span class="nl">(final_material)</span>
+            <span class="na">→</span>
+            <span class="nn nn-comp">Geo1 COMP</span>
+          </div>
+          <div class="nr" style="margin-top:4px;">
+            <span class="nn nn-mat">Null MAT</span>
+            <span class="na">→</span>
+            <span class="nn nn-comp">Geo2 COMP</span>
+            <span class="nl">(той самий матеріал — 2 підключення)</span>
+          </div>
+        </div>
+      </div>
+      <div class="tags">
+        <span class="tag">Utility</span><span class="tag">Routing</span><span class="tag">Marker</span>
+      </div>
+      <a class="doclink" href="https://docs.derivative.ca/Null_MAT" target="_blank">↗ docs.derivative.ca/Null_MAT</a>
+    </div>
+
+    <!-- Select MAT -->
+    <div id="select-mat" class="op">
+      <a class="back" href="#">↑ Повернутися</a>
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(212,132,64,0.15);color:var(--mat-col);border:1px solid rgba(212,132,64,0.3);">MAT</span>
+        <div class="op-tb">
+          <h3 class="op-h3">Select MAT</h3>
+          <div class="op-sub">Посилання на MAT з будь-якого місця у проєкті</div>
+        </div>
+      </div>
+      <div class="io">
+        <div class="io-i"><span class="io-dot" style="background:var(--text-dim);opacity:0.4"></span>Вхід: немає (посилання через MAT Path)</div>
+        <div class="io-i"><span class="io-dot" style="background:var(--mat-col)"></span>Вихід: 1 MAT (матеріал з іншого місця)</div>
+      </div>
+      <div class="cols">
+        <div class="block">
+          <div class="block-lbl">Опис</div>
+          <p>Select MAT дозволяє посилатися на будь-який MAT-оператор з іншої частини мережі або іншого компонента — без фізичного кабельного з'єднання. Аналог Select TOP/CHOP/SOP/DAT для матеріалів. Корисний для cross-network посилань, коли пряме підключення неможливе або незручне.</p>
+        </div>
+        <div class="block">
+          <div class="block-lbl">Поради</div>
+          <ul>
+            <li>MAT Path підтримує абсолютні та відносні шляхи</li>
+            <li>При зміні структури проєкту — шляхи можуть зламатись, стеж за іменами</li>
+            <li>Корисний для глобальних матеріалів що використовуються в багатьох місцях</li>
+            <li>Можна параметризувати MAT Path через CHOP Execute або Python</li>
+          </ul>
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-lbl">Параметри</div>
+        <table class="pt">
+          <thead><tr><th>Параметр</th><th>Тип</th><th>Опис</th></tr></thead>
+          <tbody>
+            <tr><td>MAT</td><td>Path</td><td>Шлях до MAT-оператора (наприклад: <code>/project1/base1/phong1</code>)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="block">
+        <div class="block-lbl">Приклад мережі</div>
+        <div class="net">
+          <div class="nr">
+            <span class="nn nn-mat">Phong MAT</span>
+            <span class="nl">(/project1/materials/main_mat)</span>
+          </div>
+          <div class="nr" style="margin-top:4px;">
+            <span class="nn nn-mat">Select MAT</span>
+            <span class="nl">(MAT = /project1/materials/main_mat)</span>
+            <span class="na">→</span>
+            <span class="nn nn-comp">Geometry COMP</span>
+            <span class="nl">(у іншому компоненті)</span>
+          </div>
+        </div>
+      </div>
+      <div class="tags">
+        <span class="tag">Reference</span><span class="tag">Routing</span><span class="tag">Cross-network</span>
+      </div>
+      <a class="doclink" href="https://docs.derivative.ca/Select_MAT" target="_blank">↗ docs.derivative.ca/Select_MAT</a>
+    </div>
+
+  </div><!-- /ops-wrap -->
+
+  <footer class="footer">
+    <div>TouchDesigner Довідник · MAT Operators</div>
+    <div><a href="https://docs.derivative.ca" target="_blank">docs.derivative.ca</a></div>
+    <div>2023.x+ · Українська</div>
+  </footer>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COMP Operators — TouchDesigner Довідник</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+  <div class="sb-header">
+    <div class="sb-logo">TD Довідник</div>
+    <div class="sb-title">COMP Operators</div>
+  </div>
+  <nav class="sb-nav">
+    <div class="sb-section">Розділи</div>
+    <a class="sb-link" href="index.html"><span class="sb-dot d-acc"></span>Головна</a>
+    <a class="sb-link sb-top" href="tops.html"><span class="sb-dot d-top"></span>TOP Operators</a>
+    <a class="sb-link sb-chop" href="chops.html"><span class="sb-dot d-chop"></span>CHOP Operators</a>
+    <a class="sb-link sb-sop" href="sops.html"><span class="sb-dot d-sop"></span>SOP Operators</a>
+    <a class="sb-link sb-dat" href="dats.html"><span class="sb-dot d-dat"></span>DAT Operators</a>
+    <a class="sb-link sb-mat" href="mats.html"><span class="sb-dot d-mat"></span>MAT Operators</a>
+    <a class="sb-link sb-comp active" href="comps.html"><span class="sb-dot d-comp"></span>COMP Operators</a>
+    <div class="sb-divider"></div>
+    <div class="sb-section" style="color:var(--comp-col)">3D Компоненти</div>
+    <a class="sb-link sb-comp" href="#geometry-comp"><span class="sb-dot d-comp"></span>Geometry COMP</a>
+    <a class="sb-link sb-comp" href="#camera-comp"><span class="sb-dot d-comp"></span>Camera COMP</a>
+    <a class="sb-link sb-comp" href="#light-comp"><span class="sb-dot d-comp"></span>Light COMP</a>
+    <a class="sb-link sb-comp" href="#ambientlight-comp"><span class="sb-dot d-comp"></span>Ambient Light COMP</a>
+    <a class="sb-link sb-comp" href="#null-comp"><span class="sb-dot d-comp"></span>Null COMP</a>
+    <a class="sb-link sb-comp" href="#object-comp"><span class="sb-dot d-comp"></span>Object COMP</a>
+    <div class="sb-section" style="color:var(--comp-col)">UI Компоненти</div>
+    <a class="sb-link sb-comp" href="#container-comp"><span class="sb-dot d-comp"></span>Container COMP</a>
+    <a class="sb-link sb-comp" href="#base-comp"><span class="sb-dot d-comp"></span>Base COMP</a>
+    <a class="sb-link sb-comp" href="#widget-comp"><span class="sb-dot d-comp"></span>Widget COMP</a>
+    <a class="sb-link sb-comp" href="#button-comp"><span class="sb-dot d-comp"></span>Button COMP</a>
+    <a class="sb-link sb-comp" href="#slider-comp"><span class="sb-dot d-comp"></span>Slider COMP</a>
+    <a class="sb-link sb-comp" href="#field-comp"><span class="sb-dot d-comp"></span>Field COMP</a>
+    <a class="sb-link sb-comp" href="#list-comp"><span class="sb-dot d-comp"></span>List COMP</a>
+    <a class="sb-link sb-comp" href="#table-comp"><span class="sb-dot d-comp"></span>Table COMP</a>
+    <div class="sb-section" style="color:var(--comp-col)">Утиліти</div>
+    <a class="sb-link sb-comp" href="#replicator-comp"><span class="sb-dot d-comp"></span>Replicator COMP</a>
+    <a class="sb-link sb-comp" href="#animation-comp"><span class="sb-dot d-comp"></span>Animation COMP</a>
+  </nav>
+</aside>
+<main class="main">
+  <div class="qnav">
+    <a class="qn qn-top" href="tops.html">TOP</a>
+    <a class="qn qn-chop" href="chops.html">CHOP</a>
+    <a class="qn qn-sop" href="sops.html">SOP</a>
+    <a class="qn qn-dat" href="dats.html">DAT</a>
+    <a class="qn qn-mat" href="mats.html">MAT</a>
+    <a class="qn qn-comp" href="comps.html">COMP</a>
+  </div>
+  <div class="page-header">
+    <div class="ph-tag" style="color:var(--comp-col)">06 · Component Operators</div>
+    <h1 class="ph-h1" style="color:var(--comp-col)">COMP Operators</h1>
+    <p class="ph-desc">Component Operators (COMP) — це контейнери та будівельні блоки TouchDesigner. 3D-сцени (Geometry, Camera, Light), UI-елементи (Button, Slider, Container) та модульні компоненти (Base COMP). COMP є основою ієрархічної структури патчу.</p>
+    <div class="ph-meta">
+      <span class="ph-badge" style="background:rgba(90,196,160,0.15);color:var(--comp-col);border:1px solid rgba(90,196,160,0.3);">~20 операторів</span>
+    </div>
+  </div>
+
+  <!-- ===================== 3D КОМПОНЕНТИ ===================== -->
+  <div class="cat-header">
+    <h2 class="cat-h2" style="color:var(--comp-col)">3D Компоненти</h2>
+    <p class="cat-desc">Компоненти 3D-сцени для рендерингу через Render TOP. Geometry, Camera та Light є обов'язковою трійцею для будь-якої 3D-сцени.</p>
+  </div>
+  <div class="ops-wrap">
+
+    <!-- GEOMETRY COMP -->
+    <div id="geometry-comp" class="op">
+      <a class="back" href="#">↑ Повернутися</a>
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(90,196,160,0.15);color:var(--comp-col);border:1px solid rgba(90,196,160,0.3);">COMP</span>
+        <div class="op-tb">
+          <h3 class="op-h3">Geometry COMP</h3>
+          <div class="op-sub">Контейнер для 3D-геометрії (SOP + MAT) у сцені</div>
+        </div>
+      </div>
+      <div class="io">
+        <div class="io-i"><span class="io-dot" style="background:var(--sop-col)"></span>Вхід SOP: геометрія для рендерингу</div>
+        <div class="io-i"><span class="io-dot" style="background:var(--comp-col)"></span>Вихід: 3D-об'єкт у сцені</div>
+      </div>
+      <div class="cols">
+        <div class="block">
+          <div class="block-lbl">Опис</div>
+          <p>Geometry COMP є основним контейнером 3D-геометрії в TouchDesigner. Він з'єднує SOP-геометрію з матеріалом MAT і розміщує об'єкт у 3D-просторі. Geometry COMP бере участь у рендерингу через Render TOP разом з Camera COMP та Light COMP. Підтримує LOD (Level of Detail) для оптимізації та GPU Instancing для ефективного відтворення тисяч копій одного об'єкта.</p>
+        </div>
+        <div class="block">
+          <div class="block-lbl">Поради</div>
+          <ul>
+            <li>SOP-вхід — підключи Box/Sphere SOP для визначення форми</li>
+            <li>Material — виберіть MAT через параметр Material</li>
+            <li>Instancing — дозволяє рендерити тисячі копій ефективно</li>
+            <li>Render Flag — вимикає рендеринг без видалення з мережі</li>
+            <li>TRS — Transform/Rotate/Scale з вкладки Xform</li>
+            <li>Shadow Caster/Receiver — контролює взаємодію з тінями</li>
+          </ul>
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-lbl">Параметри (вкладка Render)</div>
+        <table class="pt">
+          <thead><tr><th>Параметр</th><th>Тип</th><th>Опис</th></tr></thead>
+          <tbody>
+            <tr><td>Material</td><td>Path (MAT)</td><td>Посилання на матеріал (Phong/PBR/GLSL MAT)</td></tr>
+            <tr><td>Render</td><td>Toggle</td><td>Увімкнути/вимкнути рендеринг цього об'єкта</td></tr>
+            <tr><td>Pick</td><td>Toggle</td><td>Чи реагує на picking (вибір через мишу)</td></tr>
+            <tr><td>Casts Shadows</td><td>Toggle</td><td>Чи кидає тінь на інші об'єкти</td></tr>
+            <tr><td>Receive Shadows</td><td>Toggle</td><td>Чи отримує тіні від інших об'єктів</td></tr>
+            <tr><td>Draw Priority</td><td>Int</td><td>Порядок рендерингу (менше = ближче до першого)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="block">
+        <div class="block-lbl">Параметри (вкладка Instance)</div>
+        <table class="pt">
+          <thead><tr><th>Параметр</th><th>Опис</th></tr></thead>
+          <tbody>
+            <tr><td>Instancing</td><td>Увімкнути GPU instancing</td></tr>
+            <tr><td>Instance CHOP</td><td>CHOP з каналами tx/ty/tz/rx/ry/rz/sx/sy/sz для кожного instance</td></tr>
+            <tr><td>Instance Count</td><td>Кількість копій (якщо задано вручну)</td></tr>
+            <tr><td>Instance TOP</td><td>TOP для кольорів per-instance</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="block">
+        <div class="block-lbl">Параметри (вкладка Xform)</div>
+        <table class="pt">
+          <thead><tr><th>Параметр</th><th>Тип</th><th>Опис</th></tr></thead>
+          <tbody>
+            <tr><td>Translate XYZ</td><td>Float3</td><td>Позиція об'єкта в 3D-просторі</td></tr>
+            <tr><td>Rotate XYZ</td><td>Float3</td><td>Обертання об'єкта в градусах</td></tr>
+            <tr><td>Scale XYZ</td><td>Float3</td><td>Масштаб об'єкта по кожній осі</td></tr>
+            <tr><td>Pivot XYZ</td><td>Float3</td><td>Точка обертання/масштабування</td></tr>
+            <tr><td>Parent Object</td><td>Path (COMP)</td><td>Батьківський об'єкт для ієрархії</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="block">
+        <div class="block-lbl">Приклад 3D-сцени</div>
+        <div class="net">
+          <div class="nr">
+            <span class="nn nn-sop">Box SOP</span>
+            <span class="na">→</span>
+            <span class="nn nn-comp">Geometry COMP</span>
+          </div>
+          <div class="nr" style="margin-top:4px;">
+            <span class="nn nn-mat">Phong MAT</span>
+            <span class="nl">підключено через параметр Material</span>
+          </div>
+          <div class="nr" style="margin-top:8px;">
+            <span class="nn nn-comp">Geometry COMP</span>
+            <span class="na">+</span>
+            <span class="nn nn-comp">Camera COMP</span>
+            <span class="na">+</span>
+            <span class="nn nn-comp">Light COMP</span>
+            <span class="na">→</span>
+            <span class="nn nn-top">Render TOP</span>
+          </div>
+        </div>
+      </div>
+      <div class="tags"><span class="tag">3D</span><span class="tag">Rendering</span><span class="tag">Geometry</span><span class="tag">Instancing</span><span class="tag">SOP</span></div>
+      <a class="doclink" href="https://docs.derivative.ca/Geometry_COMP" target="_blank">↗ docs.derivative.ca/Geometry_COMP</a>
+    </div>
+
+    <!-- CAMERA COMP -->
+    <div id="camera-comp" class="op">
+      <a class="back" href="#">↑ Повернутися</a>
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(90,196,160,0.15);color:var(--comp-col);border:1px solid rgba(90,196,160,0.3);">COMP</span>
+        <div class="op-tb">
+          <h3 class="op-h3">Camera COMP</h3>
+          <div class="op-sub">Камера для 3D-сцени — визначає точку погляду рендерингу</div>
+        </div>
+      </div>
+      <div class="io">
+        <div class="io-i"><span class="io-dot" style="background:var(--comp-col)"></span>Немає вхідних підключень (трансформується через параметри)</div>
+        <div class="io-i"><span class="io-dot" style="background:var(--comp-col)"></span>Вихід: камера у сцені (підключається до Render TOP)</div>
+      </div>
+      <div class="cols">
+        <div class="block">
+          <div class="block-lbl">Опис</div>
+          <p>Camera COMP визначає точку погляду та проєкцію 3D-сцени. Без Camera COMP неможливо відрендерити сцену у Render TOP. Підтримує перспективну та ортографічну проєкцію. Параметр Look At дозволяє автоматично орієнтувати камеру на будь-який 3D-об'єкт у сцені. Позицію і обертання камери можна анімувати через CHOP або Python.</p>
+        </div>
+        <div class="block">
+          <div class="block-lbl">Поради</div>
+          <ul>
+            <li>Look At — спрямуй камеру на Geometry COMP автоматично</li>
+            <li>FOV ~60° — стандартний кут для реалістичного вигляду</li>
+            <li>Orthographic — ізометричний вигляд без перспективного спотворення</li>
+            <li>Near/Far Clip — обмеж видиму глибину для оптимізації</li>
+            <li>CHOP → Translate XYZ для плавного руху камери</li>
+          </ul>
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-lbl">Параметри (вкладка View)</div>
+        <table class="pt">
+          <thead><tr><th>Параметр</th><th>Тип</th><th>Опис</th></tr></thead>
+          <tbody>
+            <tr><td>Projection</td><td>Menu</td><td>Perspective (перспективна) або Orthographic (ортографічна)</td></tr>
+            <tr><td>FOV / Angle</td><td>Float</td><td>Кут огляду в градусах (типово 45–90°)</td></tr>
+            <tr><td>Near Clip</td><td>Float</td><td>Мінімальна відстань видимості від камери</td></tr>
+            <tr><td>Far Clip</td><td>Float</td><td>Максимальна відстань видимості від камери</td></tr>
+            <tr><td>Active</td><td>Toggle</td><td>Чи є активною камерою для Render TOP</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="block">
+        <div class="block-lbl">Параметри (вкладка Xform)</div>
+        <table class="pt">
+          <thead><tr><th>Параметр</th><th>Тип</th><th>Опис</th></tr></thead>
+          <tbody>
+            <tr><td>Translate XYZ</td><td>Float3</td><td>Позиція камери у 3D-просторі</td></tr>
+            <tr><td>Rotate XYZ</td><td>Float3</td><td>Орієнтація камери (Pitch/Yaw/Roll)</td></tr>
+            <tr><td>Look At</td><td>Path (COMP)</td><td>Автоматично направляє камеру на вказаний об'єкт</td></tr>
+            <tr><td>Up Vector</td><td>Float3</td><td>Вектор «вгору» для камери (за замовчуванням Y=1)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="block">
+        <div class="block-lbl">Приклад підключення до Render TOP</div>
+        <div class="net">
+          <div class="nr">
+            <span class="nn nn-comp">Camera COMP</span>
+            <span class="nl">параметр Camera у Render TOP → /project1/cam1</span>
+          </div>
+          <div class="nr" style="margin-top:6px;">
+            <span class="nn nn-comp">Geometry COMP</span>
+            <span class="na">+</span>
+            <span class="nn nn-comp">Camera COMP</span>
+            <span class="na">+</span>
+            <span class="nn nn-comp">Light COMP</span>
+            <span class="na">→</span>
+            <span class="nn nn-top">Render TOP</span>
+          </div>
+        </div>
+      </div>
+      <div class="tags"><span class="tag">3D</span><span class="tag">Camera</span><span class="tag">Rendering</span><span class="tag">Perspective</span><span class="tag">Orthographic</span></div>
+      <a class="doclink" href="https://docs.derivative.ca/Camera_COMP" target="_blank">↗ docs.derivative.ca/Camera_COMP</a>
+    </div>
+
+    <!-- LIGHT COMP -->
+    <div id="light-comp" class="op">
+      <a class="back" href="#">↑ Повернутися</a>
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(90,196,160,0.15);color:var(--comp-col);border:1px solid rgba(90,196,160,0.3);">COMP</span>
+        <div class="op-tb">
+          <h3 class="op-h3">Light COMP</h3>
+          <div class="op-sub">Джерело направленого світла у 3D-сцені (Point/Directional/Spot/Area)</div>
+        </div>
+      </div>
+      <div class="io">
+        <div class="io-i"><span class="io-dot" style="background:var(--comp-col)"></span>Немає вхідних підключень</div>
+        <div class="io-i"><span class="io-dot" style="background:var(--comp-col)"></span>Вихід: джерело світла у сцені</div>
+      </div>
+      <div class="cols">
+        <div class="block">
+          <div class="block-lbl">Опис</div>
+          <p>Light COMP додає направлене джерело світла до 3D-сцени. Підтримує чотири типи: Point (точкове у всіх напрямках), Directional (паралельні промені, як сонце), Spot (конус світла) та Area (прямокутне джерело). Підтримує тіні через Shadow Map. Позицію і колір можна анімувати. Кілька Light COMP можна комбінувати в одній сцені.</p>
+        </div>
+        <div class="block">
+          <div class="block-lbl">Поради</div>
+          <ul>
+            <li>Directional — для симуляції сонця (однаковий кут у всій сцені)</li>
+            <li>Point — для ламп і локального освітлення</li>
+            <li>Spot — для театрального освітлення та акцентів</li>
+            <li>Shadow Map Resolution — вища роздільність = чіткіші тіні</li>
+            <li>Кілька Light COMP — складіть кількашарове освітлення (3-point lighting)</li>
+          </ul>
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-lbl">Параметри (вкладка Light)</div>
+        <table class="pt">
+          <thead><tr><th>Параметр</th><th>Тип</th><th>Опис</th></tr></thead>
+          <tbody>
+            <tr><td>Light Type</td><td>Menu</td><td>Point / Directional / Spot / Area</td></tr>
+            <tr><td>Color</td><td>RGBA</td><td>Колір та яскравість джерела світла</td></tr>
+            <tr><td>Intensity</td><td>Float</td><td>Загальна яскравість світла (0–∞)</td></tr>
+            <tr><td>Attenuation</td><td>Menu</td><td>Constant / Linear / Quadratic — спад яскравості з відстанню</td></tr>
+            <tr><td>Spot Angle</td><td>Float</td><td>Кут конуса (лише для Spot)</td></tr>
+            <tr><td>Spot Delta</td><td>Float</td><td>М'якість краю конуса Spot</td></tr>
+            <tr><td>Cast Shadows</td><td>Toggle</td><td>Чи відкидає джерело тіні</td></tr>
+            <tr><td>Shadow Map Resolution</td><td>Int</td><td>Роздільність карти тіней (512–4096)</td></tr>
+            <tr><td>Shadow Softness</td><td>Float</td><td>Розмитість країв тіні</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="block">
+        <div class="block-lbl">Параметри (вкладка Xform)</div>
+        <table class="pt">
+          <thead><tr><th>Параметр</th><th>Тип</th><th>Опис</th></tr></thead>
+          <tbody>
+            <tr><td>Translate XYZ</td><td>Float3</td><td>Позиція джерела світла (для Point та Spot)</td></tr>
+            <tr><td>Rotate XYZ</td><td>Float3</td><td>Напрямок світла (для Directional та Spot)</td></tr>
+            <tr><td>Look At</td><td>Path (COMP)</td><td>Автоматично направляє Spot на об'єкт</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="block">
+        <div class="block-lbl">Приклад 3-point lighting</div>
+        <div class="net">
+          <div class="nr">
+            <span class="nn nn-comp">Light COMP</span>
+            <span class="nl">Key Light — яскраве основне світло (Spot, Intensity 1.0)</span>
+          </div>
+          <div class="nr" style="margin-top:4px;">
+            <span class="nn nn-comp">Light COMP</span>
+            <span class="nl">Fill Light — м'яке заповнення (Point, Intensity 0.4)</span>
+          </div>
+          <div class="nr" style="margin-top:4px;">
+            <span class="nn nn-comp">Light COMP</span>
+            <span class="nl">Rim Light — контурне підсвічення (Directional, Intensity 0.6)</span>
+          </div>
+          <div class="nr" style="margin-top:8px;">
+            <span class="nn nn-top">Render TOP</span>
+            <span class="nl">враховує всі Light COMP автоматично</span>
+          </div>
+        </div>
+      </div>
+      <div class="tags"><span class="tag">3D</span><span class="tag">Lighting</span><span class="tag">Shadows</span><span class="tag">Point</span><span class="tag">Spot</span><span class="tag">Directional</span></div>
+      <a class="doclink" href="https://docs.derivative.ca/Light_COMP" target="_blank">↗ docs.derivative.ca/Light_COMP</a>
+    </div>
+
+    <!-- AMBIENT LIGHT COMP -->
+    <div id="ambientlight-comp" class="op">
+      <a class="back" href="#">↑ Повернутися</a>
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(90,196,160,0.15);color:var(--comp-col);border:1px solid rgba(90,196,160,0.3);">COMP</span>
+        <div class="op-tb">
+          <h3 class="op-h3">Ambient Light COMP</h3>
+          <div class="op-sub">Фонове освітлення без напрямку — базовий рівень яскравості сцени</div>
+        </div>
+      </div>
+      <div class="io">
+        <div class="io-i"><span class="io-dot" style="background:var(--comp-col)"></span>Немає вхідних підключень</div>
+        <div class="io-i"><span class="io-dot" style="background:var(--comp-col)"></span>Рівномірне освітлення всіх об'єктів у сцені</div>
+      </div>
+      <div class="cols">
+        <div class="block">
+          <div class="block-lbl">Опис</div>
+          <p>Ambient Light COMP додає рівномірне фонове освітлення до всієї 3D-сцени без урахування напрямку та позиції. На відміну від Light COMP, воно не створює тіней і освітлює кожну поверхню однаково. Один Ambient Light COMP впливає на всі Geometry COMP у сцені. Зазвичай використовується як доповнення до направленого освітлення, щоб запобігти повній темряві у тіньових ділянках.</p>
+        </div>
+        <div class="block">
+          <div class="block-lbl">Поради</div>
+          <ul>
+            <li>Низька Intensity (0.1–0.3) — додає реалістичне розсіяне світло</li>
+            <li>Без тіней — фонове світло не створює тіней</li>
+            <li>Один на сцену — зазвичай достатньо одного Ambient Light</li>
+            <li>Колір — можна використати для загального колірного тонування сцени</li>
+          </ul>
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-lbl">Параметри</div>
+        <table class="pt">
+          <thead><tr><th>Параметр</th><th>Тип</th><th>Опис</th></tr></thead>
+          <tbody>
+            <tr><td>Color</td><td>RGBA</td><td>Колір фонового освітлення (зазвичай білий або нейтральний)</td></tr>
+            <tr><td>Intensity</td><td>Float</td><td>Яскравість фонового світла (0.0–1.0+)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="block">
+        <div class="block-lbl">Приклад використання</div>
+        <div class="net">
+          <div class="nr">
+            <span class="nn nn-comp">Ambient Light COMP</span>
+            <span class="nl">Intensity 0.2 — мінімальне фонове освітлення</span>
+          </div>
+          <div class="nr" style="margin-top:4px;">
+            <span class="nn nn-comp">Light COMP</span>
+            <span class="nl">Directional, Intensity 0.8 — основне освітлення</span>
+          </div>
+          <div class="nr" style="margin-top:8px;">
+            <span class="nn nn-top">Render TOP</span>
+            <span class="nl">сума всіх джерел освітлення</span>
+          </div>
+        </div>
+      </div>
+      <div class="tags"><span class="tag">3D</span><span class="tag">Lighting</span><span class="tag">Ambient</span><span class="tag">Rendering</span></div>
+      <a class="doclink" href="https://docs.derivative.ca/Ambient_Light_COMP" target="_blank">↗ docs.derivative.ca/Ambient_Light_COMP</a>
+    </div>
+
+    <!-- NULL COMP -->
+    <div id="null-comp" class="op">
+      <a class="back" href="#">↑ Повернутися</a>
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(90,196,160,0.15);color:var(--comp-col);border:1px solid rgba(90,196,160,0.3);">COMP</span>
+        <div class="op-tb">
+          <h3 class="op-h3">Null COMP</h3>
+          <div class="op-sub">Порожній 3D-вузол для ієрархічного групування об'єктів</div>
+        </div>
+      </div>
+      <div class="io">
+        <div class="io-i"><span class="io-dot" style="background:var(--comp-col)"></span>Немає вхідних підключень</div>
+        <div class="io-i"><span class="io-dot" style="background:var(--comp-col)"></span>Вихід: порожній 3D-об'єкт (невидимий, але впливає на ієрархію)</div>
+      </div>
+      <div class="cols">
+        <div class="block">
+          <div class="block-lbl">Опис</div>
+          <p>Null COMP — це невидимий 3D-вузол, який використовується виключно для побудови ієрархії об'єктів і визначення pivot-точок. Він не рендерується, але може бути батьківським об'єктом для Geometry COMP, Camera COMP та інших 3D-компонентів. Переміщення Null COMP автоматично переміщує всіх його нащадків. Ідеальний для створення складних анімацій та групового трансформування.</p>
+        </div>
+        <div class="block">
+          <div class="block-lbl">Поради</div>
+          <ul>
+            <li>Parent Object — встанови Null як Parent для групи об'єктів</li>
+            <li>Pivot Point — розміщуй Null у точці обертання групи</li>
+            <li>Look At — прив'яжи Null до цілі, а Camera/Light зроби дочірніми</li>
+            <li>Групування — один Null для групи схожих об'єктів сцени</li>
+          </ul>
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-lbl">Параметри</div>
+        <table class="pt">
+          <thead><tr><th>Параметр</th><th>Тип</th><th>Опис</th></tr></thead>
+          <tbody>
+            <tr><td>Translate XYZ</td><td>Float3</td><td>Позиція у 3D-просторі (pivot-точка для нащадків)</td></tr>
+            <tr><td>Rotate XYZ</td><td>Float3</td><td>Обертання (впливає на всіх нащадків)</td></tr>
+            <tr><td>Scale XYZ</td><td>Float3</td><td>Масштаб (впливає на всіх нащадків)</td></tr>
+            <tr><td>Parent Object</td><td>Path (COMP)</td><td>Батьківський об'єкт для цього Null</td></tr>
+            <tr><td>Look At</td><td>Path (COMP)</td><td>Автоматично орієнтується на вказаний об'єкт</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="block">
+        <div class="block-lbl">Приклад ієрархії</div>
+        <div class="net">
+          <div class="nr">
+            <span class="nn nn-comp">Null COMP</span>
+            <span class="nl">«group_root» — батьківський вузол групи</span>
+          </div>
+          <div class="nr" style="margin-top:4px; margin-left:24px;">
+            <span class="nn nn-comp">Geometry COMP</span>
+            <span class="nl">Parent = group_root</span>
+          </div>
+          <div class="nr" style="margin-top:4px; margin-left:24px;">
+            <span class="nn nn-comp">Geometry COMP</span>
+            <span class="nl">Parent = group_root</span>
+          </div>
+          <div class="nr" style="margin-top:8px;">
+            <span class="nl">Рух Null COMP → переміщує всю групу разом</span>
+          </div>
+        </div>
+      </div>
+      <div class="tags"><span class="tag">3D</span><span class="tag">Hierarchy</span><span class="tag">Grouping</span><span class="tag">Pivot</span></div>
+      <a class="doclink" href="https://docs.derivative.ca/Null_COMP" target="_blank">↗ docs.derivative.ca/Null_COMP</a>
+    </div>
+
+    <!-- OBJECT COMP -->
+    <div id="object-comp" class="op">
+      <a class="back" href="#">↑ Повернутися</a>
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(90,196,160,0.15);color:var(--comp-col);border:1px solid rgba(90,196,160,0.3);">COMP</span>
+        <div class="op-tb">
+          <h3 class="op-h3">Object COMP</h3>
+          <div class="op-sub">Базовий 3D-об'єкт для побудови ієрархії та трансформацій</div>
+        </div>
+      </div>
+      <div class="io">
+        <div class="io-i"><span class="io-dot" style="background:var(--comp-col)"></span>Немає вхідних підключень</div>
+        <div class="io-i"><span class="io-dot" style="background:var(--comp-col)"></span>Вихід: 3D-об'єкт у просторі сцени</div>
+      </div>
+      <div class="cols">
+        <div class="block">
+          <div class="block-lbl">Опис</div>
+          <p>Object COMP — базовий 3D-компонент з повним набором трансформацій (TRS). На відміну від Null COMP, Object COMP має більш явну роль об'єкта у сцені і може бути батьківським для інших 3D-компонентів. Використовується для побудови ієрархічних структур та системи координат у складних 3D-сценах. Підтримує Look At та Parent Object.</p>
+        </div>
+        <div class="block">
+          <div class="block-lbl">Поради</div>
+          <ul>
+            <li>Схожий на Null COMP, але з явнішою семантикою «об'єкта»</li>
+            <li>Parent Object — для ієрархічних трансформацій</li>
+            <li>Look At — орієнтація на ціль у просторі</li>
+            <li>Корисний як «кісточка» в простих rig-системах</li>
+          </ul>
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-lbl">Параметри (вкладка Xform)</div>
+        <table class="pt">
+          <thead><tr><th>Параметр</th><th>Тип</th><th>Опис</th></tr></thead>
+          <tbody>
+            <tr><td>Translate XYZ</td><td>Float3</td><td>Позиція у 3D-просторі</td></tr>
+            <tr><td>Rotate XYZ</td><td>Float3</td><td>Обертання у градусах</td></tr>
+            <tr><td>Scale XYZ</td><td>Float3</td><td>Масштаб по кожній осі</td></tr>
+            <tr><td>Pivot XYZ</td><td>Float3</td><td>Точка обертання та масштабування</td></tr>
+            <tr><td>Parent Object</td><td>Path (COMP)</td><td>Батьківський об'єкт для успадкування трансформацій</td></tr>
+            <tr><td>Look At</td><td>Path (COMP)</td><td>Автоматичне орієнтування на об'єкт</td></tr>
+            <tr><td>Up Vector</td><td>Float3</td><td>Вектор «вгору» для Look At</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="tags"><span class="tag">3D</span><span class="tag">Transform</span><span class="tag">Hierarchy</span><span class="tag">Object</span></div>
+      <a class="doclink" href="https://docs.derivative.ca/Object_COMP" target="_blank">↗ docs.derivative.ca/Object_COMP</a>
+    </div>
+
+  </div><!-- /ops-wrap 3D -->
+
+  <!-- ===================== UI КОМПОНЕНТИ ===================== -->
+  <div class="cat-header">
+    <h2 class="cat-h2" style="color:var(--comp-col)">UI Компоненти</h2>
+    <p class="cat-desc">Компоненти для побудови інтерфейсів користувача — кнопки, слайдери, текстові поля, списки та контейнери. Використовуються в Perform Mode та для побудови панелей керування.</p>
+  </div>
+  <div class="ops-wrap">
+
+    <!-- CONTAINER COMP -->
+    <div id="container-comp" class="op">
+      <a class="back" href="#">↑ Повернутися</a>
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(90,196,160,0.15);color:var(--comp-col);border:1px solid rgba(90,196,160,0.3);">COMP</span>
+        <div class="op-tb">
+          <h3 class="op-h3">Container COMP</h3>
+          <div class="op-sub">2D-контейнер для компонування UI-елементів</div>
+        </div>
+      </div>
+      <div class="io">
+        <div class="io-i"><span class="io-dot" style="background:var(--top-col)"></span>Вхід TOP (опційно): фонове зображення</div>
+        <div class="io-i"><span class="io-dot" style="background:var(--comp-col)"></span>Містить дочірні UI-компоненти (Button, Slider тощо)</div>
+      </div>
+      <div class="cols">
+        <div class="block">
+          <div class="block-lbl">Опис</div>
+          <p>Container COMP — основний будівельний блок для 2D-інтерфейсів у TouchDesigner. Він виступає батьківським компонентом для інших UI-елементів (Button, Slider, Field тощо). Підтримує автоматичне розміщення дочірніх елементів через Layout Mode (горизонтальний або вертикальний). Може мати фоновий колір або TOP-зображення. Контейнери можна вкладати один в одного для складних макетів.</p>
+        </div>
+        <div class="block">
+          <div class="block-lbl">Поради</div>
+          <ul>
+            <li>Layout Horizontal/Vertical — автоматично розміщує дочірні елементи</li>
+            <li>Background TOP — використай як фон будь-який TOP</li>
+            <li>Border Radius — заокруглені кути для сучасного вигляду</li>
+            <li>Padding — відступи всередині контейнера</li>
+            <li>Perform Mode — контейнер верхнього рівня = вікно програми</li>
+          </ul>
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-lbl">Параметри (вкладка Layout)</div>
+        <table class="pt">
+          <thead><tr><th>Параметр</th><th>Тип</th><th>Опис</th></tr></thead>
+          <tbody>
+            <tr><td>Width / Height</td><td>Float</td><td>Розміри в пікселях або відносних одиницях (%)</td></tr>
+            <tr><td>Layout</td><td>Menu</td><td>None / Horizontal / Vertical — режим розміщення дочірніх елементів</td></tr>
+            <tr><td>Padding</td><td>Float4</td><td>Відступи (Top/Right/Bottom/Left)</td></tr>
+            <tr><td>Gap</td><td>Float</td><td>Відстань між дочірніми елементами при Layout</td></tr>
+            <tr><td>Align</td><td>Menu</td><td>Вирівнювання дочірніх елементів (Start/Center/End)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="block">
+        <div class="block-lbl">Параметри (вкладка Look)</div>
+        <table class="pt">
+          <thead><tr><th>Параметр</th><th>Тип</th><th>Опис</th></tr></thead>
+          <tbody>
+            <tr><td>Background Color</td><td>RGBA</td><td>Колір фону контейнера</td></tr>
+            <tr><td>Background TOP</td><td>Path (TOP)</td><td>TOP як фонове зображення</td></tr>
+            <tr><td>Border Size</td><td>Float</td><td>Товщина рамки</td></tr>
+            <tr><td>Border Color</td><td>RGBA</td><td>Колір рамки</td></tr>
+            <tr><td>Border Radius</td><td>Float</td><td>Радіус заокруглення кутів</td></tr>
+            <tr><td>Opacity</td><td>Float</td><td>Прозорість контейнера (0–1)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="block">
+        <div class="block-lbl">Приклад панелі керування</div>
+        <div class="net">
+          <div class="nr">
+            <span class="nn nn-comp">Container COMP</span>
+            <span class="nl">«main_panel» — Layout: Vertical, Width: 300px</span>
+          </div>
+          <div class="nr" style="margin-top:4px; margin-left:24px;">
+            <span class="nn nn-comp">Button COMP</span>
+            <span class="nl">«Start» — дочірній елемент</span>
+          </div>
+          <div class="nr" style="margin-top:4px; margin-left:24px;">
+            <span class="nn nn-comp">Slider COMP</span>
+            <span class="nl">«Speed» — дочірній елемент</span>
+          </div>
+          <div class="nr" style="margin-top:4px; margin-left:24px;">
+            <span class="nn nn-comp">Field COMP</span>
+            <span class="nl">«Name Input» — дочірній елемент</span>
+          </div>
+        </div>
+      </div>
+      <div class="tags"><span class="tag">UI</span><span class="tag">Container</span><span class="tag">Layout</span><span class="tag">Panel</span></div>
+      <a class="doclink" href="https://docs.derivative.ca/Container_COMP" target="_blank">↗ docs.derivative.ca/Container_COMP</a>
+    </div>
+
+    <!-- BASE COMP -->
+    <div id="base-comp" class="op">
+      <a class="back" href="#">↑ Повернутися</a>
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(90,196,160,0.15);color:var(--comp-col);border:1px solid rgba(90,196,160,0.3);">COMP</span>
+        <div class="op-tb">
+          <h3 class="op-h3">Base COMP</h3>
+          <div class="op-sub">Модульний компонент — основний будівельний блок для encapsulation та бібліотек</div>
+        </div>
+      </div>
+      <div class="io">
+        <div class="io-i"><span class="io-dot" style="background:var(--comp-col)"></span>Будь-які вхідні підключення (визначаються вмістом)</div>
+        <div class="io-i"><span class="io-dot" style="background:var(--comp-col)"></span>Будь-які вихідні підключення (визначаються вмістом)</div>
+      </div>
+      <div class="cols">
+        <div class="block">
+          <div class="block-lbl">Опис</div>
+          <p>Base COMP — найважливіший оператор для модульної архітектури TouchDesigner. Він може містити будь-яку кількість операторів будь-яких типів всередині себе (TOP, CHOP, SOP, DAT, MAT, інші COMP). Custom Parameters дозволяють визначити публічний інтерфейс компонента. Cloning дозволяє синхронізувати кілька копій. Storage — збереження даних між кадрами. Base COMP є одиницею повторного використання у великих проєктах.</p>
+        </div>
+        <div class="block">
+          <div class="block-lbl">Поради</div>
+          <ul>
+            <li>Custom Parameters — публічний інтерфейс (видимий зовні)</li>
+            <li>Cloning — зміни в майстрі поширюються на всі копії</li>
+            <li>Storage — зберігай стан між кадрами через op.store()</li>
+            <li>External File — підключи зовнішній .tox файл</li>
+            <li>.tox — зберігай Base COMP як окремий файл для бібліотек</li>
+          </ul>
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-lbl">Параметри (вкладка Component)</div>
+        <table class="pt">
+          <thead><tr><th>Параметр</th><th>Тип</th><th>Опис</th></tr></thead>
+          <tbody>
+            <tr><td>External TSCRIPT</td><td>Path</td><td>Зовнішній .tox файл для підключення</td></tr>
+            <tr><td>Clone Master</td><td>Path (COMP)</td><td>Майстер-компонент для клонування</td></tr>
+            <tr><td>Enable Cloning</td><td>Toggle</td><td>Увімкнути клонування з майстра</td></tr>
+            <tr><td>Python Module</td><td>DAT</td><td>Прив'язаний Python-модуль (mod.ext)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="block">
+        <div class="block-lbl">Custom Parameters (додаються через Operator Customization)</div>
+        <table class="pt">
+          <thead><tr><th>Тип</th><th>Приклад</th><th>Опис</th></tr></thead>
+          <tbody>
+            <tr><td>Float</td><td>Speed, Intensity</td><td>Числовий параметр з діапазоном</td></tr>
+            <tr><td>Toggle</td><td>Active, Enable</td><td>Булевий параметр (вкл/викл)</td></tr>
+            <tr><td>Menu</td><td>Mode, Type</td><td>Список варіантів</td></tr>
+            <tr><td>String</td><td>Name, File</td><td>Текстовий рядок або шлях</td></tr>
+            <tr><td>Color</td><td>Tint, BgColor</td><td>Вибір кольору RGBA</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="block">
+        <div class="block-lbl">Приклад модульного компонента</div>
+        <div class="net">
+          <div class="nr">
+            <span class="nn nn-comp">Base COMP</span>
+            <span class="nl">«particle_system» — Custom Params: Count, Speed, Color</span>
+          </div>
+          <div class="nr" style="margin-top:4px; margin-left:24px; font-size:12px; color:var(--text-dim);">
+            Всередині: Noise CHOP → Math CHOP → Geometry COMP → Render TOP
+          </div>
+          <div class="nr" style="margin-top:8px;">
+            <span class="nn nn-comp">Base COMP</span>
+            <span class="nl">×5 копій з Clone Master — всі синхронізовані</span>
+          </div>
+        </div>
+      </div>
+      <div class="tags"><span class="tag">Module</span><span class="tag">Encapsulation</span><span class="tag">Reuse</span><span class="tag">Cloning</span><span class="tag">.tox</span></div>
+      <a class="doclink" href="https://docs.derivative.ca/Base_COMP" target="_blank">↗ docs.derivative.ca/Base_COMP</a>
+    </div>
+
+    <!-- WIDGET COMP -->
+    <div id="widget-comp" class="op">
+      <a class="back" href="#">↑ Повернутися</a>
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(90,196,160,0.15);color:var(--comp-col);border:1px solid rgba(90,196,160,0.3);">COMP</span>
+        <div class="op-tb">
+          <h3 class="op-h3">Widget COMP</h3>
+          <div class="op-sub">Вбудований UI-віджет з різними типами та стилями</div>
+        </div>
+      </div>
+      <div class="io">
+        <div class="io-i"><span class="io-dot" style="background:var(--comp-col)"></span>Вхід: залежить від типу віджета</div>
+        <div class="io-i"><span class="io-dot" style="background:var(--comp-col)"></span>Вихід: значення віджета</div>
+      </div>
+      <div class="cols">
+        <div class="block">
+          <div class="block-lbl">Опис</div>
+          <p>Widget COMP — комплексний UI-компонент з вбудованим функціоналом. Об'єднує кілька типів елементів інтерфейсу в одному операторі. Тип визначається параметром Widget Type. Кожен тип має власний набір параметрів стилю та поведінки. Використовується для швидкого створення UI без детального налаштування окремих компонентів.</p>
+        </div>
+        <div class="block">
+          <div class="block-lbl">Поради</div>
+          <ul>
+            <li>Widget Type — визначає весь функціонал та зовнішній вигляд</li>
+            <li>Style — налаштування кольорів та шрифтів</li>
+            <li>Callbacks — Python-функції на події</li>
+            <li>Перевір актуальну документацію для повного переліку типів</li>
+          </ul>
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-lbl">Параметри</div>
+        <table class="pt">
+          <thead><tr><th>Параметр</th><th>Тип</th><th>Опис</th></tr></thead>
+          <tbody>
+            <tr><td>Widget Type</td><td>Menu</td><td>Тип віджета (залежить від версії TD)</td></tr>
+            <tr><td>Style</td><td>Menu</td><td>Вбудований стиль оформлення</td></tr>
+            <tr><td>Width / Height</td><td>Float</td><td>Розміри компонента</td></tr>
+            <tr><td>Callbacks DAT</td><td>Path (DAT)</td><td>Python DAT з обробниками подій</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="tags"><span class="tag">UI</span><span class="tag">Widget</span><span class="tag">Interface</span></div>
+      <a class="doclink" href="https://docs.derivative.ca/Widget_COMP" target="_blank">↗ docs.derivative.ca/Widget_COMP</a>
+    </div>
+
+    <!-- BUTTON COMP -->
+    <div id="button-comp" class="op">
+      <a class="back" href="#">↑ Повернутися</a>
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(90,196,160,0.15);color:var(--comp-col);border:1px solid rgba(90,196,160,0.3);">COMP</span>
+        <div class="op-tb">
+          <h3 class="op-h3">Button COMP</h3>
+          <div class="op-sub">Кнопка UI з трьома режимами: Momentary, Toggle, Radio</div>
+        </div>
+      </div>
+      <div class="io">
+        <div class="io-i"><span class="io-dot" style="background:var(--comp-col)"></span>Немає вхідних підключень</div>
+        <div class="io-i"><span class="io-dot" style="background:var(--comp-col)"></span>Вихід CHOP: значення 0/1 (стан кнопки)</div>
+      </div>
+      <div class="cols">
+        <div class="block">
+          <div class="block-lbl">Опис</div>
+          <p>Button COMP — інтерактивна кнопка для UI TouchDesigner. Має три режими роботи: Momentary (1 лише при утриманні), Toggle (перемикач 0/1), Radio (одна кнопка з групи). Вихідне значення (0 або 1) доступне через внутрішній CHOP. Python callbacks дозволяють виконувати довільний код при натисканні. Підтримує кастомізацію кольорів для станів Off/On/Rollover/Press.</p>
+        </div>
+        <div class="block">
+          <div class="block-lbl">Поради</div>
+          <ul>
+            <li>Momentary — для тригерів та одноразових дій</li>
+            <li>Toggle — для вмикання/вимикання функцій</li>
+            <li>Radio — для вибору одного варіанту з групи</li>
+            <li>Feedback CHOP — зчитуй стан кнопки у CHOP-мережі</li>
+            <li>onValueChange — Python callback для реакції на зміну</li>
+          </ul>
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-lbl">Параметри (вкладка Button)</div>
+        <table class="pt">
+          <thead><tr><th>Параметр</th><th>Тип</th><th>Опис</th></tr></thead>
+          <tbody>
+            <tr><td>Button Style</td><td>Menu</td><td>Momentary / Toggle / Radio</td></tr>
+            <tr><td>Text</td><td>String</td><td>Відображуваний текст на кнопці</td></tr>
+            <tr><td>Value</td><td>Float</td><td>Поточне значення кнопки (0 або 1)</td></tr>
+            <tr><td>Radio Group</td><td>String</td><td>Назва групи для Radio-кнопок</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="block">
+        <div class="block-lbl">Параметри (вкладка Look)</div>
+        <table class="pt">
+          <thead><tr><th>Параметр</th><th>Тип</th><th>Опис</th></tr></thead>
+          <tbody>
+            <tr><td>Off Color</td><td>RGBA</td><td>Колір кнопки у стані 0 (вимкнено)</td></tr>
+            <tr><td>On Color</td><td>RGBA</td><td>Колір кнопки у стані 1 (увімкнено)</td></tr>
+            <tr><td>Rollover Color</td><td>RGBA</td><td>Колір при наведенні миші</td></tr>
+            <tr><td>Press Color</td><td>RGBA</td><td>Колір при натисканні</td></tr>
+            <tr><td>Text Color</td><td>RGBA</td><td>Колір тексту на кнопці</td></tr>
+            <tr><td>Font Size</td><td>Int</td><td>Розмір шрифту тексту</td></tr>
+            <tr><td>Border Radius</td><td>Float</td><td>Заокруглення кутів</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="block">
+        <div class="block-lbl">Параметри (Callbacks)</div>
+        <table class="pt">
+          <thead><tr><th>Параметр</th><th>Опис</th></tr></thead>
+          <tbody>
+            <tr><td>Callbacks DAT</td><td>Python DAT з функціями onValueChange, onOffToOn, onOnToOff</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="block">
+        <div class="block-lbl">Приклад Python Callback</div>
+        <div class="net">
+          <div class="nr">
+            <pre style="font-size:12px;color:var(--text-dim);margin:0">def onValueChange(comp, val):
+    if val == 1:
+        op('constant1').par.value0 = 1
+    else:
+        op('constant1').par.value0 = 0</pre>
+          </div>
+        </div>
+      </div>
+      <div class="tags"><span class="tag">UI</span><span class="tag">Button</span><span class="tag">Momentary</span><span class="tag">Toggle</span><span class="tag">Radio</span></div>
+      <a class="doclink" href="https://docs.derivative.ca/Button_COMP" target="_blank">↗ docs.derivative.ca/Button_COMP</a>
+    </div>
+
+    <!-- SLIDER COMP -->
+    <div id="slider-comp" class="op">
+      <a class="back" href="#">↑ Повернутися</a>
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(90,196,160,0.15);color:var(--comp-col);border:1px solid rgba(90,196,160,0.3);">COMP</span>
+        <div class="op-tb">
+          <h3 class="op-h3">Slider COMP</h3>
+          <div class="op-sub">Повзунок для введення числових значень у заданому діапазоні</div>
+        </div>
+      </div>
+      <div class="io">
+        <div class="io-i"><span class="io-dot" style="background:var(--comp-col)"></span>Немає вхідних підключень</div>
+        <div class="io-i"><span class="io-dot" style="background:var(--comp-col)"></span>Вихід CHOP: поточне значення слайдера</div>
+      </div>
+      <div class="cols">
+        <div class="block">
+          <div class="block-lbl">Опис</div>
+          <p>Slider COMP — інтерактивний повзунок для введення числових значень. Підтримує горизонтальну та вертикальну орієнтацію. Діапазон, крок та початкове значення налаштовуються через параметри. Поточне значення доступне через внутрішній CHOP, який можна підключити до параметрів інших операторів. Python callbacks реагують на зміну значення.</p>
+        </div>
+        <div class="block">
+          <div class="block-lbl">Поради</div>
+          <ul>
+            <li>Range Low/High — встанови реальний діапазон (напр. 0–360 для кутів)</li>
+            <li>Step — крок 0 означає неперервне значення</li>
+            <li>Vertical — для фейдерів (аудіо-мікшер)</li>
+            <li>Feedback CHOP — підключи до параметра через Expression</li>
+            <li>Default Value — значення при скиданні (подвійний клік)</li>
+          </ul>
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-lbl">Параметри (вкладка Slider)</div>
+        <table class="pt">
+          <thead><tr><th>Параметр</th><th>Тип</th><th>Опис</th></tr></thead>
+          <tbody>
+            <tr><td>Range Low</td><td>Float</td><td>Мінімальне значення діапазону</td></tr>
+            <tr><td>Range High</td><td>Float</td><td>Максимальне значення діапазону</td></tr>
+            <tr><td>Default Value</td><td>Float</td><td>Початкове / значення при скиданні</td></tr>
+            <tr><td>Step</td><td>Float</td><td>Крок зміни значення (0 = неперервний)</td></tr>
+            <tr><td>Orientation</td><td>Menu</td><td>Horizontal / Vertical</td></tr>
+            <tr><td>Value</td><td>Float</td><td>Поточне значення (може зчитуватись програмно)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="block">
+        <div class="block-lbl">Параметри (вкладка Look)</div>
+        <table class="pt">
+          <thead><tr><th>Параметр</th><th>Тип</th><th>Опис</th></tr></thead>
+          <tbody>
+            <tr><td>Color Scheme</td><td>Menu</td><td>Вбудована палітра кольорів</td></tr>
+            <tr><td>Track Color</td><td>RGBA</td><td>Колір доріжки слайдера</td></tr>
+            <tr><td>Handle Color</td><td>RGBA</td><td>Колір повзунка</td></tr>
+            <tr><td>Fill Color</td><td>RGBA</td><td>Колір заповнення до поточного значення</td></tr>
+            <tr><td>Show Value</td><td>Toggle</td><td>Показувати числове значення на слайдері</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="block">
+        <div class="block-lbl">Приклад використання</div>
+        <div class="net">
+          <div class="nr">
+            <span class="nn nn-comp">Slider COMP</span>
+            <span class="nl">Range 0–360, назва «Rotation»</span>
+          </div>
+          <div class="nr" style="margin-top:4px;">
+            <span class="nl">op('geometry1').par.rx = op('slider1').panel.value</span>
+          </div>
+        </div>
+      </div>
+      <div class="tags"><span class="tag">UI</span><span class="tag">Slider</span><span class="tag">Input</span><span class="tag">Numeric</span></div>
+      <a class="doclink" href="https://docs.derivative.ca/Slider_COMP" target="_blank">↗ docs.derivative.ca/Slider_COMP</a>
+    </div>
+
+    <!-- FIELD COMP -->
+    <div id="field-comp" class="op">
+      <a class="back" href="#">↑ Повернутися</a>
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(90,196,160,0.15);color:var(--comp-col);border:1px solid rgba(90,196,160,0.3);">COMP</span>
+        <div class="op-tb">
+          <h3 class="op-h3">Field COMP</h3>
+          <div class="op-sub">Текстове поле вводу для введення рядків та числових значень</div>
+        </div>
+      </div>
+      <div class="io">
+        <div class="io-i"><span class="io-dot" style="background:var(--comp-col)"></span>Немає вхідних підключень</div>
+        <div class="io-i"><span class="io-dot" style="background:var(--comp-col)"></span>Вихід DAT: введений текст або значення</div>
+      </div>
+      <div class="cols">
+        <div class="block">
+          <div class="block-lbl">Опис</div>
+          <p>Field COMP — текстове поле вводу для UI TouchDesigner. Підтримує кілька режимів: Text (рядок), Number (числовий ввід з валідацією), Password (прихований текст). Multiline дозволяє вводити кілька рядків. Введений текст доступний через panel.field або через Feedback DAT. Python callbacks реагують на зміну тексту або підтвердження вводу (Enter).</p>
+        </div>
+        <div class="block">
+          <div class="block-lbl">Поради</div>
+          <ul>
+            <li>Input Mode Number — автоматична валідація числового вводу</li>
+            <li>Placeholder — підказка коли поле порожнє</li>
+            <li>Max Characters — обмеж довжину вводу</li>
+            <li>onValueChange — callback при кожній зміні</li>
+            <li>onReturnPress — callback при натисканні Enter</li>
+          </ul>
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-lbl">Параметри (вкладка Field)</div>
+        <table class="pt">
+          <thead><tr><th>Параметр</th><th>Тип</th><th>Опис</th></tr></thead>
+          <tbody>
+            <tr><td>Text</td><td>String</td><td>Початковий або поточний текст поля</td></tr>
+            <tr><td>Placeholder</td><td>String</td><td>Текст-підказка (сірий, коли поле порожнє)</td></tr>
+            <tr><td>Input Mode</td><td>Menu</td><td>Text / Number / Password</td></tr>
+            <tr><td>Max Characters</td><td>Int</td><td>Максимальна кількість символів (0 = без ліміту)</td></tr>
+            <tr><td>Multiline</td><td>Toggle</td><td>Дозволити введення кількох рядків</td></tr>
+            <tr><td>Word Wrap</td><td>Toggle</td><td>Перенос слів у багаторядковому режимі</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="block">
+        <div class="block-lbl">Параметри (вкладка Look)</div>
+        <table class="pt">
+          <thead><tr><th>Параметр</th><th>Тип</th><th>Опис</th></tr></thead>
+          <tbody>
+            <tr><td>Background Color</td><td>RGBA</td><td>Фон поля вводу</td></tr>
+            <tr><td>Text Color</td><td>RGBA</td><td>Колір введеного тексту</td></tr>
+            <tr><td>Placeholder Color</td><td>RGBA</td><td>Колір тексту-підказки</td></tr>
+            <tr><td>Font Size</td><td>Int</td><td>Розмір шрифту</td></tr>
+            <tr><td>Border</td><td>Float / RGBA</td><td>Рамка поля вводу</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="block">
+        <div class="block-lbl">Приклад зчитування тексту</div>
+        <div class="net">
+          <div class="nr">
+            <span class="nn nn-comp">Field COMP</span>
+            <span class="nl">«username» — Input Mode: Text</span>
+          </div>
+          <div class="nr" style="margin-top:4px;">
+            <span class="nl">name = op('username').panel.field  # зчитати текст</span>
+          </div>
+        </div>
+      </div>
+      <div class="tags"><span class="tag">UI</span><span class="tag">Input</span><span class="tag">Text</span><span class="tag">Field</span></div>
+      <a class="doclink" href="https://docs.derivative.ca/Field_COMP" target="_blank">↗ docs.derivative.ca/Field_COMP</a>
+    </div>
+
+    <!-- LIST COMP -->
+    <div id="list-comp" class="op">
+      <a class="back" href="#">↑ Повернутися</a>
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(90,196,160,0.15);color:var(--comp-col);border:1px solid rgba(90,196,160,0.3);">COMP</span>
+        <div class="op-tb">
+          <h3 class="op-h3">List COMP</h3>
+          <div class="op-sub">Список з підтримкою вибору рядків та стовпців з джерела DAT</div>
+        </div>
+      </div>
+      <div class="io">
+        <div class="io-i"><span class="io-dot" style="background:var(--dat-col)"></span>Вхід DAT: джерело даних для списку</div>
+        <div class="io-i"><span class="io-dot" style="background:var(--comp-col)"></span>Виводить вибраний елемент через panel.select</div>
+      </div>
+      <div class="cols">
+        <div class="block">
+          <div class="block-lbl">Опис</div>
+          <p>List COMP відображає дані з таблиці DAT у вигляді прокручуваного списку. Підтримує вибір рядків або окремих комірок. Python callbacks реагують на вибір елемента, правий клік та прокрутку. Columns дозволяє налаштувати відображення та ширину стовпців. Ідеально підходить для динамічних списків (плейлисти, меню, вибір пресетів).</p>
+        </div>
+        <div class="block">
+          <div class="block-lbl">Поради</div>
+          <ul>
+            <li>Source DAT — підключи таблицю з даними для відображення</li>
+            <li>Selection Mode Row — для вибору цілих рядків</li>
+            <li>onSelectRow — callback при виборі рядка</li>
+            <li>Row Height — встанови для рівномірного відображення</li>
+            <li>Header Row — перший рядок DAT як заголовок стовпців</li>
+          </ul>
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-lbl">Параметри (вкладка List)</div>
+        <table class="pt">
+          <thead><tr><th>Параметр</th><th>Тип</th><th>Опис</th></tr></thead>
+          <tbody>
+            <tr><td>Source DAT</td><td>Path (DAT)</td><td>Таблиця з даними для відображення у списку</td></tr>
+            <tr><td>Row Height</td><td>Float</td><td>Висота одного рядка в пікселях</td></tr>
+            <tr><td>Column Widths</td><td>String</td><td>Ширина стовпців через пробіл (напр. «200 100 50»)</td></tr>
+            <tr><td>Selection Mode</td><td>Menu</td><td>None / Row / Cell — режим вибору</td></tr>
+            <tr><td>Header Row</td><td>Toggle</td><td>Перший рядок як заголовок стовпців</td></tr>
+            <tr><td>Scrollable</td><td>Toggle</td><td>Увімкнути прокрутку списку</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="block">
+        <div class="block-lbl">Параметри (Callbacks)</div>
+        <table class="pt">
+          <thead><tr><th>Подія</th><th>Опис</th></tr></thead>
+          <tbody>
+            <tr><td>onSelectRow(comp, row)</td><td>Викликається при виборі рядка</td></tr>
+            <tr><td>onSelectCell(comp, row, col)</td><td>Викликається при виборі комірки</td></tr>
+            <tr><td>onRightClick(comp, row, col)</td><td>Правий клік на елементі</td></tr>
+            <tr><td>onRolloverRow(comp, row)</td><td>Наведення миші на рядок</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="block">
+        <div class="block-lbl">Приклад плейлиста</div>
+        <div class="net">
+          <div class="nr">
+            <span class="nn nn-dat">Table DAT</span>
+            <span class="nl">«playlist» — список файлів у стовпці</span>
+          </div>
+          <div class="nr" style="margin-top:4px;">
+            <span class="na">↓</span>
+          </div>
+          <div class="nr" style="margin-top:4px;">
+            <span class="nn nn-comp">List COMP</span>
+            <span class="nl">Source = playlist, Selection Mode: Row</span>
+          </div>
+          <div class="nr" style="margin-top:4px;">
+            <span class="nl">onSelectRow → завантажити вибраний файл у Movie File In TOP</span>
+          </div>
+        </div>
+      </div>
+      <div class="tags"><span class="tag">UI</span><span class="tag">List</span><span class="tag">DAT</span><span class="tag">Selection</span><span class="tag">Scrollable</span></div>
+      <a class="doclink" href="https://docs.derivative.ca/List_COMP" target="_blank">↗ docs.derivative.ca/List_COMP</a>
+    </div>
+
+    <!-- TABLE COMP -->
+    <div id="table-comp" class="op">
+      <a class="back" href="#">↑ Повернутися</a>
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(90,196,160,0.15);color:var(--comp-col);border:1px solid rgba(90,196,160,0.3);">COMP</span>
+        <div class="op-tb">
+          <h3 class="op-h3">Table COMP</h3>
+          <div class="op-sub">Таблиця з заголовками стовпців і гнучким відображенням даних DAT</div>
+        </div>
+      </div>
+      <div class="io">
+        <div class="io-i"><span class="io-dot" style="background:var(--dat-col)"></span>Вхід DAT: джерело табличних даних</div>
+        <div class="io-i"><span class="io-dot" style="background:var(--comp-col)"></span>Виводить обраний рядок/комірку</div>
+      </div>
+      <div class="cols">
+        <div class="block">
+          <div class="block-lbl">Опис</div>
+          <p>Table COMP відображає дані у форматі таблиці з підтримкою заголовків стовпців, сортування та вибору. Схожий на List COMP, але з більшим акцентом на структуровані табличні дані. Підтримує різну ширину стовпців, висоту рядків та заголовки. Ідеальний для відображення параметрів, налаштувань, логів та будь-яких структурованих даних.</p>
+        </div>
+        <div class="block">
+          <div class="block-lbl">Поради</div>
+          <ul>
+            <li>Source DAT — перший рядок автоматично стає заголовком</li>
+            <li>Column Widths — задай конкретні ширини для кожного стовпця</li>
+            <li>Row Heights — різна висота рядків для різного контенту</li>
+            <tr><td>Sortable — клік на заголовок сортує стовпець</td></tr>
+            <li>Callbacks — onSelectRow для реакції на вибір</li>
+          </ul>
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-lbl">Параметри</div>
+        <table class="pt">
+          <thead><tr><th>Параметр</th><th>Тип</th><th>Опис</th></tr></thead>
+          <tbody>
+            <tr><td>Source DAT</td><td>Path (DAT)</td><td>DAT-таблиця як джерело даних</td></tr>
+            <tr><td>Column Widths</td><td>String</td><td>Ширина стовпців у пікселях через пробіл</td></tr>
+            <tr><td>Row Heights</td><td>String</td><td>Висота рядків (один або кілька значень)</td></tr>
+            <tr><td>Header Height</td><td>Float</td><td>Висота рядка заголовків</td></tr>
+            <tr><td>Selection Mode</td><td>Menu</td><td>None / Row / Cell</td></tr>
+            <tr><td>Sortable</td><td>Toggle</td><td>Дозволити сортування за стовпцем</td></tr>
+            <tr><td>Scrollable</td><td>Toggle</td><td>Вертикальна прокрутка при великих даних</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="tags"><span class="tag">UI</span><span class="tag">Table</span><span class="tag">DAT</span><span class="tag">Grid</span><span class="tag">Headers</span></div>
+      <a class="doclink" href="https://docs.derivative.ca/Table_COMP" target="_blank">↗ docs.derivative.ca/Table_COMP</a>
+    </div>
+
+  </div><!-- /ops-wrap UI -->
+
+  <!-- ===================== УТИЛІТИ ===================== -->
+  <div class="cat-header">
+    <h2 class="cat-h2" style="color:var(--comp-col)">Утиліти</h2>
+    <p class="cat-desc">Системні компоненти для клонування, анімації та процедурної генерації структур патчу.</p>
+  </div>
+  <div class="ops-wrap">
+
+    <!-- REPLICATOR COMP -->
+    <div id="replicator-comp" class="op">
+      <a class="back" href="#">↑ Повернутися</a>
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(90,196,160,0.15);color:var(--comp-col);border:1px solid rgba(90,196,160,0.3);">COMP</span>
+        <div class="op-tb">
+          <h3 class="op-h3">Replicator COMP</h3>
+          <div class="op-sub">Процедурне клонування компонентів за таблицею або патерном</div>
+        </div>
+      </div>
+      <div class="io">
+        <div class="io-i"><span class="io-dot" style="background:var(--dat-col)"></span>Вхід DAT: таблиця з іменами або параметрами реплікантів</div>
+        <div class="io-i"><span class="io-dot" style="background:var(--comp-col)"></span>Вихід: динамічно створені копії Master COMP</div>
+      </div>
+      <div class="cols">
+        <div class="block">
+          <div class="block-lbl">Опис</div>
+          <p>Replicator COMP автоматично створює і знищує копії (реплікантів) вказаного Master COMP залежно від вхідних даних. Кількість рядків у вхідній DAT-таблиці визначає кількість копій. Python callbacks onNewReplicant та onRemoveReplicant дозволяють налаштовувати кожну копію індивідуально (встановлювати унікальний текст, колір, позицію тощо). Незамінний інструмент для динамічного UI та масового створення елементів.</p>
+        </div>
+        <div class="block">
+          <div class="block-lbl">Поради</div>
+          <ul>
+            <li>Master COMP — сховай його (Viewer Off) щоб не відображався</li>
+            <li>onNewReplicant — налаштуй кожну копію у Python</li>
+            <li>DAT з 10 рядків → 10 копій автоматично</li>
+            <li>Зміна DAT → Replicator оновлює копії у реальному часі</li>
+            <li>Combine With Master — чи включати сам Master у список</li>
+          </ul>
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-lbl">Параметри (вкладка Replicator)</div>
+        <table class="pt">
+          <thead><tr><th>Параметр</th><th>Тип</th><th>Опис</th></tr></thead>
+          <tbody>
+            <tr><td>Master COMP</td><td>Path (COMP)</td><td>Шаблон для клонування (зазвичай Base або Button COMP)</td></tr>
+            <tr><td>Replicant Names Source</td><td>Menu</td><td>DAT (з таблиці) або Pattern (числовий патерн)</td></tr>
+            <tr><td>Replicant Names DAT</td><td>Path (DAT)</td><td>DAT з іменами реплікантів (один на рядок)</td></tr>
+            <tr><td>Replicant Pattern</td><td>String</td><td>Патерн імен (напр. «rep[0-9]»)</td></tr>
+            <tr><td>Callbacks DAT</td><td>Path (DAT)</td><td>Python DAT з onNewReplicant / onRemoveReplicant</td></tr>
+            <tr><td>Combine With Master</td><td>Toggle</td><td>Включити сам Master у список реплікантів</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="block">
+        <div class="block-lbl">Python Callbacks</div>
+        <table class="pt">
+          <thead><tr><th>Функція</th><th>Аргументи</th><th>Опис</th></tr></thead>
+          <tbody>
+            <tr><td>onNewReplicant</td><td>master, newOP, row</td><td>Викликається при створенні нового репліканта</td></tr>
+            <tr><td>onRemoveReplicant</td><td>replicant</td><td>Викликається перед видаленням репліканта</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="block">
+        <div class="block-lbl">Приклад: 10 кнопок з унікальним текстом</div>
+        <div class="net">
+          <div class="nr">
+            <span class="nn nn-dat">Table DAT</span>
+            <span class="nl">«buttons_data» — 10 рядків: «Scene 01», «Scene 02»…</span>
+          </div>
+          <div class="nr" style="margin-top:4px;">
+            <span class="na">↓</span>
+          </div>
+          <div class="nr" style="margin-top:4px;">
+            <span class="nn nn-comp">Replicator COMP</span>
+            <span class="nl">Master = button_master (прихований Button COMP)</span>
+          </div>
+          <div class="nr" style="margin-top:4px; font-size:12px; color:var(--text-dim);">
+            onNewReplicant: newOP.par.text = row[0].val
+          </div>
+          <div class="nr" style="margin-top:4px;">
+            <span class="na">→</span>
+            <span class="nl">10 Button COMP з текстами «Scene 01»–«Scene 10»</span>
+          </div>
+        </div>
+      </div>
+      <div class="tags"><span class="tag">Replication</span><span class="tag">Cloning</span><span class="tag">Dynamic</span><span class="tag">DAT</span><span class="tag">Procedural</span></div>
+      <a class="doclink" href="https://docs.derivative.ca/Replicator_COMP" target="_blank">↗ docs.derivative.ca/Replicator_COMP</a>
+    </div>
+
+    <!-- ANIMATION COMP -->
+    <div id="animation-comp" class="op">
+      <a class="back" href="#">↑ Повернутися</a>
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(90,196,160,0.15);color:var(--comp-col);border:1px solid rgba(90,196,160,0.3);">COMP</span>
+        <div class="op-tb">
+          <h3 class="op-h3">Animation COMP</h3>
+          <div class="op-sub">Keyframe-анімація каналів з кривими — вихід через Out CHOP</div>
+        </div>
+      </div>
+      <div class="io">
+        <div class="io-i"><span class="io-dot" style="background:var(--comp-col)"></span>Немає вхідних підключень (дані задаються внутрішньо)</div>
+        <div class="io-i"><span class="io-dot" style="background:var(--chop-col)"></span>Вихід CHOP: анімовані канали за поточним часом</div>
+      </div>
+      <div class="cols">
+        <div class="block">
+          <div class="block-lbl">Опис</div>
+          <p>Animation COMP — повноцінний keyframe-редактор всередині TouchDesigner. Всередині компонента знаходиться Channel Editor для редагування кривих анімації. Виводить анімовані значення через внутрішній Out CHOP у реальному часі. Підтримує різні режими відтворення: Locked (синхронно з глобальним часом), Trigger (відтворення за тригером), Sequential (послідовне), Independent (незалежний таймер). Незамінний для точних анімацій параметрів.</p>
+        </div>
+        <div class="block">
+          <div class="block-lbl">Поради</div>
+          <ul>
+            <li>Channel Editor — подвійний клік для відкриття редактора кривих</li>
+            <li>Play Mode Trigger — запускай анімацію за подією</li>
+            <li>Play Mode Locked — синхронізація з таймлайном проєкту</li>
+            <li>Rate — змінюй швидкість відтворення динамічно</li>
+            <li>Loop — Loop/Once/Clamp для різних сценаріїв</li>
+            <li>Кілька каналів — один Animation COMP для групи параметрів</li>
+          </ul>
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-lbl">Параметри (вкладка Animation)</div>
+        <table class="pt">
+          <thead><tr><th>Параметр</th><th>Тип</th><th>Опис</th></tr></thead>
+          <tbody>
+            <tr><td>Length</td><td>Float</td><td>Тривалість анімації (у samples або seconds залежно від Rate)</td></tr>
+            <tr><td>Play Mode</td><td>Menu</td><td>Locked / Trigger / Sequential / Independent</td></tr>
+            <tr><td>Rate</td><td>Float</td><td>Частота відтворення (frames per second)</td></tr>
+            <tr><td>Loop</td><td>Menu</td><td>Loop / Once / Clamp — поведінка після закінчення</td></tr>
+            <tr><td>Play</td><td>Pulse</td><td>Запустити відтворення (для Trigger режиму)</td></tr>
+            <tr><td>Speed</td><td>Float</td><td>Множник швидкості (1.0 = нормальна)</td></tr>
+            <tr><td>Cue Point</td><td>Float</td><td>Позиція для відтворення з вказаного місця</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="block">
+        <div class="block-lbl">Режими відтворення</div>
+        <table class="pt">
+          <thead><tr><th>Режим</th><th>Опис</th></tr></thead>
+          <tbody>
+            <tr><td>Locked</td><td>Синхронізовано з глобальним часом TouchDesigner</td></tr>
+            <tr><td>Trigger</td><td>Запускається за Play Pulse, грає один раз або в петлі</td></tr>
+            <tr><td>Sequential</td><td>Послідовне відтворення, незалежне від сцени</td></tr>
+            <tr><td>Independent</td><td>Повністю незалежний внутрішній таймер</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="block">
+        <div class="block-lbl">Приклад анімації параметрів</div>
+        <div class="net">
+          <div class="nr">
+            <span class="nn nn-comp">Animation COMP</span>
+            <span class="nl">Канали: tx, ty, tz — 120 samples, Loop</span>
+          </div>
+          <div class="nr" style="margin-top:4px;">
+            <span class="nl">Out CHOP (всередині)</span>
+            <span class="na">→</span>
+            <span class="nl">підключити до Geometry COMP Translate XYZ</span>
+          </div>
+          <div class="nr" style="margin-top:8px;">
+            <span class="nl">або: op('animation1').par.play.pulse()  # запуск анімації</span>
+          </div>
+        </div>
+      </div>
+      <div class="tags"><span class="tag">Animation</span><span class="tag">Keyframe</span><span class="tag">CHOP</span><span class="tag">Timeline</span><span class="tag">Curves</span></div>
+      <a class="doclink" href="https://docs.derivative.ca/Animation_COMP" target="_blank">↗ docs.derivative.ca/Animation_COMP</a>
+    </div>
+
+  </div><!-- /ops-wrap Utilities -->
+
+  <footer class="footer">
+    <div>TouchDesigner Довідник · COMP Operators</div>
+    <div><a href="https://docs.derivative.ca" target="_blank">docs.derivative.ca</a></div>
+    <div>2023.x+ · Українська</div>
+  </footer>
+</main>
+</div>
+</body>
+</html>
