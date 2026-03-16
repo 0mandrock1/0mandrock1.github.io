@@ -1,0 +1,817 @@
+<!DOCTYPE html><html lang="uk">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CHOP Operators — TD Довідник</title>
+<link rel="stylesheet" href="style.css"></head>
+<body><div class="layout">
+<aside class="sidebar">
+  <div class="sb-header"><div class="sb-logo">TD Довідник</div><div class="sb-title">CHOP Operators</div></div>
+  <nav class="sb-nav">
+    <div class="sb-section">Розділи</div>
+    <a class="sb-link" href="index.html"><span class="sb-dot d-acc"></span>Головна</a>
+    <a class="sb-link sb-top" href="tops.html"><span class="sb-dot d-top"></span>TOP</a>
+    <a class="sb-link sb-chop active" href="chops.html"><span class="sb-dot d-chop"></span>CHOP</a>
+    <a class="sb-link sb-sop" href="sops.html"><span class="sb-dot d-sop"></span>SOP</a>
+    <a class="sb-link sb-dat" href="dats.html"><span class="sb-dot d-dat"></span>DAT</a>
+    <a class="sb-link sb-mat" href="mats.html"><span class="sb-dot d-mat"></span>MAT</a>
+    <a class="sb-link sb-comp" href="comps.html"><span class="sb-dot d-comp"></span>COMP</a>
+    <div class="sb-divider"></div>
+    <div class="sb-section" style="color:var(--chop-col)">Генеративні</div>
+    <a class="sb-link sb-chop" href="#constant-chop"><span class="sb-dot d-chop"></span>Constant CHOP</a>
+    <a class="sb-link sb-chop" href="#noise-chop"><span class="sb-dot d-chop"></span>Noise CHOP</a>
+    <a class="sb-link sb-chop" href="#lfo-chop"><span class="sb-dot d-chop"></span>LFO CHOP</a>
+    <a class="sb-link sb-chop" href="#pattern-chop"><span class="sb-dot d-chop"></span>Pattern CHOP</a>
+    <div class="sb-section" style="color:var(--chop-col)">Обробка</div>
+    <a class="sb-link sb-chop" href="#math-chop"><span class="sb-dot d-chop"></span>Math CHOP</a>
+    <a class="sb-link sb-chop" href="#filter-chop"><span class="sb-dot d-chop"></span>Filter CHOP</a>
+    <a class="sb-link sb-chop" href="#lag-chop"><span class="sb-dot d-chop"></span>Lag CHOP</a>
+    <a class="sb-link sb-chop" href="#speed-chop"><span class="sb-dot d-chop"></span>Speed CHOP</a>
+    <div class="sb-section" style="color:var(--chop-col)">Анімація</div>
+    <a class="sb-link sb-chop" href="#animation-chop"><span class="sb-dot d-chop"></span>Animation CHOP</a>
+    <a class="sb-link sb-chop" href="#keyframe-chop"><span class="sb-dot d-chop"></span>Keyframe CHOP</a>
+    <div class="sb-section" style="color:var(--chop-col)">Введення/виведення</div>
+    <a class="sb-link sb-chop" href="#null-chop"><span class="sb-dot d-chop"></span>Null CHOP</a>
+    <a class="sb-link sb-chop" href="#osc-chop"><span class="sb-dot d-chop"></span>OSC In CHOP</a>
+    <a class="sb-link sb-chop" href="#midi-chop"><span class="sb-dot d-chop"></span>MIDI In CHOP</a>
+  </nav>
+</aside>
+<main class="main">
+  <div class="qnav">
+    <a class="qn qn-top" href="tops.html">TOP</a>
+    <a class="qn qn-chop" href="chops.html">CHOP</a>
+    <a class="qn qn-sop" href="sops.html">SOP</a>
+    <a class="qn qn-dat" href="dats.html">DAT</a>
+    <a class="qn qn-mat" href="mats.html">MAT</a>
+    <a class="qn qn-comp" href="comps.html">COMP</a>
+  </div>
+  <div class="page-header">
+    <div class="ph-tag" style="color:var(--chop-col)">Channel Operators</div>
+    <h1 class="ph-h1" style="color:var(--chop-col)">CHOP — Канальні оператори</h1>
+    <p class="ph-desc">CHOP оператори обробляють числові часові ряди — канали. Кожен CHOP може містити один або більше іменованих каналів з послідовністю значень. Це основа для анімації, аудіо, фізичних пристроїв та управління параметрами.</p>
+    <div class="ph-meta">
+      <span class="ph-badge" style="background:rgba(114,194,106,0.15);color:var(--chop-col);border:1px solid rgba(114,194,106,0.3);">~90 операторів</span>
+      <span class="ph-badge" style="background:var(--bg3);color:var(--text-dim);border:1px solid var(--border);">float channels</span>
+      <span class="ph-badge" style="background:var(--bg3);color:var(--text-dim);border:1px solid var(--border);">time-based</span>
+    </div>
+  </div>
+
+  <!-- ГЕНЕРАТИВНІ -->
+  <div class="cat-header">
+    <h2 class="cat-h2" style="color:var(--chop-col)">Генеративні</h2>
+    <p class="cat-desc">Оператори, що створюють числові сигнали процедурно.</p>
+  </div>
+  <div class="ops-wrap">
+
+    <div id="constant-chop" class="op">
+      <a class="back" href="#">↑ Повернутися</a>
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(114,194,106,0.15);color:var(--chop-col);border:1px solid rgba(114,194,106,0.3);">CHOP</span>
+        <div class="op-tb"><h3 class="op-h3">Constant CHOP</h3><div class="op-sub">constant value → channel — постійне значення</div></div>
+      </div>
+      <div class="io">
+        <div class="io-i"><span class="io-dot" style="background:var(--chop-col)"></span>Вхід: 0</div>
+        <div class="io-i"><span class="io-dot" style="background:var(--chop-col)"></span>Вихід: N каналів</div>
+      </div>
+      <div class="cols">
+        <div class="block">
+          <div class="block-lbl">Опис</div>
+          <p>Генерує один або кілька каналів з постійними значеннями. Найпростіше джерело числових даних. Часто використовується як вхід для операторів, що потребують числового сигналу.</p>
+        </div>
+        <div class="block">
+          <div class="block-lbl">Ключові параметри</div>
+          <ul>
+            <li><strong>Channels</strong> — список назв каналів через пробіл</li>
+            <li><strong>Value</strong> — значення для кожного каналу</li>
+          </ul>
+        </div>
+      </div>
+      <div class="tags"><span class="tag">Source</span><span class="tag">Control</span></div>
+      <a class="doclink" href="https://docs.derivative.ca/Constant_CHOP" target="_blank">↗ docs.derivative.ca/Constant_CHOP</a>
+    </div>
+
+    <div id="noise-chop" class="op">
+      <a class="back" href="#">↑ Повернутися</a>
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(114,194,106,0.15);color:var(--chop-col);border:1px solid rgba(114,194,106,0.3);">CHOP</span>
+        <div class="op-tb"><h3 class="op-h3">Noise CHOP</h3><div class="op-sub">noise signal → channel — шумовий сигнал</div></div>
+      </div>
+      <div class="io">
+        <div class="io-i"><span class="io-dot" style="background:var(--chop-col)"></span>Вхід: 0</div>
+        <div class="io-i"><span class="io-dot" style="background:var(--chop-col)"></span>Вихід: N каналів</div>
+      </div>
+      <div class="cols">
+        <div class="block">
+          <div class="block-lbl">Опис</div>
+          <p>Генерує процедурний шум як числовий сигнал. Аналог Noise TOP але для каналів. Ідеальний для органічного руху, тремтіння камери, random-animation.</p>
+        </div>
+        <div class="block">
+          <div class="block-lbl">Типові застосування</div>
+          <ul>
+            <li>Органічний рух об'єктів</li>
+            <li>Camera shake</li>
+            <li>Random параметри</li>
+            <li>Generative audio-reactive rigs</li>
+          </ul>
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-lbl">Параметри</div>
+        <table class="pt">
+          <thead><tr><th>Параметр</th><th>Тип</th><th>Опис</th></tr></thead>
+          <tbody>
+            <tr><td>Type</td><td>Menu</td><td>Perlin / Simplex / Old Perlin / Sparse Convolution</td></tr>
+            <tr><td>Channels</td><td>String</td><td>Назви каналів через пробіл</td></tr>
+            <tr><td>Period</td><td>Float</td><td>Тривалість одного циклу шуму в секундах</td></tr>
+            <tr><td>Amplitude</td><td>Float</td><td>Загальна амплітуда сигналу</td></tr>
+            <tr><td>Octaves</td><td>Int</td><td>Кількість шарів (деталізація)</td></tr>
+            <tr><td>Offset</td><td>Float</td><td>Зміщення в просторі шуму</td></tr>
+            <tr><td>Seed</td><td>Int</td><td>Початкове значення для різних патернів</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="tags"><span class="tag">Generative</span><span class="tag">Noise</span><span class="tag">Organic</span></div>
+      <a class="doclink" href="https://docs.derivative.ca/Noise_CHOP" target="_blank">↗ docs.derivative.ca/Noise_CHOP</a>
+    </div>
+
+    <div id="lfo-chop" class="op">
+      <a class="back" href="#">↑ Повернутися</a>
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(114,194,106,0.15);color:var(--chop-col);border:1px solid rgba(114,194,106,0.3);">CHOP</span>
+        <div class="op-tb"><h3 class="op-h3">LFO CHOP</h3><div class="op-sub">oscillator → channel — низькочастотний осцилятор</div></div>
+      </div>
+      <div class="io">
+        <div class="io-i"><span class="io-dot" style="background:var(--chop-col)"></span>Вхід: 0</div>
+        <div class="io-i"><span class="io-dot" style="background:var(--chop-col)"></span>Вихід: 1+ канали</div>
+      </div>
+      <div class="cols">
+        <div class="block">
+          <div class="block-lbl">Опис</div>
+          <p>Low Frequency Oscillator — генерує циклічні хвилі: sine, triangle, square, ramp, pulse. Основний інструмент для ритмічної анімації та синхронізації.</p>
+        </div>
+        <div class="block">
+          <div class="block-lbl">Типові застосування</div>
+          <ul>
+            <li>Пульсуючий колір/розмір</li>
+            <li>Циклічний рух</li>
+            <li>Beat-синхронна анімація</li>
+            <li>Breathing effect</li>
+          </ul>
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-lbl">Параметри</div>
+        <table class="pt">
+          <thead><tr><th>Параметр</th><th>Тип</th><th>Опис</th></tr></thead>
+          <tbody>
+            <tr><td>Type</td><td>Menu</td><td>Sine / Triangle / Square / Ramp / Pulse</td></tr>
+            <tr><td>Frequency</td><td>Float</td><td>Частота в Гц (циклів за секунду)</td></tr>
+            <tr><td>Amplitude</td><td>Float</td><td>Амплітуда (пік-пік)</td></tr>
+            <tr><td>Offset</td><td>Float</td><td>DC-зміщення (центр хвилі)</td></tr>
+            <tr><td>Phase</td><td>Float</td><td>Початкова фаза (0–1)</td></tr>
+            <tr><td>Bias</td><td>Float</td><td>Асиметрія хвилі (для Square/Pulse)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="tags"><span class="tag">LFO</span><span class="tag">Oscillator</span><span class="tag">Rhythmic</span></div>
+      <a class="doclink" href="https://docs.derivative.ca/LFO_CHOP" target="_blank">↗ docs.derivative.ca/LFO_CHOP</a>
+    </div>
+
+    <div id="pattern-chop" class="op op-compact">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(114,194,106,0.15);color:var(--chop-col);border:1px solid rgba(114,194,106,0.3);">CHOP</span>
+        <div class="op-tb"><h3 class="op-h3">Pattern CHOP</h3><div class="op-sub">waveform → channel</div></div>
+      </div>
+      <div class="block"><div class="block-lbl">Опис</div><p>Генерує математичні хвилі і патерни як канали: Sine, Cosine, Gaussian, Ramp тощо. <strong>Type</strong> вибирає форму, <strong>From/To</strong> — діапазон.</p></div>
+      <a class="doclink" href="https://docs.derivative.ca/Pattern_CHOP" target="_blank">↗ docs.derivative.ca/Pattern_CHOP</a>
+    </div>
+
+    <div id="count-chop" class="op op-compact">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(114,194,106,0.15);color:var(--chop-col);border:1px solid rgba(114,194,106,0.3);">CHOP</span>
+        <div class="op-tb"><h3 class="op-h3">Count CHOP</h3><div class="op-sub">counter → channel</div></div>
+      </div>
+      <div class="block"><div class="block-lbl">Опис</div><p>Лічильник що збільшується при отриманні тригера. <strong>Reset</strong> — скидання, <strong>Limit</strong> — верхня межа. Для відлічування подій та циклічних послідовностей.</p></div>
+      <a class="doclink" href="https://docs.derivative.ca/Count_CHOP" target="_blank">↗ docs.derivative.ca/Count_CHOP</a>
+    </div>
+
+    <div id="timer-chop" class="op op-compact">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(114,194,106,0.15);color:var(--chop-col);border:1px solid rgba(114,194,106,0.3);">CHOP</span>
+        <div class="op-tb"><h3 class="op-h3">Timer CHOP</h3><div class="op-sub">timer → channels</div></div>
+      </div>
+      <div class="block"><div class="block-lbl">Опис</div><p>Таймер із виходами: elapsed time, fraction (0–1), done pulse. <strong>Length</strong> — тривалість. Для countdown та delayed triggers.</p></div>
+      <a class="doclink" href="https://docs.derivative.ca/Timer_CHOP" target="_blank">↗ docs.derivative.ca/Timer_CHOP</a>
+    </div>
+
+  </div>
+
+  <!-- ОБРОБКА СИГНАЛІВ -->
+  <div class="cat-header">
+    <h2 class="cat-h2" style="color:var(--chop-col)">Обробка сигналів</h2>
+    <p class="cat-desc">Математичні операції, фільтрація та трансформація каналів.</p>
+  </div>
+  <div class="ops-wrap">
+
+    <div id="math-chop" class="op">
+      <a class="back" href="#">↑ Повернутися</a>
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(114,194,106,0.15);color:var(--chop-col);border:1px solid rgba(114,194,106,0.3);">CHOP</span>
+        <div class="op-tb"><h3 class="op-h3">Math CHOP</h3><div class="op-sub">channel math → channel — арифметика каналів</div></div>
+      </div>
+      <div class="io">
+        <div class="io-i"><span class="io-dot" style="background:var(--chop-col)"></span>Вхід: 1–2 CHOP</div>
+        <div class="io-i"><span class="io-dot" style="background:var(--chop-col)"></span>Вихід: N каналів</div>
+      </div>
+      <div class="cols">
+        <div class="block">
+          <div class="block-lbl">Опис</div>
+          <p>Найбільш використовуваний CHOP. Виконує математичні операції над каналами: масштабування, зміщення, обрізання, множення між двома входами.</p>
+        </div>
+        <div class="block">
+          <div class="block-lbl">Типові застосування</div>
+          <ul>
+            <li>Remapping значень (0–1 → 0–360)</li>
+            <li>Інвертування сигналу</li>
+            <li>Множення двох сигналів</li>
+            <li>Нормалізація</li>
+          </ul>
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-lbl">Параметри</div>
+        <table class="pt">
+          <thead><tr><th>Параметр</th><th>Тип</th><th>Опис</th></tr></thead>
+          <tbody>
+            <tr><td>Channel Pre OP</td><td>Menu</td><td>Попередня операція над входом: Abs, Neg, Sqrt тощо</td></tr>
+            <tr><td>Channel Combine</td><td>Menu</td><td>Як поєднати 2 входи: Add / Multiply / Min / Max / Blend</td></tr>
+            <tr><td>Multiply</td><td>Float</td><td>Мультиплікативний коефіцієнт виходу</td></tr>
+            <tr><td>Add</td><td>Float</td><td>Адитивне зміщення виходу</td></tr>
+            <tr><td>Align</td><td>Menu</td><td>Вирівнювання каналів різної довжини</td></tr>
+            <tr><td>Range</td><td>Toggle</td><td>Увімкнути From/To remap</td></tr>
+            <tr><td>From Range</td><td>Float Min/Max</td><td>Вхідний діапазон для ремаппінгу</td></tr>
+            <tr><td>To Range</td><td>Float Min/Max</td><td>Вихідний діапазон після ремаппінгу</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="tags"><span class="tag">Math</span><span class="tag">Remap</span><span class="tag">Scale</span></div>
+      <a class="doclink" href="https://docs.derivative.ca/Math_CHOP" target="_blank">↗ docs.derivative.ca/Math_CHOP</a>
+    </div>
+
+    <div id="filter-chop" class="op">
+      <a class="back" href="#">↑ Повернутися</a>
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(114,194,106,0.15);color:var(--chop-col);border:1px solid rgba(114,194,106,0.3);">CHOP</span>
+        <div class="op-tb"><h3 class="op-h3">Filter CHOP</h3><div class="op-sub">smooth signal → channel — згладжування</div></div>
+      </div>
+      <div class="io">
+        <div class="io-i"><span class="io-dot" style="background:var(--chop-col)"></span>Вхід: 1 CHOP</div>
+        <div class="io-i"><span class="io-dot" style="background:var(--chop-col)"></span>Вихід: N каналів</div>
+      </div>
+      <div class="cols">
+        <div class="block">
+          <div class="block-lbl">Опис</div>
+          <p>Згладжує сигнал низькочастотним фільтром. Корисно для плавних переходів між значеннями, видалення стрибків та noise reduction.</p>
+        </div>
+        <div class="block">
+          <div class="block-lbl">Ключові параметри</div>
+          <ul>
+            <li><strong>Filter Width</strong> — ширина вікна фільтра (сек)</li>
+            <li><strong>Filter Type</strong> — Gaussian / Box / Linear</li>
+          </ul>
+        </div>
+      </div>
+      <div class="tags"><span class="tag">Smooth</span><span class="tag">Filter</span></div>
+      <a class="doclink" href="https://docs.derivative.ca/Filter_CHOP" target="_blank">↗ docs.derivative.ca/Filter_CHOP</a>
+    </div>
+
+    <div id="lag-chop" class="op">
+      <a class="back" href="#">↑ Повернутися</a>
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(114,194,106,0.15);color:var(--chop-col);border:1px solid rgba(114,194,106,0.3);">CHOP</span>
+        <div class="op-tb"><h3 class="op-h3">Lag CHOP</h3><div class="op-sub">smooth with lag → channel — затримка наростання</div></div>
+      </div>
+      <div class="io">
+        <div class="io-i"><span class="io-dot" style="background:var(--chop-col)"></span>Вхід: 1 CHOP</div>
+        <div class="io-i"><span class="io-dot" style="background:var(--chop-col)"></span>Вихід: N каналів</div>
+      </div>
+      <div class="cols">
+        <div class="block">
+          <div class="block-lbl">Опис</div>
+          <p>Smoothing з окремим контролем часу наростання (lag up) і спадання (lag down). Найпопулярніший CHOP для плавних переходів UI та анімації.</p>
+        </div>
+        <div class="block">
+          <div class="block-lbl">Ключові параметри</div>
+          <ul>
+            <li><strong>Lag Up</strong> — час наростання (сек)</li>
+            <li><strong>Lag Down</strong> — час спадання (сек)</li>
+          </ul>
+        </div>
+      </div>
+      <div class="tags"><span class="tag">Smooth</span><span class="tag">Lag</span><span class="tag">UI</span></div>
+      <a class="doclink" href="https://docs.derivative.ca/Lag_CHOP" target="_blank">↗ docs.derivative.ca/Lag_CHOP</a>
+    </div>
+
+    <div id="speed-chop" class="op">
+      <a class="back" href="#">↑ Повернутися</a>
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(114,194,106,0.15);color:var(--chop-col);border:1px solid rgba(114,194,106,0.3);">CHOP</span>
+        <div class="op-tb"><h3 class="op-h3">Speed CHOP</h3><div class="op-sub">integrate velocity → position</div></div>
+      </div>
+      <div class="io">
+        <div class="io-i"><span class="io-dot" style="background:var(--chop-col)"></span>Вхід: швидкість (velocity)</div>
+        <div class="io-i"><span class="io-dot" style="background:var(--chop-col)"></span>Вихід: позиція (інтеграл)</div>
+      </div>
+      <div class="cols">
+        <div class="block">
+          <div class="block-lbl">Опис</div>
+          <p>Інтегрує вхідний сигнал (швидкість) для отримання позиції. Підсумовує значення з кожним кадром. Reset скидає до початкового значення.</p>
+        </div>
+        <div class="block">
+          <div class="block-lbl">Ключові параметри</div>
+          <ul>
+            <li><strong>Reset</strong> — пульс скидання</li>
+            <li><strong>Limit</strong> — обмеження накопичення</li>
+          </ul>
+        </div>
+      </div>
+      <div class="tags"><span class="tag">Integration</span><span class="tag">Physics</span></div>
+      <a class="doclink" href="https://docs.derivative.ca/Speed_CHOP" target="_blank">↗ docs.derivative.ca/Speed_CHOP</a>
+    </div>
+
+    <div id="limit-chop" class="op op-compact">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(114,194,106,0.15);color:var(--chop-col);border:1px solid rgba(114,194,106,0.3);">CHOP</span>
+        <div class="op-tb"><h3 class="op-h3">Limit CHOP</h3><div class="op-sub">clamp/loop → channel</div></div>
+      </div>
+      <div class="block"><div class="block-lbl">Опис</div><p>Обмежує значення каналу: Clamp (відсікає), Loop (повторює), Mirror. <strong>Min/Max</strong> задають межі.</p></div>
+      <a class="doclink" href="https://docs.derivative.ca/Limit_CHOP" target="_blank">↗ docs.derivative.ca/Limit_CHOP</a>
+    </div>
+
+    <div id="select-chop" class="op op-compact">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(114,194,106,0.15);color:var(--chop-col);border:1px solid rgba(114,194,106,0.3);">CHOP</span>
+        <div class="op-tb"><h3 class="op-h3">Select CHOP</h3><div class="op-sub">channel selection → CHOP</div></div>
+      </div>
+      <div class="block"><div class="block-lbl">Опис</div><p>Вибирає підмножину каналів та/або зразків. <strong>Channel Names</strong> — glob паттерн, наприклад <code>tx ty tz</code> або <code>*</code>.</p></div>
+      <a class="doclink" href="https://docs.derivative.ca/Select_CHOP" target="_blank">↗ docs.derivative.ca/Select_CHOP</a>
+    </div>
+
+    <div id="merge-chop" class="op op-compact">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(114,194,106,0.15);color:var(--chop-col);border:1px solid rgba(114,194,106,0.3);">CHOP</span>
+        <div class="op-tb"><h3 class="op-h3">Merge CHOP</h3><div class="op-sub">merge channels → CHOP</div></div>
+      </div>
+      <div class="block"><div class="block-lbl">Опис</div><p>Об'єднує канали кількох CHOP в один. Якщо є конфлікт назв — поведінка визначається параметром <strong>Duplicate Names</strong>.</p></div>
+      <a class="doclink" href="https://docs.derivative.ca/Merge_CHOP" target="_blank">↗ docs.derivative.ca/Merge_CHOP</a>
+    </div>
+
+    <div id="rename-chop" class="op op-compact">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(114,194,106,0.15);color:var(--chop-col);border:1px solid rgba(114,194,106,0.3);">CHOP</span>
+        <div class="op-tb"><h3 class="op-h3">Rename CHOP</h3><div class="op-sub">rename channels → CHOP</div></div>
+      </div>
+      <div class="block"><div class="block-lbl">Опис</div><p>Перейменовує канали. <strong>From</strong> — поточні назви, <strong>To</strong> — нові. Підтримує glob та rename patterns.</p></div>
+      <a class="doclink" href="https://docs.derivative.ca/Rename_CHOP" target="_blank">↗ docs.derivative.ca/Rename_CHOP</a>
+    </div>
+
+    <div id="reorder-chop" class="op op-compact">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(114,194,106,0.15);color:var(--chop-col);border:1px solid rgba(114,194,106,0.3);">CHOP</span>
+        <div class="op-tb"><h3 class="op-h3">Reorder CHOP</h3><div class="op-sub">reorder channels → CHOP</div></div>
+      </div>
+      <div class="block"><div class="block-lbl">Опис</div><p>Змінює порядок каналів. <strong>New Order</strong> задає послідовність за іменем або індексом.</p></div>
+      <a class="doclink" href="https://docs.derivative.ca/Reorder_CHOP" target="_blank">↗ docs.derivative.ca/Reorder_CHOP</a>
+    </div>
+
+    <div id="delay-chop" class="op op-compact">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(114,194,106,0.15);color:var(--chop-col);border:1px solid rgba(114,194,106,0.3);">CHOP</span>
+        <div class="op-tb"><h3 class="op-h3">Delay CHOP</h3><div class="op-sub">time delay → channel</div></div>
+      </div>
+      <div class="block"><div class="block-lbl">Опис</div><p>Затримує сигнал на задану кількість семплів або секунд. <strong>Delay</strong> — затримка. Для ехо-ефектів та каскадної анімації.</p></div>
+      <a class="doclink" href="https://docs.derivative.ca/Delay_CHOP" target="_blank">↗ docs.derivative.ca/Delay_CHOP</a>
+    </div>
+
+    <div id="expression-chop" class="op op-compact">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(114,194,106,0.15);color:var(--chop-col);border:1px solid rgba(114,194,106,0.3);">CHOP</span>
+        <div class="op-tb"><h3 class="op-h3">Expression CHOP</h3><div class="op-sub">Python expression → channel</div></div>
+      </div>
+      <div class="block"><div class="block-lbl">Опис</div><p>Обчислює Python-вираз для кожного семпла. Змінна <code>v</code> — поточне значення, <code>i</code> — індекс, <code>t</code> — час. Для складних маппінгів без шейдерів.</p></div>
+      <a class="doclink" href="https://docs.derivative.ca/Expression_CHOP" target="_blank">↗ docs.derivative.ca/Expression_CHOP</a>
+    </div>
+
+    <div id="logic-chop" class="op op-compact">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(114,194,106,0.15);color:var(--chop-col);border:1px solid rgba(114,194,106,0.3);">CHOP</span>
+        <div class="op-tb"><h3 class="op-h3">Logic CHOP</h3><div class="op-sub">boolean logic → channel</div></div>
+      </div>
+      <div class="block"><div class="block-lbl">Опис</div><p>Логічні операції: AND, OR, NOT, XOR над каналами (0=false, >0=true). Для умовних тригерів та gate-логіки.</p></div>
+      <a class="doclink" href="https://docs.derivative.ca/Logic_CHOP" target="_blank">↗ docs.derivative.ca/Logic_CHOP</a>
+    </div>
+
+    <div id="trigger-chop" class="op op-compact">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(114,194,106,0.15);color:var(--chop-col);border:1px solid rgba(114,194,106,0.3);">CHOP</span>
+        <div class="op-tb"><h3 class="op-h3">Trigger CHOP</h3><div class="op-sub">pulse envelope → channel</div></div>
+      </div>
+      <div class="block"><div class="block-lbl">Опис</div><p>При отриманні тригера генерує ADSR envelope (Attack/Decay/Sustain/Release). Для beat-based анімації та подієвих ефектів.</p></div>
+      <a class="doclink" href="https://docs.derivative.ca/Trigger_CHOP" target="_blank">↗ docs.derivative.ca/Trigger_CHOP</a>
+    </div>
+
+    <div id="lookup-chop" class="op op-compact">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(114,194,106,0.15);color:var(--chop-col);border:1px solid rgba(114,194,106,0.3);">CHOP</span>
+        <div class="op-tb"><h3 class="op-h3">Lookup CHOP</h3><div class="op-sub">value → lookup table → channel</div></div>
+      </div>
+      <div class="block"><div class="block-lbl">Опис</div><p>Маппінг значення через таблицю пошуку: вхідне значення → індекс → вихід з другого CHOP або DAT.</p></div>
+      <a class="doclink" href="https://docs.derivative.ca/Lookup_CHOP" target="_blank">↗ docs.derivative.ca/Lookup_CHOP</a>
+    </div>
+
+    <div id="switch-chop" class="op op-compact">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(114,194,106,0.15);color:var(--chop-col);border:1px solid rgba(114,194,106,0.3);">CHOP</span>
+        <div class="op-tb"><h3 class="op-h3">Switch CHOP</h3><div class="op-sub">input selector → channel</div></div>
+      </div>
+      <div class="block"><div class="block-lbl">Опис</div><p>Перемикач між кількома CHOP входами. <strong>Index</strong> вибирає активний вхід.</p></div>
+      <a class="doclink" href="https://docs.derivative.ca/Switch_CHOP" target="_blank">↗ docs.derivative.ca/Switch_CHOP</a>
+    </div>
+
+  </div>
+
+  <!-- АНІМАЦІЯ -->
+  <div class="cat-header">
+    <h2 class="cat-h2" style="color:var(--chop-col)">Анімація та керування рухом</h2>
+    <p class="cat-desc">Keyframe анімація, spring та physics-based рух.</p>
+  </div>
+  <div class="ops-wrap">
+
+    <div id="animation-chop" class="op">
+      <a class="back" href="#">↑ Повернутися</a>
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(114,194,106,0.15);color:var(--chop-col);border:1px solid rgba(114,194,106,0.3);">CHOP</span>
+        <div class="op-tb"><h3 class="op-h3">Animation CHOP</h3><div class="op-sub">keyframe animation → channel</div></div>
+      </div>
+      <div class="io">
+        <div class="io-i"><span class="io-dot" style="background:var(--chop-col)"></span>Вхід: 0</div>
+        <div class="io-i"><span class="io-dot" style="background:var(--chop-col)"></span>Вихід: N каналів з кривими</div>
+      </div>
+      <div class="cols">
+        <div class="block">
+          <div class="block-lbl">Опис</div>
+          <p>Зберігає та відтворює keyframe-анімаційні криві. Редагується вбудованим Animation Editor. Підтримує різні типи інтерполяції: Bezier, Constant, Linear.</p>
+        </div>
+        <div class="block">
+          <div class="block-lbl">Типові застосування</div>
+          <ul>
+            <li>Продумана хореографія руху</li>
+            <li>Choreographed sequences</li>
+            <li>Повторювані анімаційні петлі</li>
+          </ul>
+        </div>
+      </div>
+      <div class="tags"><span class="tag">Keyframe</span><span class="tag">Animation</span></div>
+      <a class="doclink" href="https://docs.derivative.ca/Animation_CHOP" target="_blank">↗ docs.derivative.ca/Animation_CHOP</a>
+    </div>
+
+    <div id="keyframe-chop" class="op op-compact">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(114,194,106,0.15);color:var(--chop-col);border:1px solid rgba(114,194,106,0.3);">CHOP</span>
+        <div class="op-tb"><h3 class="op-h3">Keyframe CHOP</h3><div class="op-sub">DAT keyframes → channel</div></div>
+      </div>
+      <div class="block"><div class="block-lbl">Опис</div><p>Читає keyframe дані з DAT таблиці і генерує інтерпольований канал. Зручно для програмного управління анімацією.</p></div>
+      <a class="doclink" href="https://docs.derivative.ca/Keyframe_CHOP" target="_blank">↗ docs.derivative.ca/Keyframe_CHOP</a>
+    </div>
+
+    <div id="spring-chop" class="op op-compact">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(114,194,106,0.15);color:var(--chop-col);border:1px solid rgba(114,194,106,0.3);">CHOP</span>
+        <div class="op-tb"><h3 class="op-h3">Spring CHOP</h3><div class="op-sub">spring physics → channel</div></div>
+      </div>
+      <div class="block"><div class="block-lbl">Опис</div><p>Симулює пружинну фізику: вхід — цільова позиція, вихід — позиція з пружинними коливаннями. <strong>Stiffness</strong>, <strong>Damping</strong> — параметри пружини.</p></div>
+      <a class="doclink" href="https://docs.derivative.ca/Spring_CHOP" target="_blank">↗ docs.derivative.ca/Spring_CHOP</a>
+    </div>
+
+    <div id="slope-chop" class="op op-compact">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(114,194,106,0.15);color:var(--chop-col);border:1px solid rgba(114,194,106,0.3);">CHOP</span>
+        <div class="op-tb"><h3 class="op-h3">Slope CHOP</h3><div class="op-sub">derivative → channel</div></div>
+      </div>
+      <div class="block"><div class="block-lbl">Опис</div><p>Обчислює похідну (швидкість зміни) сигналу. Виводить нахил кривої. Для виявлення різких змін та velocity.</p></div>
+      <a class="doclink" href="https://docs.derivative.ca/Slope_CHOP" target="_blank">↗ docs.derivative.ca/Slope_CHOP</a>
+    </div>
+
+  </div>
+
+  <!-- АУДІО -->
+  <div class="cat-header">
+    <h2 class="cat-h2" style="color:var(--chop-col)">Аудіо</h2>
+    <p class="cat-desc">Аналіз аудіосигналів та реакція на звук.</p>
+  </div>
+  <div class="ops-wrap">
+
+    <div id="audiodevicein-chop" class="op">
+      <a class="back" href="#">↑ Повернутися</a>
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(114,194,106,0.15);color:var(--chop-col);border:1px solid rgba(114,194,106,0.3);">CHOP</span>
+        <div class="op-tb"><h3 class="op-h3">Audio Device In CHOP</h3><div class="op-sub">microphone/audio → channel</div></div>
+      </div>
+      <div class="io">
+        <div class="io-i"><span class="io-dot" style="background:var(--chop-col)"></span>Вхід: 0 (фізичний пристрій)</div>
+        <div class="io-i"><span class="io-dot" style="background:var(--chop-col)"></span>Вихід: N каналів (L, R, ...)</div>
+      </div>
+      <div class="cols">
+        <div class="block">
+          <div class="block-lbl">Опис</div>
+          <p>Захоплює аудіосигнал з мікрофона або звукової карти в реальному часі. Вихідні канали — амплітуди семплів.</p>
+        </div>
+        <div class="block">
+          <div class="block-lbl">Ключові параметри</div>
+          <ul>
+            <li><strong>Device</strong> — вибір аудіопристрою</li>
+            <li><strong>Sample Rate</strong> — частота дискретизації</li>
+            <li><strong>Channel Count</strong> — моно/стерео/мульти</li>
+          </ul>
+        </div>
+      </div>
+      <div class="tags"><span class="tag">Audio</span><span class="tag">Input</span></div>
+      <a class="doclink" href="https://docs.derivative.ca/Audio_Device_In_CHOP" target="_blank">↗ docs.derivative.ca/Audio_Device_In_CHOP</a>
+    </div>
+
+    <div id="audiospectrum-chop" class="op op-compact">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(114,194,106,0.15);color:var(--chop-col);border:1px solid rgba(114,194,106,0.3);">CHOP</span>
+        <div class="op-tb"><h3 class="op-h3">Audio Spectrum CHOP</h3><div class="op-sub">FFT spectrum → channels</div></div>
+      </div>
+      <div class="block"><div class="block-lbl">Опис</div><p>FFT-аналіз аудіосигналу: перетворює time-domain в частотний спектр. <strong>FFT Size</strong> — роздільна здатність, виводить амплітуди по частотних бінах.</p></div>
+      <a class="doclink" href="https://docs.derivative.ca/Audio_Spectrum_CHOP" target="_blank">↗ docs.derivative.ca/Audio_Spectrum_CHOP</a>
+    </div>
+
+    <div id="audiofilein-chop" class="op op-compact">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(114,194,106,0.15);color:var(--chop-col);border:1px solid rgba(114,194,106,0.3);">CHOP</span>
+        <div class="op-tb"><h3 class="op-h3">Audio File In CHOP</h3><div class="op-sub">audio file → channel</div></div>
+      </div>
+      <div class="block"><div class="block-lbl">Опис</div><p>Завантажує аудіофайл (WAV, MP3, AIFF). Режими відтворення аналогічні Movie File In TOP: Loop, Speed, Play Mode.</p></div>
+      <a class="doclink" href="https://docs.derivative.ca/Audio_File_In_CHOP" target="_blank">↗ docs.derivative.ca/Audio_File_In_CHOP</a>
+    </div>
+
+    <div id="audioout-chop" class="op op-compact">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(114,194,106,0.15);color:var(--chop-col);border:1px solid rgba(114,194,106,0.3);">CHOP</span>
+        <div class="op-tb"><h3 class="op-h3">Audio Device Out CHOP</h3><div class="op-sub">channel → audio output</div></div>
+      </div>
+      <div class="block"><div class="block-lbl">Опис</div><p>Виводить аудіо на фізичний пристрій (колонки, ASIO). <strong>Device</strong> вибирає вихід, <strong>Volume</strong> — гучність.</p></div>
+      <a class="doclink" href="https://docs.derivative.ca/Audio_Device_Out_CHOP" target="_blank">↗ docs.derivative.ca/Audio_Device_Out_CHOP</a>
+    </div>
+
+    <div id="audiodynamics-chop" class="op op-compact">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(114,194,106,0.15);color:var(--chop-col);border:1px solid rgba(114,194,106,0.3);">CHOP</span>
+        <div class="op-tb"><h3 class="op-h3">Audio Dynamics CHOP</h3><div class="op-sub">compressor/expander → channel</div></div>
+      </div>
+      <div class="block"><div class="block-lbl">Опис</div><p>Динамічна обробка аудіо: компресор, лімітер, expander, gate. Параметри: Threshold, Ratio, Attack, Release.</p></div>
+      <a class="doclink" href="https://docs.derivative.ca/Audio_Dynamics_CHOP" target="_blank">↗ docs.derivative.ca/Audio_Dynamics_CHOP</a>
+    </div>
+
+    <div id="beat-chop" class="op op-compact">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(114,194,106,0.15);color:var(--chop-col);border:1px solid rgba(114,194,106,0.3);">CHOP</span>
+        <div class="op-tb"><h3 class="op-h3">Beat CHOP</h3><div class="op-sub">BPM clock → channels</div></div>
+      </div>
+      <div class="block"><div class="block-lbl">Опис</div><p>Генерує BPM-синхронний клок: beat, bar, fraction канали. <strong>BPM</strong> задає темп. Синхронізується з MIDI clock або Manual tap.</p></div>
+      <a class="doclink" href="https://docs.derivative.ca/Beat_CHOP" target="_blank">↗ docs.derivative.ca/Beat_CHOP</a>
+    </div>
+
+  </div>
+
+  <!-- ВВЕДЕННЯ/ВИВЕДЕННЯ -->
+  <div class="cat-header">
+    <h2 class="cat-h2" style="color:var(--chop-col)">Введення та виведення даних</h2>
+    <p class="cat-desc">MIDI, OSC, DMX, пристрої вводу та передача даних.</p>
+  </div>
+  <div class="ops-wrap">
+
+    <div id="osc-chop" class="op">
+      <a class="back" href="#">↑ Повернутися</a>
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(114,194,106,0.15);color:var(--chop-col);border:1px solid rgba(114,194,106,0.3);">CHOP</span>
+        <div class="op-tb"><h3 class="op-h3">OSC In CHOP</h3><div class="op-sub">OSC network → channels</div></div>
+      </div>
+      <div class="io">
+        <div class="io-i"><span class="io-dot" style="background:var(--chop-col)"></span>Вхід: UDP мережа</div>
+        <div class="io-i"><span class="io-dot" style="background:var(--chop-col)"></span>Вихід: N каналів</div>
+      </div>
+      <div class="cols">
+        <div class="block">
+          <div class="block-lbl">Опис</div>
+          <p>Отримує OSC (Open Sound Control) повідомлення по UDP і конвертує в канали CHOP. Стандартний протокол для зв'язку між TD та іншим ПЗ (Ableton, Max/MSP, TouchOSC).</p>
+        </div>
+        <div class="block">
+          <div class="block-lbl">Ключові параметри</div>
+          <ul>
+            <li><strong>Network Address</strong> — IP та порт</li>
+            <li><strong>OSC Address Scope</strong> — фільтр повідомлень</li>
+          </ul>
+        </div>
+      </div>
+      <div class="tags"><span class="tag">OSC</span><span class="tag">Network</span><span class="tag">Protocol</span></div>
+      <a class="doclink" href="https://docs.derivative.ca/OSC_In_CHOP" target="_blank">↗ docs.derivative.ca/OSC_In_CHOP</a>
+    </div>
+
+    <div id="oscout-chop" class="op op-compact">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(114,194,106,0.15);color:var(--chop-col);border:1px solid rgba(114,194,106,0.3);">CHOP</span>
+        <div class="op-tb"><h3 class="op-h3">OSC Out CHOP</h3><div class="op-sub">channels → OSC network</div></div>
+      </div>
+      <div class="block"><div class="block-lbl">Опис</div><p>Надсилає значення каналів як OSC-повідомлення по UDP. <strong>Network Address</strong>, <strong>Network Port</strong>, <strong>OSC Address</strong> — налаштування.</p></div>
+      <a class="doclink" href="https://docs.derivative.ca/OSC_Out_CHOP" target="_blank">↗ docs.derivative.ca/OSC_Out_CHOP</a>
+    </div>
+
+    <div id="midi-chop" class="op">
+      <a class="back" href="#">↑ Повернутися</a>
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(114,194,106,0.15);color:var(--chop-col);border:1px solid rgba(114,194,106,0.3);">CHOP</span>
+        <div class="op-tb"><h3 class="op-h3">MIDI In CHOP</h3><div class="op-sub">MIDI → channels</div></div>
+      </div>
+      <div class="io">
+        <div class="io-i"><span class="io-dot" style="background:var(--chop-col)"></span>Вхід: MIDI пристрій</div>
+        <div class="io-i"><span class="io-dot" style="background:var(--chop-col)"></span>Вихід: N каналів</div>
+      </div>
+      <div class="cols">
+        <div class="block">
+          <div class="block-lbl">Опис</div>
+          <p>Отримує MIDI повідомлення від фізичного пристрою або MIDI-порту. Ноти, CC, pitchbend — кожне стає окремим каналом CHOP.</p>
+        </div>
+        <div class="block">
+          <div class="block-lbl">Ключові параметри</div>
+          <ul>
+            <li><strong>Device</strong> — MIDI пристрій</li>
+            <li><strong>Channel</strong> — MIDI-канал (1–16)</li>
+            <li><strong>Note/CC Filter</strong> — фільтр повідомлень</li>
+          </ul>
+        </div>
+      </div>
+      <div class="tags"><span class="tag">MIDI</span><span class="tag">Input</span></div>
+      <a class="doclink" href="https://docs.derivative.ca/MIDI_In_CHOP" target="_blank">↗ docs.derivative.ca/MIDI_In_CHOP</a>
+    </div>
+
+    <div id="midiout-chop" class="op op-compact">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(114,194,106,0.15);color:var(--chop-col);border:1px solid rgba(114,194,106,0.3);">CHOP</span>
+        <div class="op-tb"><h3 class="op-h3">MIDI Out CHOP</h3><div class="op-sub">channels → MIDI</div></div>
+      </div>
+      <div class="block"><div class="block-lbl">Опис</div><p>Надсилає MIDI-повідомлення. Канали маппуються на Notes або CC. Для керування MIDI-обладнанням та DAW.</p></div>
+      <a class="doclink" href="https://docs.derivative.ca/MIDI_Out_CHOP" target="_blank">↗ docs.derivative.ca/MIDI_Out_CHOP</a>
+    </div>
+
+    <div id="keyboard-chop" class="op op-compact">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(114,194,106,0.15);color:var(--chop-col);border:1px solid rgba(114,194,106,0.3);">CHOP</span>
+        <div class="op-tb"><h3 class="op-h3">Keyboard In CHOP</h3><div class="op-sub">keyboard → channels</div></div>
+      </div>
+      <div class="block"><div class="block-lbl">Опис</div><p>Стан клавіш клавіатури як канали (0/1). <strong>Keys</strong> задає список клавіш. Для кастомного управління.</p></div>
+      <a class="doclink" href="https://docs.derivative.ca/Keyboard_In_CHOP" target="_blank">↗ docs.derivative.ca/Keyboard_In_CHOP</a>
+    </div>
+
+    <div id="mouse-chop" class="op op-compact">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(114,194,106,0.15);color:var(--chop-col);border:1px solid rgba(114,194,106,0.3);">CHOP</span>
+        <div class="op-tb"><h3 class="op-h3">Mouse In CHOP</h3><div class="op-sub">mouse → channels</div></div>
+      </div>
+      <div class="block"><div class="block-lbl">Опис</div><p>Позиція миші (tx, ty), кнопки, колесо — всі як окремі канали. Нормалізований або пікселів діапазон.</p></div>
+      <a class="doclink" href="https://docs.derivative.ca/Mouse_In_CHOP" target="_blank">↗ docs.derivative.ca/Mouse_In_CHOP</a>
+    </div>
+
+    <div id="dmx-chop" class="op op-compact">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(114,194,106,0.15);color:var(--chop-col);border:1px solid rgba(114,194,106,0.3);">CHOP</span>
+        <div class="op-tb"><h3 class="op-h3">DMX Out CHOP</h3><div class="op-sub">channels → DMX lighting</div></div>
+      </div>
+      <div class="block"><div class="block-lbl">Опис</div><p>Виводить 512 DMX каналів на освітлювальне обладнання через Art-Net або USB. Для управління сценічним освітленням.</p></div>
+      <a class="doclink" href="https://docs.derivative.ca/DMX_Out_CHOP" target="_blank">↗ docs.derivative.ca/DMX_Out_CHOP</a>
+    </div>
+
+    <div id="leapin-chop" class="op op-compact">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(114,194,106,0.15);color:var(--chop-col);border:1px solid rgba(114,194,106,0.3);">CHOP</span>
+        <div class="op-tb"><h3 class="op-h3">Leap Motion In CHOP</h3><div class="op-sub">hand tracking → channels</div></div>
+      </div>
+      <div class="block"><div class="block-lbl">Опис</div><p>Трекінг рук через Leap Motion: позиції пальців, долонь, кути суглобів. Виводить канали для кожної кістки.</p></div>
+      <a class="doclink" href="https://docs.derivative.ca/Leap_Motion_In_CHOP" target="_blank">↗ docs.derivative.ca/Leap_Motion_In_CHOP</a>
+    </div>
+
+  </div>
+
+  <!-- ДОПОМІЖНІ -->
+  <div class="cat-header">
+    <h2 class="cat-h2" style="color:var(--chop-col)">Допоміжні та утилітарні</h2>
+    <p class="cat-desc">Організація мережі, читання даних з інших операторів.</p>
+  </div>
+  <div class="ops-wrap">
+
+    <div id="null-chop" class="op op-compact">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(114,194,106,0.15);color:var(--chop-col);border:1px solid rgba(114,194,106,0.3);">CHOP</span>
+        <div class="op-tb"><h3 class="op-h3">Null CHOP</h3><div class="op-sub">passthrough → channel</div></div>
+      </div>
+      <div class="block"><div class="block-lbl">Опис</div><p>Прохідний оператор. Точка підключення без обробки. Рекомендується як кінцева точка ланцюга для стабільних посилань.</p></div>
+      <a class="doclink" href="https://docs.derivative.ca/Null_CHOP" target="_blank">↗ docs.derivative.ca/Null_CHOP</a>
+    </div>
+
+    <div id="out-chop" class="op op-compact">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(114,194,106,0.15);color:var(--chop-col);border:1px solid rgba(114,194,106,0.3);">CHOP</span>
+        <div class="op-tb"><h3 class="op-h3">Out CHOP</h3><div class="op-sub">network output → channel</div></div>
+      </div>
+      <div class="block"><div class="block-lbl">Опис</div><p>Позначає вихід CHOP мережі компонента. Аналог Out TOP для каналів.</p></div>
+      <a class="doclink" href="https://docs.derivative.ca/Out_CHOP" target="_blank">↗ docs.derivative.ca/Out_CHOP</a>
+    </div>
+
+    <div id="dattochop-chop" class="op op-compact">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(114,194,106,0.15);color:var(--chop-col);border:1px solid rgba(114,194,106,0.3);">CHOP</span>
+        <div class="op-tb"><h3 class="op-h3">DAT to CHOP</h3><div class="op-sub">DAT table → channels</div></div>
+      </div>
+      <div class="block"><div class="block-lbl">Опис</div><p>Конвертує таблицю DAT у канали CHOP. Рядки або стовпці DAT стають семплами чи каналами. <strong>First Row Is</strong> визначає чи перший рядок — заголовки каналів.</p></div>
+      <a class="doclink" href="https://docs.derivative.ca/DAT_to_CHOP" target="_blank">↗ docs.derivative.ca/DAT_to_CHOP</a>
+    </div>
+
+    <div id="toptochop-chop" class="op op-compact">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(114,194,106,0.15);color:var(--chop-col);border:1px solid rgba(114,194,106,0.3);">CHOP</span>
+        <div class="op-tb"><h3 class="op-h3">TOP to CHOP</h3><div class="op-sub">texture → channels</div></div>
+      </div>
+      <div class="block"><div class="block-lbl">Опис</div><p>Читає значення пікселів текстури → канали CHOP. GPU→CPU операція. Корисно для аналізу яскравості областей.</p></div>
+      <a class="doclink" href="https://docs.derivative.ca/TOP_to_CHOP" target="_blank">↗ docs.derivative.ca/TOP_to_CHOP</a>
+    </div>
+
+    <div id="soptochop-chop" class="op op-compact">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(114,194,106,0.15);color:var(--chop-col);border:1px solid rgba(114,194,106,0.3);">CHOP</span>
+        <div class="op-tb"><h3 class="op-h3">SOP to CHOP</h3><div class="op-sub">geometry data → channels</div></div>
+      </div>
+      <div class="block"><div class="block-lbl">Опис</div><p>Читає атрибути геометрії SOP (позиції вершин, нормалі, UV) як канали CHOP. Для процедурної анімації на основі SOP.</p></div>
+      <a class="doclink" href="https://docs.derivative.ca/SOP_to_CHOP" target="_blank">↗ docs.derivative.ca/SOP_to_CHOP</a>
+    </div>
+
+    <div id="choptodatout-chop" class="op op-compact">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(114,194,106,0.15);color:var(--chop-col);border:1px solid rgba(114,194,106,0.3);">CHOP</span>
+        <div class="op-tb"><h3 class="op-h3">CHOP to DAT</h3><div class="op-sub">channels → DAT table</div></div>
+      </div>
+      <div class="block"><div class="block-lbl">Опис</div><p>Конвертує канали CHOP у таблицю DAT. Кожен канал → стовпець. Для збереження даних та передачі в Python.</p></div>
+      <a class="doclink" href="https://docs.derivative.ca/CHOP_to_DAT" target="_blank">↗ docs.derivative.ca/CHOP_to_DAT</a>
+    </div>
+
+    <div id="choptotop-chop" class="op op-compact">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(114,194,106,0.15);color:var(--chop-col);border:1px solid rgba(114,194,106,0.3);">CHOP</span>
+        <div class="op-tb"><h3 class="op-h3">CHOP to TOP</h3><div class="op-sub">channels → texture</div></div>
+      </div>
+      <div class="block"><div class="block-lbl">Опис</div><p>Канали CHOP → пікселі текстури. Для передачі даних у GLSL шейдери та GPU-обробку.</p></div>
+      <a class="doclink" href="https://docs.derivative.ca/CHOP_to_TOP" target="_blank">↗ docs.derivative.ca/CHOP_to_TOP</a>
+    </div>
+
+    <div id="analyze-chop" class="op op-compact">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(114,194,106,0.15);color:var(--chop-col);border:1px solid rgba(114,194,106,0.3);">CHOP</span>
+        <div class="op-tb"><h3 class="op-h3">Analyze CHOP</h3><div class="op-sub">channel stats → single value</div></div>
+      </div>
+      <div class="block"><div class="block-lbl">Опис</div><p>Агрегує канал до одного значення: Average, Min, Max, RMS, Sum. Для отримання single-sample значень.</p></div>
+      <a class="doclink" href="https://docs.derivative.ca/Analyze_CHOP" target="_blank">↗ docs.derivative.ca/Analyze_CHOP</a>
+    </div>
+
+    <div id="hold-chop" class="op op-compact">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(114,194,106,0.15);color:var(--chop-col);border:1px solid rgba(114,194,106,0.3);">CHOP</span>
+        <div class="op-tb"><h3 class="op-h3">Hold CHOP</h3><div class="op-sub">hold value → channel</div></div>
+      </div>
+      <div class="block"><div class="block-lbl">Опис</div><p>Фіксує останнє значення вхідного каналу при отриманні тригера Hold. Для захоплення та утримання значень.</p></div>
+      <a class="doclink" href="https://docs.derivative.ca/Hold_CHOP" target="_blank">↗ docs.derivative.ca/Hold_CHOP</a>
+    </div>
+
+    <div id="trail-chop" class="op op-compact">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(114,194,106,0.15);color:var(--chop-col);border:1px solid rgba(114,194,106,0.3);">CHOP</span>
+        <div class="op-tb"><h3 class="op-h3">Trail CHOP</h3><div class="op-sub">history buffer → channel</div></div>
+      </div>
+      <div class="block"><div class="block-lbl">Опис</div><p>Зберігає N попередніх значень каналу як часовий буфер. <strong>Trail Length</strong> — глибина буфера. Для осцилоскопу та аналізу динаміки.</p></div>
+      <a class="doclink" href="https://docs.derivative.ca/Trail_CHOP" target="_blank">↗ docs.derivative.ca/Trail_CHOP</a>
+    </div>
+
+    <div id="record-chop" class="op op-compact">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(114,194,106,0.15);color:var(--chop-col);border:1px solid rgba(114,194,106,0.3);">CHOP</span>
+        <div class="op-tb"><h3 class="op-h3">Record CHOP</h3><div class="op-sub">record motion → channel</div></div>
+      </div>
+      <div class="block"><div class="block-lbl">Опис</div><p>Записує значення каналів у реальному часі для подальшого відтворення. <strong>Record</strong> — пульс початку запису.</p></div>
+      <a class="doclink" href="https://docs.derivative.ca/Record_CHOP" target="_blank">↗ docs.derivative.ca/Record_CHOP</a>
+    </div>
+
+  </div>
+
+  <footer class="footer">
+    <span>TD Довідник — TouchDesigner українською</span>
+    <span><a href="https://docs.derivative.ca" target="_blank">docs.derivative.ca</a></span>
+  </footer>
+</main></div></body></html>

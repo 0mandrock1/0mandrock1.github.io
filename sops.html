@@ -1,0 +1,630 @@
+<!DOCTYPE html><html lang="uk">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SOP Operators — TD Довідник</title>
+<link rel="stylesheet" href="style.css"></head>
+<body><div class="layout">
+<aside class="sidebar">
+  <div class="sb-header"><div class="sb-logo">TD Довідник</div><div class="sb-title">SOP Operators</div></div>
+  <nav class="sb-nav">
+    <div class="sb-section">Розділи</div>
+    <a class="sb-link" href="index.html"><span class="sb-dot d-acc"></span>Головна</a>
+    <a class="sb-link sb-top" href="tops.html"><span class="sb-dot d-top"></span>TOP</a>
+    <a class="sb-link sb-chop" href="chops.html"><span class="sb-dot d-chop"></span>CHOP</a>
+    <a class="sb-link sb-sop active" href="sops.html"><span class="sb-dot d-sop"></span>SOP</a>
+    <a class="sb-link sb-dat" href="dats.html"><span class="sb-dot d-dat"></span>DAT</a>
+    <a class="sb-link sb-mat" href="mats.html"><span class="sb-dot d-mat"></span>MAT</a>
+    <a class="sb-link sb-comp" href="comps.html"><span class="sb-dot d-comp"></span>COMP</a>
+    <div class="sb-divider"></div>
+    <div class="sb-section" style="color:var(--sop-col)">Примітиви</div>
+    <a class="sb-link sb-sop" href="#box-sop"><span class="sb-dot d-sop"></span>Box SOP</a>
+    <a class="sb-link sb-sop" href="#sphere-sop"><span class="sb-dot d-sop"></span>Sphere SOP</a>
+    <a class="sb-link sb-sop" href="#grid-sop"><span class="sb-dot d-sop"></span>Grid SOP</a>
+    <a class="sb-link sb-sop" href="#line-sop"><span class="sb-dot d-sop"></span>Line SOP</a>
+    <div class="sb-section" style="color:var(--sop-col)">Трансформації</div>
+    <a class="sb-link sb-sop" href="#transform-sop"><span class="sb-dot d-sop"></span>Transform SOP</a>
+    <a class="sb-link sb-sop" href="#noise-sop"><span class="sb-dot d-sop"></span>Noise SOP</a>
+    <a class="sb-link sb-sop" href="#copy-sop"><span class="sb-dot d-sop"></span>Copy SOP</a>
+    <div class="sb-section" style="color:var(--sop-col)">Полігональні</div>
+    <a class="sb-link sb-sop" href="#subdivide-sop"><span class="sb-dot d-sop"></span>Subdivide SOP</a>
+    <a class="sb-link sb-sop" href="#facet-sop"><span class="sb-dot d-sop"></span>Facet SOP</a>
+    <div class="sb-section" style="color:var(--sop-col)">Частинки</div>
+    <a class="sb-link sb-sop" href="#particle-sop"><span class="sb-dot d-sop"></span>Particle SOP</a>
+  </nav>
+</aside>
+<main class="main">
+  <div class="qnav">
+    <a class="qn qn-top" href="tops.html">TOP</a>
+    <a class="qn qn-chop" href="chops.html">CHOP</a>
+    <a class="qn qn-sop" href="sops.html">SOP</a>
+    <a class="qn qn-dat" href="dats.html">DAT</a>
+    <a class="qn qn-mat" href="mats.html">MAT</a>
+    <a class="qn qn-comp" href="comps.html">COMP</a>
+  </div>
+  <div class="page-header">
+    <div class="ph-tag" style="color:var(--sop-col)">Surface Operators</div>
+    <h1 class="ph-h1" style="color:var(--sop-col)">SOP — Поверхневі оператори</h1>
+    <p class="ph-desc">SOP оператори працюють із 3D геометрією: вершинами, полігонами, кривими та поверхнями. Вони будують 3D сцени, які потім рендеряться через Render TOP.</p>
+    <div class="ph-meta">
+      <span class="ph-badge" style="background:rgba(212,196,74,0.15);color:var(--sop-col);border:1px solid rgba(212,196,74,0.3);">~55 операторів</span>
+      <span class="ph-badge" style="background:var(--bg3);color:var(--text-dim);border:1px solid var(--border);">3D geometry</span>
+      <span class="ph-badge" style="background:var(--bg3);color:var(--text-dim);border:1px solid var(--border);">CPU-based</span>
+    </div>
+  </div>
+
+  <!-- ПРИМІТИВИ -->
+  <div class="cat-header">
+    <h2 class="cat-h2" style="color:var(--sop-col)">Примітиви</h2>
+    <p class="cat-desc">Базові геометричні форми — відправна точка будь-якої 3D сцени.</p>
+  </div>
+  <div class="ops-wrap">
+
+    <div id="box-sop" class="op">
+      <a class="back" href="#">↑ Повернутися</a>
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(212,196,74,0.15);color:var(--sop-col);border:1px solid rgba(212,196,74,0.3);">SOP</span>
+        <div class="op-tb"><h3 class="op-h3">Box SOP</h3><div class="op-sub">box primitive → geometry</div></div>
+      </div>
+      <div class="io">
+        <div class="io-i"><span class="io-dot" style="background:var(--sop-col)"></span>Вхід: 0</div>
+        <div class="io-i"><span class="io-dot" style="background:var(--sop-col)"></span>Вихід: 1 SOP (куб/параллелепіпед)</div>
+      </div>
+      <div class="cols">
+        <div class="block">
+          <div class="block-lbl">Опис</div>
+          <p>Генерує параллелепіпед. Найчастіше використовуваний примітив для архітектурних та базових 3D сцен. Підтримує незалежний контроль розбивки по кожній стороні.</p>
+        </div>
+        <div class="block">
+          <div class="block-lbl">Ключові параметри</div>
+          <ul>
+            <li><strong>Size</strong> XYZ — розміри</li>
+            <li><strong>Center</strong> XYZ — центр</li>
+            <li><strong>Divs</strong> XYZ — кількість поділів</li>
+          </ul>
+        </div>
+      </div>
+      <div class="tags"><span class="tag">Primitive</span><span class="tag">3D</span></div>
+      <a class="doclink" href="https://docs.derivative.ca/Box_SOP" target="_blank">↗ docs.derivative.ca/Box_SOP</a>
+    </div>
+
+    <div id="sphere-sop" class="op">
+      <a class="back" href="#">↑ Повернутися</a>
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(212,196,74,0.15);color:var(--sop-col);border:1px solid rgba(212,196,74,0.3);">SOP</span>
+        <div class="op-tb"><h3 class="op-h3">Sphere SOP</h3><div class="op-sub">sphere primitive → geometry</div></div>
+      </div>
+      <div class="io">
+        <div class="io-i"><span class="io-dot" style="background:var(--sop-col)"></span>Вхід: 0</div>
+        <div class="io-i"><span class="io-dot" style="background:var(--sop-col)"></span>Вихід: 1 SOP</div>
+      </div>
+      <div class="cols">
+        <div class="block">
+          <div class="block-lbl">Опис</div>
+          <p>Генерує сферу кількох типів: Polygon (UV sphere), NURBS, Primitive. Контроль роздільної здатності та радіусу по осях (для еліпсоїдів).</p>
+        </div>
+        <div class="block">
+          <div class="block-lbl">Ключові параметри</div>
+          <ul>
+            <li><strong>Primitive Type</strong> — Polygon / NURBS</li>
+            <li><strong>Radius</strong> XYZ — радіус по осях</li>
+            <li><strong>Rows/Cols</strong> — роздільна здатність</li>
+          </ul>
+        </div>
+      </div>
+      <div class="tags"><span class="tag">Primitive</span><span class="tag">3D</span></div>
+      <a class="doclink" href="https://docs.derivative.ca/Sphere_SOP" target="_blank">↗ docs.derivative.ca/Sphere_SOP</a>
+    </div>
+
+    <div id="grid-sop" class="op">
+      <a class="back" href="#">↑ Повернутися</a>
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(212,196,74,0.15);color:var(--sop-col);border:1px solid rgba(212,196,74,0.3);">SOP</span>
+        <div class="op-tb"><h3 class="op-h3">Grid SOP</h3><div class="op-sub">mesh plane → geometry</div></div>
+      </div>
+      <div class="io">
+        <div class="io-i"><span class="io-dot" style="background:var(--sop-col)"></span>Вхід: 0</div>
+        <div class="io-i"><span class="io-dot" style="background:var(--sop-col)"></span>Вихід: 1 SOP (площина)</div>
+      </div>
+      <div class="cols">
+        <div class="block">
+          <div class="block-lbl">Опис</div>
+          <p>Генерує плоску сітку (plane/mesh). Основа для terrain displacement, cloth simulation та відображення текстур. Висока роздільна здатність необхідна для детального дисплейсменту.</p>
+        </div>
+        <div class="block">
+          <div class="block-lbl">Ключові параметри</div>
+          <ul>
+            <li><strong>Rows/Cols</strong> — кількість вершин</li>
+            <li><strong>Size</strong> XY — розмір у просторі</li>
+            <li><strong>Orientation</strong> — XY / XZ / YZ</li>
+          </ul>
+        </div>
+      </div>
+      <div class="tags"><span class="tag">Plane</span><span class="tag">Mesh</span><span class="tag">Terrain</span></div>
+      <a class="doclink" href="https://docs.derivative.ca/Grid_SOP" target="_blank">↗ docs.derivative.ca/Grid_SOP</a>
+    </div>
+
+    <div id="line-sop" class="op op-compact">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(212,196,74,0.15);color:var(--sop-col);border:1px solid rgba(212,196,74,0.3);">SOP</span>
+        <div class="op-tb"><h3 class="op-h3">Line SOP</h3><div class="op-sub">line segment → geometry</div></div>
+      </div>
+      <div class="block"><div class="block-lbl">Опис</div><p>Лінійний сегмент або полілінія. <strong>Points</strong> — кількість точок, <strong>Direction</strong> XYZ — напрям.</p></div>
+      <a class="doclink" href="https://docs.derivative.ca/Line_SOP" target="_blank">↗ docs.derivative.ca/Line_SOP</a>
+    </div>
+
+    <div id="tube-sop" class="op op-compact">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(212,196,74,0.15);color:var(--sop-col);border:1px solid rgba(212,196,74,0.3);">SOP</span>
+        <div class="op-tb"><h3 class="op-h3">Tube SOP</h3><div class="op-sub">cylinder/cone → geometry</div></div>
+      </div>
+      <div class="block"><div class="block-lbl">Опис</div><p>Циліндр або конус. <strong>Radius 1/2</strong> — радіуси країв (різні = конус), <strong>Height</strong>, <strong>Rows/Cols</strong>.</p></div>
+      <a class="doclink" href="https://docs.derivative.ca/Tube_SOP" target="_blank">↗ docs.derivative.ca/Tube_SOP</a>
+    </div>
+
+    <div id="torus-sop" class="op op-compact">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(212,196,74,0.15);color:var(--sop-col);border:1px solid rgba(212,196,74,0.3);">SOP</span>
+        <div class="op-tb"><h3 class="op-h3">Torus SOP</h3><div class="op-sub">torus → geometry</div></div>
+      </div>
+      <div class="block"><div class="block-lbl">Опис</div><p>Тор (donut shape). <strong>Radius 1</strong> — великий радіус, <strong>Radius 2</strong> — малий (труба), <strong>Rows/Cols</strong> — деталізація.</p></div>
+      <a class="doclink" href="https://docs.derivative.ca/Torus_SOP" target="_blank">↗ docs.derivative.ca/Torus_SOP</a>
+    </div>
+
+    <div id="circle-sop" class="op op-compact">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(212,196,74,0.15);color:var(--sop-col);border:1px solid rgba(212,196,74,0.3);">SOP</span>
+        <div class="op-tb"><h3 class="op-h3">Circle SOP</h3><div class="op-sub">circle/arc → geometry</div></div>
+      </div>
+      <div class="block"><div class="block-lbl">Опис</div><p>Коло або дуга (полілінія/NURBS). <strong>Type</strong>: Polygon / NURBS / Bezier. <strong>Arc</strong> параметри для часткового кола.</p></div>
+      <a class="doclink" href="https://docs.derivative.ca/Circle_SOP" target="_blank">↗ docs.derivative.ca/Circle_SOP</a>
+    </div>
+
+    <div id="text-sop" class="op op-compact">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(212,196,74,0.15);color:var(--sop-col);border:1px solid rgba(212,196,74,0.3);">SOP</span>
+        <div class="op-tb"><h3 class="op-h3">Text SOP</h3><div class="op-sub">3D text → geometry</div></div>
+      </div>
+      <div class="block"><div class="block-lbl">Опис</div><p>Генерує 3D геометрію тексту з шрифту. <strong>Text</strong> — рядок, <strong>Font</strong> — шрифт, <strong>Level of Detail</strong> — якість кривих.</p></div>
+      <a class="doclink" href="https://docs.derivative.ca/Text_SOP" target="_blank">↗ docs.derivative.ca/Text_SOP</a>
+    </div>
+
+  </div>
+
+  <!-- ТРАНСФОРМАЦІЇ -->
+  <div class="cat-header">
+    <h2 class="cat-h2" style="color:var(--sop-col)">Трансформації геометрії</h2>
+    <p class="cat-desc">Переміщення, деформація та процедурна зміна форми.</p>
+  </div>
+  <div class="ops-wrap">
+
+    <div id="transform-sop" class="op">
+      <a class="back" href="#">↑ Повернутися</a>
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(212,196,74,0.15);color:var(--sop-col);border:1px solid rgba(212,196,74,0.3);">SOP</span>
+        <div class="op-tb"><h3 class="op-h3">Transform SOP</h3><div class="op-sub">translate/rotate/scale → geometry</div></div>
+      </div>
+      <div class="io">
+        <div class="io-i"><span class="io-dot" style="background:var(--sop-col)"></span>Вхід: 1 SOP</div>
+        <div class="io-i"><span class="io-dot" style="background:var(--sop-col)"></span>Вихід: 1 SOP</div>
+      </div>
+      <div class="cols">
+        <div class="block">
+          <div class="block-lbl">Опис</div>
+          <p>3D трансформація геометрії: переміщення, поворот, масштаб. Підтримує порядок трансформацій та pivot point.</p>
+        </div>
+        <div class="block">
+          <div class="block-lbl">Ключові параметри</div>
+          <ul>
+            <li><strong>Translate</strong> XYZ</li>
+            <li><strong>Rotate</strong> XYZ (градуси)</li>
+            <li><strong>Scale</strong> XYZ</li>
+            <li><strong>Pivot</strong> XYZ</li>
+          </ul>
+        </div>
+      </div>
+      <div class="tags"><span class="tag">Transform</span><span class="tag">3D</span></div>
+      <a class="doclink" href="https://docs.derivative.ca/Transform_SOP" target="_blank">↗ docs.derivative.ca/Transform_SOP</a>
+    </div>
+
+    <div id="noise-sop" class="op">
+      <a class="back" href="#">↑ Повернутися</a>
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(212,196,74,0.15);color:var(--sop-col);border:1px solid rgba(212,196,74,0.3);">SOP</span>
+        <div class="op-tb"><h3 class="op-h3">Noise SOP</h3><div class="op-sub">displace vertices → geometry</div></div>
+      </div>
+      <div class="io">
+        <div class="io-i"><span class="io-dot" style="background:var(--sop-col)"></span>Вхід: 1 SOP</div>
+        <div class="io-i"><span class="io-dot" style="background:var(--sop-col)"></span>Вихід: 1 SOP (деформований)</div>
+      </div>
+      <div class="cols">
+        <div class="block">
+          <div class="block-lbl">Опис</div>
+          <p>Зміщує вершини геометрії за допомогою процедурного шуму. Додає органічну нерівність поверхні — ідеально для terrain, displacement ефектів.</p>
+        </div>
+        <div class="block">
+          <div class="block-lbl">Ключові параметри</div>
+          <ul>
+            <li><strong>Amplitude</strong> — сила зміщення</li>
+            <li><strong>Period</strong> — масштаб шуму</li>
+            <li><strong>Offset</strong> XYZ — анімація зміщення</li>
+          </ul>
+        </div>
+      </div>
+      <div class="tags"><span class="tag">Noise</span><span class="tag">Deform</span><span class="tag">Terrain</span></div>
+      <a class="doclink" href="https://docs.derivative.ca/Noise_SOP" target="_blank">↗ docs.derivative.ca/Noise_SOP</a>
+    </div>
+
+    <div id="copy-sop" class="op">
+      <a class="back" href="#">↑ Повернутися</a>
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(212,196,74,0.15);color:var(--sop-col);border:1px solid rgba(212,196,74,0.3);">SOP</span>
+        <div class="op-tb"><h3 class="op-h3">Copy SOP</h3><div class="op-sub">instancing → geometry</div></div>
+      </div>
+      <div class="io">
+        <div class="io-i"><span class="io-dot" style="background:var(--sop-col)"></span>Вхід 0: геометрія для копіювання</div>
+        <div class="io-i"><span class="io-dot" style="background:var(--sop-col)"></span>Вхід 1: template SOP (опціонально)</div>
+        <div class="io-i"><span class="io-dot" style="background:var(--sop-col)"></span>Вихід: N копій геометрії</div>
+      </div>
+      <div class="cols">
+        <div class="block">
+          <div class="block-lbl">Опис</div>
+          <p>Копіює геометрію N разів або розміщує копії по точках template SOP. Основний інструмент інстансингу в CPU-пайплайні.</p>
+        </div>
+        <div class="block">
+          <div class="block-lbl">Ключові параметри</div>
+          <ul>
+            <li><strong>Number of Copies</strong> — кількість</li>
+            <li><strong>Copy to Points</strong> — по template</li>
+            <li><strong>Transform Cumulative</strong></li>
+          </ul>
+        </div>
+      </div>
+      <div class="tags"><span class="tag">Instancing</span><span class="tag">Copy</span></div>
+      <a class="doclink" href="https://docs.derivative.ca/Copy_SOP" target="_blank">↗ docs.derivative.ca/Copy_SOP</a>
+    </div>
+
+    <div id="scatter-sop" class="op op-compact">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(212,196,74,0.15);color:var(--sop-col);border:1px solid rgba(212,196,74,0.3);">SOP</span>
+        <div class="op-tb"><h3 class="op-h3">Scatter SOP</h3><div class="op-sub">scatter points → geometry</div></div>
+      </div>
+      <div class="block"><div class="block-lbl">Опис</div><p>Розкидає точки рівномірно або за атрибутом по поверхні SOP. <strong>Point Count</strong> — кількість, <strong>Seed</strong> — рандомізація.</p></div>
+      <a class="doclink" href="https://docs.derivative.ca/Scatter_SOP" target="_blank">↗ docs.derivative.ca/Scatter_SOP</a>
+    </div>
+
+    <div id="sort-sop" class="op op-compact">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(212,196,74,0.15);color:var(--sop-col);border:1px solid rgba(212,196,74,0.3);">SOP</span>
+        <div class="op-tb"><h3 class="op-h3">Sort SOP</h3><div class="op-sub">sort points → geometry</div></div>
+      </div>
+      <div class="block"><div class="block-lbl">Опис</div><p>Сортує вершини за позицією, атрибутом або відстанню. Для впорядкованих ліній та animation sequences.</p></div>
+      <a class="doclink" href="https://docs.derivative.ca/Sort_SOP" target="_blank">↗ docs.derivative.ca/Sort_SOP</a>
+    </div>
+
+    <div id="spring-sop" class="op op-compact">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(212,196,74,0.15);color:var(--sop-col);border:1px solid rgba(212,196,74,0.3);">SOP</span>
+        <div class="op-tb"><h3 class="op-h3">Spring SOP</h3><div class="op-sub">cloth/spring sim → geometry</div></div>
+      </div>
+      <div class="block"><div class="block-lbl">Опис</div><p>CPU cloth simulation: вершини з'єднані пружинами. <strong>Stiffness</strong>, <strong>Gravity</strong>, <strong>Rest Length</strong>. Для простих тканинних симуляцій.</p></div>
+      <a class="doclink" href="https://docs.derivative.ca/Spring_SOP" target="_blank">↗ docs.derivative.ca/Spring_SOP</a>
+    </div>
+
+    <div id="particle-sop" class="op">
+      <a class="back" href="#">↑ Повернутися</a>
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(212,196,74,0.15);color:var(--sop-col);border:1px solid rgba(212,196,74,0.3);">SOP</span>
+        <div class="op-tb"><h3 class="op-h3">Particle SOP</h3><div class="op-sub">particle system → geometry</div></div>
+      </div>
+      <div class="io">
+        <div class="io-i"><span class="io-dot" style="background:var(--sop-col)"></span>Вхід: emitter SOP</div>
+        <div class="io-i"><span class="io-dot" style="background:var(--sop-col)"></span>Вихід: 1 SOP (частинки)</div>
+      </div>
+      <div class="cols">
+        <div class="block">
+          <div class="block-lbl">Опис</div>
+          <p>CPU-симуляція часток. Частинки народжуються з emitter SOP і рухаються під дією сил (гравітація, wind). Для невеликих сцен (&lt;100k часток).</p>
+        </div>
+        <div class="block">
+          <div class="block-lbl">Ключові параметри</div>
+          <ul>
+            <li><strong>Birth Rate</strong> — народження/сек</li>
+            <li><strong>Life Span</strong> — час життя</li>
+            <li><strong>Gravity</strong> XYZ</li>
+            <li><strong>Drag</strong> — затухання швидкості</li>
+          </ul>
+        </div>
+      </div>
+      <div class="warn"><strong>Увага</strong>Для великої кількості часток (&gt;100k) краще використовувати GLSL TOP або GPU-інстансинг через Geometry COMP instancing.</div>
+      <div class="tags"><span class="tag">Particles</span><span class="tag">Simulation</span></div>
+      <a class="doclink" href="https://docs.derivative.ca/Particle_SOP" target="_blank">↗ docs.derivative.ca/Particle_SOP</a>
+    </div>
+
+  </div>
+
+  <!-- ПОЛІГОНАЛЬНЕ МОДЕЛЮВАННЯ -->
+  <div class="cat-header">
+    <h2 class="cat-h2" style="color:var(--sop-col)">Полігональна обробка</h2>
+    <p class="cat-desc">Складні полігональні операції: бульові операції, subdivision, модифікатори.</p>
+  </div>
+  <div class="ops-wrap">
+
+    <div id="subdivide-sop" class="op">
+      <a class="back" href="#">↑ Повернутися</a>
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(212,196,74,0.15);color:var(--sop-col);border:1px solid rgba(212,196,74,0.3);">SOP</span>
+        <div class="op-tb"><h3 class="op-h3">Subdivide SOP</h3><div class="op-sub">subdivision → smooth geometry</div></div>
+      </div>
+      <div class="io">
+        <div class="io-i"><span class="io-dot" style="background:var(--sop-col)"></span>Вхід: 1 SOP</div>
+        <div class="io-i"><span class="io-dot" style="background:var(--sop-col)"></span>Вихід: 1 SOP (згладжений)</div>
+      </div>
+      <div class="cols">
+        <div class="block">
+          <div class="block-lbl">Опис</div>
+          <p>Підрозділяє полігони алгоритмами Catmull-Clark або Linear. Перетворює грубу low-poly сітку на гладку поверхню.</p>
+        </div>
+        <div class="block">
+          <div class="block-lbl">Ключові параметри</div>
+          <ul>
+            <li><strong>Depth</strong> — рівень підрозділу</li>
+            <li><strong>Algorithm</strong> — Catmull-Clark / Linear</li>
+          </ul>
+        </div>
+      </div>
+      <div class="tags"><span class="tag">Subdivision</span><span class="tag">Smooth</span></div>
+      <a class="doclink" href="https://docs.derivative.ca/Subdivide_SOP" target="_blank">↗ docs.derivative.ca/Subdivide_SOP</a>
+    </div>
+
+    <div id="facet-sop" class="op">
+      <a class="back" href="#">↑ Повернутися</a>
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(212,196,74,0.15);color:var(--sop-col);border:1px solid rgba(212,196,74,0.3);">SOP</span>
+        <div class="op-tb"><h3 class="op-h3">Facet SOP</h3><div class="op-sub">normals/weld → geometry</div></div>
+      </div>
+      <div class="io">
+        <div class="io-i"><span class="io-dot" style="background:var(--sop-col)"></span>Вхід: 1 SOP</div>
+        <div class="io-i"><span class="io-dot" style="background:var(--sop-col)"></span>Вихід: 1 SOP</div>
+      </div>
+      <div class="cols">
+        <div class="block">
+          <div class="block-lbl">Опис</div>
+          <p>Обчислює нормалі (flat або smooth), зварює/розварює точки, видаляє дублікати. Критично для правильного відображення освітлення.</p>
+        </div>
+        <div class="block">
+          <div class="block-lbl">Ключові параметри</div>
+          <ul>
+            <li><strong>Compute Normals</strong> — перерахунок нормалей</li>
+            <li><strong>Post-Consolidate</strong> — зварювання вершин</li>
+            <li><strong>Tolerance</strong> — відстань зварювання</li>
+          </ul>
+        </div>
+      </div>
+      <div class="tags"><span class="tag">Normals</span><span class="tag">Weld</span></div>
+      <a class="doclink" href="https://docs.derivative.ca/Facet_SOP" target="_blank">↗ docs.derivative.ca/Facet_SOP</a>
+    </div>
+
+    <div id="boolean-sop" class="op op-compact">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(212,196,74,0.15);color:var(--sop-col);border:1px solid rgba(212,196,74,0.3);">SOP</span>
+        <div class="op-tb"><h3 class="op-h3">Boolean SOP</h3><div class="op-sub">CSG operations → geometry</div></div>
+      </div>
+      <div class="block"><div class="block-lbl">Опис</div><p>Булеві операції між двома геометріями: Union, Subtract, Intersect. CSG моделювання.</p></div>
+      <a class="doclink" href="https://docs.derivative.ca/Boolean_SOP" target="_blank">↗ docs.derivative.ca/Boolean_SOP</a>
+    </div>
+
+    <div id="extrude-sop" class="op op-compact">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(212,196,74,0.15);color:var(--sop-col);border:1px solid rgba(212,196,74,0.3);">SOP</span>
+        <div class="op-tb"><h3 class="op-h3">Extrude SOP</h3><div class="op-sub">extrude faces → geometry</div></div>
+      </div>
+      <div class="block"><div class="block-lbl">Опис</div><p>Витягує грані геометрії вздовж нормалей або заданого вектора. <strong>Distance</strong>, <strong>Division</strong>, <strong>Inset</strong>.</p></div>
+      <a class="doclink" href="https://docs.derivative.ca/Extrude_SOP" target="_blank">↗ docs.derivative.ca/Extrude_SOP</a>
+    </div>
+
+    <div id="clip-sop" class="op op-compact">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(212,196,74,0.15);color:var(--sop-col);border:1px solid rgba(212,196,74,0.3);">SOP</span>
+        <div class="op-tb"><h3 class="op-h3">Clip SOP</h3><div class="op-sub">cut by plane → geometry</div></div>
+      </div>
+      <div class="block"><div class="block-lbl">Опис</div><p>Відрізає геометрію площиною. <strong>Origin/Direction</strong> задають площину. Keep Above/Below — яку частину зберегти.</p></div>
+      <a class="doclink" href="https://docs.derivative.ca/Clip_SOP" target="_blank">↗ docs.derivative.ca/Clip_SOP</a>
+    </div>
+
+    <div id="delete-sop" class="op op-compact">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(212,196,74,0.15);color:var(--sop-col);border:1px solid rgba(212,196,74,0.3);">SOP</span>
+        <div class="op-tb"><h3 class="op-h3">Delete SOP</h3><div class="op-sub">delete primitives → geometry</div></div>
+      </div>
+      <div class="block"><div class="block-lbl">Опис</div><p>Видаляє вибрані примітиви, вершини або грані за групою або умовою. <strong>Group</strong> — що видалити.</p></div>
+      <a class="doclink" href="https://docs.derivative.ca/Delete_SOP" target="_blank">↗ docs.derivative.ca/Delete_SOP</a>
+    </div>
+
+    <div id="merge-sop" class="op op-compact">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(212,196,74,0.15);color:var(--sop-col);border:1px solid rgba(212,196,74,0.3);">SOP</span>
+        <div class="op-tb"><h3 class="op-h3">Merge SOP</h3><div class="op-sub">combine geometry → SOP</div></div>
+      </div>
+      <div class="block"><div class="block-lbl">Опис</div><p>Об'єднує кілька SOP в один. На відміну від Boolean — без взаємодії геометрій. Для батчингу рендерингу.</p></div>
+      <a class="doclink" href="https://docs.derivative.ca/Merge_SOP" target="_blank">↗ docs.derivative.ca/Merge_SOP</a>
+    </div>
+
+    <div id="switch-sop" class="op op-compact">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(212,196,74,0.15);color:var(--sop-col);border:1px solid rgba(212,196,74,0.3);">SOP</span>
+        <div class="op-tb"><h3 class="op-h3">Switch SOP</h3><div class="op-sub">geometry selector → SOP</div></div>
+      </div>
+      <div class="block"><div class="block-lbl">Опис</div><p>Перемикач між кількома SOP входами. <strong>Index</strong> вибирає активну геометрію.</p></div>
+      <a class="doclink" href="https://docs.derivative.ca/Switch_SOP" target="_blank">↗ docs.derivative.ca/Switch_SOP</a>
+    </div>
+
+  </div>
+
+  <!-- АТРИБУТИ ТА ДАНІ -->
+  <div class="cat-header">
+    <h2 class="cat-h2" style="color:var(--sop-col)">Атрибути та дані</h2>
+    <p class="cat-desc">Читання, запис та маніпуляції з атрибутами геометрії.</p>
+  </div>
+  <div class="ops-wrap">
+
+    <div id="attribcreate-sop" class="op">
+      <a class="back" href="#">↑ Повернутися</a>
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(212,196,74,0.15);color:var(--sop-col);border:1px solid rgba(212,196,74,0.3);">SOP</span>
+        <div class="op-tb"><h3 class="op-h3">Attribute Create SOP</h3><div class="op-sub">add attribute → geometry</div></div>
+      </div>
+      <div class="io">
+        <div class="io-i"><span class="io-dot" style="background:var(--sop-col)"></span>Вхід: 1 SOP</div>
+        <div class="io-i"><span class="io-dot" style="background:var(--sop-col)"></span>Вихід: 1 SOP з новим атрибутом</div>
+      </div>
+      <div class="cols">
+        <div class="block">
+          <div class="block-lbl">Опис</div>
+          <p>Додає або перезаписує атрибут на вершинах, примітивах або деталях геометрії. Атрибути передаються в шейдери MAT та GLSL.</p>
+        </div>
+        <div class="block">
+          <div class="block-lbl">Ключові параметри</div>
+          <ul>
+            <li><strong>Name</strong> — назва атрибута</li>
+            <li><strong>Class</strong> — Point / Primitive / Vertex / Detail</li>
+            <li><strong>Type</strong> — Float / Int / Vector / String</li>
+            <li><strong>Value</strong> — початкове значення</li>
+          </ul>
+        </div>
+      </div>
+      <div class="tags"><span class="tag">Attributes</span><span class="tag">Data</span></div>
+      <a class="doclink" href="https://docs.derivative.ca/Attribute_Create_SOP" target="_blank">↗ docs.derivative.ca/Attribute_Create_SOP</a>
+    </div>
+
+    <div id="attribwrangle-sop" class="op op-compact">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(212,196,74,0.15);color:var(--sop-col);border:1px solid rgba(212,196,74,0.3);">SOP</span>
+        <div class="op-tb"><h3 class="op-h3">Attribute Wrangle SOP</h3><div class="op-sub">VEX program → geometry</div></div>
+      </div>
+      <div class="block"><div class="block-lbl">Опис</div><p>Виконує VEX-код для маніпуляцій з атрибутами. Аналог Houdini Wrangle. <code>@P</code> — позиція, <code>@Cd</code> — колір та ін.</p></div>
+      <a class="doclink" href="https://docs.derivative.ca/Attribute_Wrangle_SOP" target="_blank">↗ docs.derivative.ca/Attribute_Wrangle_SOP</a>
+    </div>
+
+    <div id="choptoattrib-sop" class="op op-compact">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(212,196,74,0.15);color:var(--sop-col);border:1px solid rgba(212,196,74,0.3);">SOP</span>
+        <div class="op-tb"><h3 class="op-h3">CHOP to SOP</h3><div class="op-sub">CHOP data → geometry attributes</div></div>
+      </div>
+      <div class="block"><div class="block-lbl">Опис</div><p>Переносить канали CHOP як атрибути SOP. Наприклад, переміщення вершин з CHOP-анімації.</p></div>
+      <a class="doclink" href="https://docs.derivative.ca/CHOP_to_SOP" target="_blank">↗ docs.derivative.ca/CHOP_to_SOP</a>
+    </div>
+
+    <div id="toptosop-sop" class="op op-compact">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(212,196,74,0.15);color:var(--sop-col);border:1px solid rgba(212,196,74,0.3);">SOP</span>
+        <div class="op-tb"><h3 class="op-h3">TOP to SOP</h3><div class="op-sub">texture → geometry attributes</div></div>
+      </div>
+      <div class="block"><div class="block-lbl">Опис</div><p>Читає значення текстури TOP та записує в атрибути SOP. Для displacement геометрії за картою висот.</p></div>
+      <a class="doclink" href="https://docs.derivative.ca/TOP_to_SOP" target="_blank">↗ docs.derivative.ca/TOP_to_SOP</a>
+    </div>
+
+    <div id="soptodat-sop" class="op op-compact">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(212,196,74,0.15);color:var(--sop-col);border:1px solid rgba(212,196,74,0.3);">SOP</span>
+        <div class="op-tb"><h3 class="op-h3">SOP to DAT</h3><div class="op-sub">geometry data → table</div></div>
+      </div>
+      <div class="block"><div class="block-lbl">Опис</div><p>Читає вершини/примітиви SOP у таблицю DAT. <strong>Attributes</strong> вибирає що читати (позиції, нормалі тощо).</p></div>
+      <a class="doclink" href="https://docs.derivative.ca/SOP_to_DAT" target="_blank">↗ docs.derivative.ca/SOP_to_DAT</a>
+    </div>
+
+    <div id="soptochop-sop" class="op op-compact">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(212,196,74,0.15);color:var(--sop-col);border:1px solid rgba(212,196,74,0.3);">SOP</span>
+        <div class="op-tb"><h3 class="op-h3">SOP to CHOP</h3><div class="op-sub">geometry attributes → channels</div></div>
+      </div>
+      <div class="block"><div class="block-lbl">Опис</div><p>Атрибути геометрії SOP → канали CHOP. Кожна вершина = один семпл. Для читання позицій вершин.</p></div>
+      <a class="doclink" href="https://docs.derivative.ca/SOP_to_CHOP" target="_blank">↗ docs.derivative.ca/SOP_to_CHOP</a>
+    </div>
+
+  </div>
+
+  <!-- CURVES -->
+  <div class="cat-header">
+    <h2 class="cat-h2" style="color:var(--sop-col)">Криві та процедурні форми</h2>
+    <p class="cat-desc">NURBS криві, spline та процедурні форми.</p>
+  </div>
+  <div class="ops-wrap">
+
+    <div id="curve-sop" class="op op-compact">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(212,196,74,0.15);color:var(--sop-col);border:1px solid rgba(212,196,74,0.3);">SOP</span>
+        <div class="op-tb"><h3 class="op-h3">Curve SOP</h3><div class="op-sub">NURBS curve → geometry</div></div>
+      </div>
+      <div class="block"><div class="block-lbl">Опис</div><p>Ручне задання кривої через контрольні точки. Тип: Polygon / NURBS / Bezier / Linear. Точки задаються у вкладці Points.</p></div>
+      <a class="doclink" href="https://docs.derivative.ca/Curve_SOP" target="_blank">↗ docs.derivative.ca/Curve_SOP</a>
+    </div>
+
+    <div id="carve-sop" class="op op-compact">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(212,196,74,0.15);color:var(--sop-col);border:1px solid rgba(212,196,74,0.3);">SOP</span>
+        <div class="op-tb"><h3 class="op-h3">Carve SOP</h3><div class="op-sub">trim curve → geometry</div></div>
+      </div>
+      <div class="block"><div class="block-lbl">Опис</div><p>Обрізає криву або поверхню, залишаючи частину між параметрами U/V. Для анімації "малювання лінії".</p></div>
+      <a class="doclink" href="https://docs.derivative.ca/Carve_SOP" target="_blank">↗ docs.derivative.ca/Carve_SOP</a>
+    </div>
+
+    <div id="sweep-sop" class="op op-compact">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(212,196,74,0.15);color:var(--sop-col);border:1px solid rgba(212,196,74,0.3);">SOP</span>
+        <div class="op-tb"><h3 class="op-h3">Sweep SOP</h3><div class="op-sub">profile along path → geometry</div></div>
+      </div>
+      <div class="block"><div class="block-lbl">Опис</div><p>Протягує профільну криву вздовж направляючої. Для труб, доріжок та ribbon ефектів.</p></div>
+      <a class="doclink" href="https://docs.derivative.ca/Sweep_SOP" target="_blank">↗ docs.derivative.ca/Sweep_SOP</a>
+    </div>
+
+    <div id="polyloft-sop" class="op op-compact">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(212,196,74,0.15);color:var(--sop-col);border:1px solid rgba(212,196,74,0.3);">SOP</span>
+        <div class="op-tb"><h3 class="op-h3">Poly Loft SOP</h3><div class="op-sub">loft curves → surface</div></div>
+      </div>
+      <div class="block"><div class="block-lbl">Опис</div><p>Лофтинг — будує поверхню між кількома кривими. Для органічних форм з поперечних перерізів.</p></div>
+      <a class="doclink" href="https://docs.derivative.ca/Poly_Loft_SOP" target="_blank">↗ docs.derivative.ca/Poly_Loft_SOP</a>
+    </div>
+
+    <div id="fileinsop" class="op op-compact">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(212,196,74,0.15);color:var(--sop-col);border:1px solid rgba(212,196,74,0.3);">SOP</span>
+        <div class="op-tb"><h3 class="op-h3">File In SOP</h3><div class="op-sub">3D file → geometry</div></div>
+      </div>
+      <div class="block"><div class="block-lbl">Опис</div><p>Завантажує 3D файли: OBJ, FBX, USD, Alembic. <strong>File</strong> — шлях, підтримує animation sequences.</p></div>
+      <a class="doclink" href="https://docs.derivative.ca/File_In_SOP" target="_blank">↗ docs.derivative.ca/File_In_SOP</a>
+    </div>
+
+    <div id="null-sop" class="op op-compact">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(212,196,74,0.15);color:var(--sop-col);border:1px solid rgba(212,196,74,0.3);">SOP</span>
+        <div class="op-tb"><h3 class="op-h3">Null SOP</h3><div class="op-sub">passthrough → geometry</div></div>
+      </div>
+      <div class="block"><div class="block-lbl">Опис</div><p>Прохідний оператор. Стабільна точка підключення для посилань на геометрію без зайвих обчислень.</p></div>
+      <a class="doclink" href="https://docs.derivative.ca/Null_SOP" target="_blank">↗ docs.derivative.ca/Null_SOP</a>
+    </div>
+
+    <div id="out-sop" class="op op-compact">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(212,196,74,0.15);color:var(--sop-col);border:1px solid rgba(212,196,74,0.3);">SOP</span>
+        <div class="op-tb"><h3 class="op-h3">Out SOP</h3><div class="op-sub">network output → geometry</div></div>
+      </div>
+      <div class="block"><div class="block-lbl">Опис</div><p>Позначає вихід мережі компонента. Батьківський Geometry COMP використовує цю геометрію.</p></div>
+      <a class="doclink" href="https://docs.derivative.ca/Out_SOP" target="_blank">↗ docs.derivative.ca/Out_SOP</a>
+    </div>
+
+    <div id="convertlines-sop" class="op op-compact">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(212,196,74,0.15);color:var(--sop-col);border:1px solid rgba(212,196,74,0.3);">SOP</span>
+        <div class="op-tb"><h3 class="op-h3">Convert SOP</h3><div class="op-sub">convert type → geometry</div></div>
+      </div>
+      <div class="block"><div class="block-lbl">Опис</div><p>Конвертує тип примітивів: Polygon → NURBS → Bezier → Mesh. <strong>Convert To</strong> задає цільовий тип.</p></div>
+      <a class="doclink" href="https://docs.derivative.ca/Convert_SOP" target="_blank">↗ docs.derivative.ca/Convert_SOP</a>
+    </div>
+
+  </div>
+
+  <footer class="footer">
+    <span>TD Довідник — TouchDesigner українською</span>
+    <span><a href="https://docs.derivative.ca" target="_blank">docs.derivative.ca</a></span>
+  </footer>
+</main></div></body></html>
