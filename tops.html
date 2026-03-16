@@ -1,0 +1,922 @@
+<!DOCTYPE html><html lang="uk">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TOP Operators — TD Довідник</title>
+<link rel="stylesheet" href="style.css"></head>
+<body><div class="layout">
+<aside class="sidebar">
+  <div class="sb-header"><div class="sb-logo">TD Довідник</div><div class="sb-title">TOP Operators</div></div>
+  <nav class="sb-nav">
+    <div class="sb-section">Розділи</div>
+    <a class="sb-link" href="index.html"><span class="sb-dot d-acc"></span>Головна</a>
+    <a class="sb-link sb-top active" href="tops.html"><span class="sb-dot d-top"></span>TOP</a>
+    <a class="sb-link sb-chop" href="chops.html"><span class="sb-dot d-chop"></span>CHOP</a>
+    <a class="sb-link sb-sop" href="sops.html"><span class="sb-dot d-sop"></span>SOP</a>
+    <a class="sb-link sb-dat" href="dats.html"><span class="sb-dot d-dat"></span>DAT</a>
+    <a class="sb-link sb-mat" href="mats.html"><span class="sb-dot d-mat"></span>MAT</a>
+    <a class="sb-link sb-comp" href="comps.html"><span class="sb-dot d-comp"></span>COMP</a>
+    <div class="sb-divider"></div>
+    <div class="sb-section" style="color:var(--top-col)">Генеративні</div>
+    <a class="sb-link sb-top" href="#noise-top"><span class="sb-dot d-top"></span>Noise TOP</a>
+    <a class="sb-link sb-top" href="#ramp-top"><span class="sb-dot d-top"></span>Ramp TOP</a>
+    <a class="sb-link sb-top" href="#text-top"><span class="sb-dot d-top"></span>Text TOP</a>
+    <div class="sb-section" style="color:var(--top-col)">Обробка</div>
+    <a class="sb-link sb-top" href="#level-top"><span class="sb-dot d-top"></span>Level TOP</a>
+    <a class="sb-link sb-top" href="#blur-top"><span class="sb-dot d-top"></span>Blur TOP</a>
+    <a class="sb-link sb-top" href="#composite-top"><span class="sb-dot d-top"></span>Composite TOP</a>
+    <a class="sb-link sb-top" href="#transform-top"><span class="sb-dot d-top"></span>Transform TOP</a>
+    <a class="sb-link sb-top" href="#math-top"><span class="sb-dot d-top"></span>Math TOP</a>
+    <a class="sb-link sb-top" href="#displace-top"><span class="sb-dot d-top"></span>Displace TOP</a>
+    <div class="sb-section" style="color:var(--top-col)">Рендер/3D</div>
+    <a class="sb-link sb-top" href="#render-top"><span class="sb-dot d-top"></span>Render TOP</a>
+    <a class="sb-link sb-top" href="#glsl-top"><span class="sb-dot d-top"></span>GLSL TOP</a>
+    <div class="sb-section" style="color:var(--top-col)">Відео/IO</div>
+    <a class="sb-link sb-top" href="#moviefilein-top"><span class="sb-dot d-top"></span>Movie File In TOP</a>
+    <a class="sb-link sb-top" href="#feedback-top"><span class="sb-dot d-top"></span>Feedback TOP</a>
+  </nav>
+</aside>
+<main class="main">
+  <div class="qnav">
+    <a class="qn qn-top" href="tops.html">TOP</a>
+    <a class="qn qn-chop" href="chops.html">CHOP</a>
+    <a class="qn qn-sop" href="sops.html">SOP</a>
+    <a class="qn qn-dat" href="dats.html">DAT</a>
+    <a class="qn qn-mat" href="mats.html">MAT</a>
+    <a class="qn qn-comp" href="comps.html">COMP</a>
+  </div>
+  <div class="page-header">
+    <div class="ph-tag" style="color:var(--top-col)">Texture Operators</div>
+    <h1 class="ph-h1" style="color:var(--top-col)">TOP — Текстурні оператори</h1>
+    <p class="ph-desc">TOP оператори працюють із 2D зображеннями та текстурами на GPU. Вони утворюють піксельний конвеєр для процедурної графіки, відеообробки та рендерингу.</p>
+    <div class="ph-meta">
+      <span class="ph-badge" style="background:rgba(90,180,212,0.15);color:var(--top-col);border:1px solid rgba(90,180,212,0.3);">~90 операторів</span>
+      <span class="ph-badge" style="background:var(--bg3);color:var(--text-dim);border:1px solid var(--border);">GPU-based</span>
+      <span class="ph-badge" style="background:var(--bg3);color:var(--text-dim);border:1px solid var(--border);">RGBA float</span>
+    </div>
+  </div>
+
+  <!-- ГЕНЕРАТИВНІ -->
+  <div class="cat-header">
+    <h2 class="cat-h2" style="color:var(--top-col)">Генеративні</h2>
+    <p class="cat-desc">Оператори, що створюють зображення процедурно без вхідних текстур.</p>
+  </div>
+  <div class="ops-wrap">
+
+    <div id="noise-top" class="op">
+      <a class="back" href="#">↑ Повернутися</a>
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(90,180,212,0.15);color:var(--top-col);border:1px solid rgba(90,180,212,0.3);">TOP</span>
+        <div class="op-tb"><h3 class="op-h3">Noise TOP</h3><div class="op-sub">noise(x,y) → texture — процедурний шум</div></div>
+      </div>
+      <div class="io">
+        <div class="io-i"><span class="io-dot" style="background:var(--top-col)"></span>Вхід: 0</div>
+        <div class="io-i"><span class="io-dot" style="background:var(--top-col)"></span>Вихід: 1 TOP</div>
+      </div>
+      <div class="cols">
+        <div class="block">
+          <div class="block-lbl">Опис</div>
+          <p>Генерує процедурний шум (Perlin, Simplex, Sparse Convolution, Alligator тощо) на GPU. Основний інструмент для анімованих текстур, диспелсменту та органічних патернів.</p>
+        </div>
+        <div class="block">
+          <div class="block-lbl">Типові застосування</div>
+          <ul>
+            <li>Анімований фон/атмосфера</li>
+            <li>Джерело для Displace TOP</li>
+            <li>Маска для Composite TOP</li>
+            <li>Displacement у SOP через CHOP</li>
+          </ul>
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-lbl">Параметри</div>
+        <table class="pt">
+          <thead><tr><th>Параметр</th><th>Тип</th><th>Опис</th></tr></thead>
+          <tbody>
+            <tr><td>Type</td><td>Menu</td><td>Алгоритм: Perlin / Simplex / Sparse Convolution / Alligator / Hermite</td></tr>
+            <tr><td>Period</td><td>Float XY</td><td>Просторовий масштаб. Менше = крупніший патерн</td></tr>
+            <tr><td>Octaves</td><td>Int</td><td>Кількість шарів деталізації (1–10)</td></tr>
+            <tr><td>Roughness</td><td>Float</td><td>Амплітуда кожного наступного октаву (0–1)</td></tr>
+            <tr><td>Offset</td><td>Float XYZ</td><td>Зміщення у просторі — для анімації</td></tr>
+            <tr><td>Amplitude</td><td>Float</td><td>Загальне масштабування виходу</td></tr>
+            <tr><td>Monochrome</td><td>Toggle</td><td>Один канал або повнокольоровий шум</td></tr>
+            <tr><td>Resolution</td><td>Int WH</td><td>Розмір вихідної текстури</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="block">
+        <div class="block-lbl">Мережа прикладу</div>
+        <div class="net"><div class="nr"><span class="nn nn-top">Noise TOP</span><span class="na">→</span><span class="nn nn-top">Displace TOP</span><span class="na">→</span><span class="nn nn-top">Out TOP</span></div></div>
+      </div>
+      <div class="tags"><span class="tag">Generative</span><span class="tag">GPU</span><span class="tag">Procedural</span></div>
+      <a class="doclink" href="https://docs.derivative.ca/Noise_TOP" target="_blank">↗ docs.derivative.ca/Noise_TOP</a>
+    </div>
+
+    <div id="text-top" class="op">
+      <a class="back" href="#">↑ Повернутися</a>
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(90,180,212,0.15);color:var(--top-col);border:1px solid rgba(90,180,212,0.3);">TOP</span>
+        <div class="op-tb"><h3 class="op-h3">Text TOP</h3><div class="op-sub">render text → texture — рендер тексту</div></div>
+      </div>
+      <div class="io">
+        <div class="io-i"><span class="io-dot" style="background:var(--top-col)"></span>Вхід: 0</div>
+        <div class="io-i"><span class="io-dot" style="background:var(--top-col)"></span>Вихід: 1 TOP</div>
+      </div>
+      <div class="cols">
+        <div class="block">
+          <div class="block-lbl">Опис</div>
+          <p>Рендерить текст у текстуру з підтримкою TrueType/OpenType шрифтів, вирівнювання, кернінгу. Текст може прив'язуватись до CHOP або DAT.</p>
+        </div>
+        <div class="block">
+          <div class="block-lbl">Ключові параметри</div>
+          <ul>
+            <li><strong>Text</strong> — рядок (підтримує Python вирази)</li>
+            <li><strong>Font</strong> / <strong>Font Size</strong></li>
+            <li><strong>Horizontal/Vertical Align</strong></li>
+            <li><strong>Color</strong>, <strong>Background Color</strong></li>
+          </ul>
+        </div>
+      </div>
+      <div class="tags"><span class="tag">Text</span><span class="tag">Typography</span><span class="tag">UI</span></div>
+      <a class="doclink" href="https://docs.derivative.ca/Text_TOP" target="_blank">↗ docs.derivative.ca/Text_TOP</a>
+    </div>
+
+    <div id="ramp-top" class="op op-compact">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(90,180,212,0.15);color:var(--top-col);border:1px solid rgba(90,180,212,0.3);">TOP</span>
+        <div class="op-tb"><h3 class="op-h3">Ramp TOP</h3><div class="op-sub">gradient → texture</div></div>
+      </div>
+      <div class="block"><div class="block-lbl">Опис</div><p>Лінійний, радіальний або кутовий градієнт. Кольори задаються у вбудованому редакторі. <strong>Type</strong>: Linear / Radial / Angle / Box. <strong>Phase</strong> — анімація.</p></div>
+      <a class="doclink" href="https://docs.derivative.ca/Ramp_TOP" target="_blank">↗ docs.derivative.ca/Ramp_TOP</a>
+    </div>
+
+    <div id="circle-top" class="op op-compact">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(90,180,212,0.15);color:var(--top-col);border:1px solid rgba(90,180,212,0.3);">TOP</span>
+        <div class="op-tb"><h3 class="op-h3">Circle TOP</h3><div class="op-sub">circle/ring → texture</div></div>
+      </div>
+      <div class="block"><div class="block-lbl">Опис</div><p>Антиаліасоване коло або кільце. <strong>Radius</strong>, <strong>Width</strong> (товщина кільця), <strong>Softness</strong> (розмитість країв).</p></div>
+      <a class="doclink" href="https://docs.derivative.ca/Circle_TOP" target="_blank">↗ docs.derivative.ca/Circle_TOP</a>
+    </div>
+
+    <div id="rectangle-top" class="op op-compact">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(90,180,212,0.15);color:var(--top-col);border:1px solid rgba(90,180,212,0.3);">TOP</span>
+        <div class="op-tb"><h3 class="op-h3">Rectangle TOP</h3><div class="op-sub">rect → texture</div></div>
+      </div>
+      <div class="block"><div class="block-lbl">Опис</div><p>Процедурний прямокутник. <strong>Size</strong> XY, <strong>Corner Radius</strong> (заокруглення), <strong>Rotation</strong>, <strong>Softness</strong>.</p></div>
+      <a class="doclink" href="https://docs.derivative.ca/Rectangle_TOP" target="_blank">↗ docs.derivative.ca/Rectangle_TOP</a>
+    </div>
+
+    <div id="constant-top" class="op op-compact">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(90,180,212,0.15);color:var(--top-col);border:1px solid rgba(90,180,212,0.3);">TOP</span>
+        <div class="op-tb"><h3 class="op-h3">Constant TOP</h3><div class="op-sub">solid color → texture</div></div>
+      </div>
+      <div class="block"><div class="block-lbl">Опис</div><p>Суцільна текстура одного кольору. Параметр <strong>Color</strong> (RGBA). Корисно як тло або нейтральний вхід.</p></div>
+      <a class="doclink" href="https://docs.derivative.ca/Constant_TOP" target="_blank">↗ docs.derivative.ca/Constant_TOP</a>
+    </div>
+
+    <div id="grid-top" class="op op-compact">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(90,180,212,0.15);color:var(--top-col);border:1px solid rgba(90,180,212,0.3);">TOP</span>
+        <div class="op-tb"><h3 class="op-h3">Grid TOP</h3><div class="op-sub">procedural grid → texture</div></div>
+      </div>
+      <div class="block"><div class="block-lbl">Опис</div><p>Регулярна сітка з кроком та кольором ліній. <strong>Rows</strong>, <strong>Cols</strong>, <strong>Line Thickness</strong>.</p></div>
+      <a class="doclink" href="https://docs.derivative.ca/Grid_TOP" target="_blank">↗ docs.derivative.ca/Grid_TOP</a>
+    </div>
+
+    <div id="pattern-top" class="op op-compact">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(90,180,212,0.15);color:var(--top-col);border:1px solid rgba(90,180,212,0.3);">TOP</span>
+        <div class="op-tb"><h3 class="op-h3">Pattern TOP</h3><div class="op-sub">math patterns → texture</div></div>
+      </div>
+      <div class="block"><div class="block-lbl">Опис</div><p>Математичні патерни: sin-хвилі, клітинки, смуги, шахівниця. <strong>Pattern</strong> вибирає тип, <strong>Freq</strong> — частоту.</p></div>
+      <a class="doclink" href="https://docs.derivative.ca/Pattern_TOP" target="_blank">↗ docs.derivative.ca/Pattern_TOP</a>
+    </div>
+
+  </div>
+
+  <!-- ОБРОБКА ЗОБРАЖЕНЬ -->
+  <div class="cat-header">
+    <h2 class="cat-h2" style="color:var(--top-col)">Обробка зображень</h2>
+    <p class="cat-desc">Трансформації, корекція кольору, фільтри та комбінування текстур.</p>
+  </div>
+  <div class="ops-wrap">
+
+    <div id="level-top" class="op">
+      <a class="back" href="#">↑ Повернутися</a>
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(90,180,212,0.15);color:var(--top-col);border:1px solid rgba(90,180,212,0.3);">TOP</span>
+        <div class="op-tb"><h3 class="op-h3">Level TOP</h3><div class="op-sub">color correction → texture — корекція кольору</div></div>
+      </div>
+      <div class="io">
+        <div class="io-i"><span class="io-dot" style="background:var(--top-col)"></span>Вхід: 1 TOP</div>
+        <div class="io-i"><span class="io-dot" style="background:var(--top-col)"></span>Вихід: 1 TOP</div>
+      </div>
+      <div class="cols">
+        <div class="block">
+          <div class="block-lbl">Опис</div>
+          <p>Комплексна корекція кольору: яскравість, контраст, гамма, насиченість, відтінок. Аналог Levels у Photoshop, але в реальному часі на GPU.</p>
+        </div>
+        <div class="block">
+          <div class="block-lbl">Типові застосування</div>
+          <ul>
+            <li>Корекція відеосигналу</li>
+            <li>Підсилення контрасту маски</li>
+            <li>Нормалізація яскравості</li>
+          </ul>
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-lbl">Параметри</div>
+        <table class="pt">
+          <thead><tr><th>Параметр</th><th>Тип</th><th>Опис</th></tr></thead>
+          <tbody>
+            <tr><td>Brightness</td><td>Float</td><td>Адитивне зміщення яскравості</td></tr>
+            <tr><td>Contrast</td><td>Float</td><td>Мультиплікативний контраст</td></tr>
+            <tr><td>Gamma</td><td>Float</td><td>Гамма-корекція</td></tr>
+            <tr><td>Opacity</td><td>Float</td><td>Загальна непрозорість (0–1)</td></tr>
+            <tr><td>Hue Offset</td><td>Float</td><td>Зміщення відтінку (0–1 = 0–360°)</td></tr>
+            <tr><td>Saturation</td><td>Float</td><td>Насиченість (0 = сірий)</td></tr>
+            <tr><td>Black Level</td><td>Float</td><td>Нижня межа діапазону</td></tr>
+            <tr><td>White Level</td><td>Float</td><td>Верхня межа діапазону</td></tr>
+            <tr><td>Invert</td><td>Toggle</td><td>Інвертувати канали</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="tags"><span class="tag">Color Correction</span><span class="tag">Levels</span></div>
+      <a class="doclink" href="https://docs.derivative.ca/Level_TOP" target="_blank">↗ docs.derivative.ca/Level_TOP</a>
+    </div>
+
+    <div id="blur-top" class="op">
+      <a class="back" href="#">↑ Повернутися</a>
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(90,180,212,0.15);color:var(--top-col);border:1px solid rgba(90,180,212,0.3);">TOP</span>
+        <div class="op-tb"><h3 class="op-h3">Blur TOP</h3><div class="op-sub">blur filter → texture — розмиття</div></div>
+      </div>
+      <div class="io">
+        <div class="io-i"><span class="io-dot" style="background:var(--top-col)"></span>Вхід: 1 TOP</div>
+        <div class="io-i"><span class="io-dot" style="background:var(--top-col)"></span>Вихід: 1 TOP</div>
+      </div>
+      <div class="cols">
+        <div class="block">
+          <div class="block-lbl">Опис</div>
+          <p>GPU-розмиття: Gaussian, Box, Lens Defocus, Edge Detect. Підтримує окремі радіуси по X/Y. Стандарт для Bloom ефектів.</p>
+        </div>
+        <div class="block">
+          <div class="block-lbl">Ключові параметри</div>
+          <ul>
+            <li><strong>Filter Type</strong> — алгоритм</li>
+            <li><strong>Size</strong> XY — радіус в пікселях</li>
+            <li><strong>Extend</strong> — поведінка країв</li>
+            <li><strong>Quality</strong> — Low/Medium/High</li>
+          </ul>
+        </div>
+      </div>
+      <div class="tags"><span class="tag">Filter</span><span class="tag">Bloom</span></div>
+      <a class="doclink" href="https://docs.derivative.ca/Blur_TOP" target="_blank">↗ docs.derivative.ca/Blur_TOP</a>
+    </div>
+
+    <div id="composite-top" class="op">
+      <a class="back" href="#">↑ Повернутися</a>
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(90,180,212,0.15);color:var(--top-col);border:1px solid rgba(90,180,212,0.3);">TOP</span>
+        <div class="op-tb"><h3 class="op-h3">Composite TOP</h3><div class="op-sub">blend layers → texture — накладення шарів</div></div>
+      </div>
+      <div class="io">
+        <div class="io-i"><span class="io-dot" style="background:var(--top-col)"></span>Вхід: 2+ TOP</div>
+        <div class="io-i"><span class="io-dot" style="background:var(--top-col)"></span>Вихід: 1 TOP</div>
+      </div>
+      <div class="cols">
+        <div class="block">
+          <div class="block-lbl">Опис</div>
+          <p>Накладення кількох текстур з 30+ режимами: Over, Add, Multiply, Screen, Subtract та ін. Замінює Photoshop-шари в реальному часі.</p>
+        </div>
+        <div class="block">
+          <div class="block-lbl">Ключові параметри</div>
+          <ul>
+            <li><strong>Operation</strong> — режим накладення</li>
+            <li><strong>Align</strong> — вирівнювання входів</li>
+            <li><strong>Output Resolution</strong> — розмір виходу</li>
+          </ul>
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-lbl">Bloom мережа</div>
+        <div class="net">
+          <div class="nr"><span class="nn nn-top">Source</span><span class="na">→</span><span class="nn nn-top">Blur TOP</span><span class="na">→</span><span class="nn nn-top">Composite (Add)</span><span class="na">→</span><span class="nn nn-top">Out TOP</span></div>
+          <div class="nr" style="margin-left:80px"><span class="nn nn-top">Source</span><span class="na">↗</span></div>
+        </div>
+      </div>
+      <div class="tags"><span class="tag">Blend</span><span class="tag">Layers</span></div>
+      <a class="doclink" href="https://docs.derivative.ca/Composite_TOP" target="_blank">↗ docs.derivative.ca/Composite_TOP</a>
+    </div>
+
+    <div id="transform-top" class="op">
+      <a class="back" href="#">↑ Повернутися</a>
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(90,180,212,0.15);color:var(--top-col);border:1px solid rgba(90,180,212,0.3);">TOP</span>
+        <div class="op-tb"><h3 class="op-h3">Transform TOP</h3><div class="op-sub">translate/rotate/scale → texture</div></div>
+      </div>
+      <div class="io">
+        <div class="io-i"><span class="io-dot" style="background:var(--top-col)"></span>Вхід: 1 TOP</div>
+        <div class="io-i"><span class="io-dot" style="background:var(--top-col)"></span>Вихід: 1 TOP</div>
+      </div>
+      <div class="cols">
+        <div class="block">
+          <div class="block-lbl">Опис</div>
+          <p>2D трансформація текстури: переміщення, поворот, масштаб. Підтримує wrap modes для тайлінгу.</p>
+        </div>
+        <div class="block">
+          <div class="block-lbl">Ключові параметри</div>
+          <ul>
+            <li><strong>Translate</strong> XY — зміщення</li>
+            <li><strong>Rotate</strong> — кут у градусах</li>
+            <li><strong>Scale</strong> XY — масштаб</li>
+            <li><strong>Extend</strong> — поведінка країв</li>
+          </ul>
+        </div>
+      </div>
+      <div class="tags"><span class="tag">Transform</span><span class="tag">UV</span></div>
+      <a class="doclink" href="https://docs.derivative.ca/Transform_TOP" target="_blank">↗ docs.derivative.ca/Transform_TOP</a>
+    </div>
+
+    <div id="math-top" class="op">
+      <a class="back" href="#">↑ Повернутися</a>
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(90,180,212,0.15);color:var(--top-col);border:1px solid rgba(90,180,212,0.3);">TOP</span>
+        <div class="op-tb"><h3 class="op-h3">Math TOP</h3><div class="op-sub">pixel math → texture</div></div>
+      </div>
+      <div class="io">
+        <div class="io-i"><span class="io-dot" style="background:var(--top-col)"></span>Вхід: 1–2 TOP</div>
+        <div class="io-i"><span class="io-dot" style="background:var(--top-col)"></span>Вихід: 1 TOP</div>
+      </div>
+      <div class="cols">
+        <div class="block">
+          <div class="block-lbl">Опис</div>
+          <p>Попіксельні математичні операції: Add, Subtract, Multiply, Divide, Power, Abs, Floor, Max. Застосовуються до окремих каналів.</p>
+        </div>
+        <div class="block">
+          <div class="block-lbl">Ключові параметри</div>
+          <ul>
+            <li><strong>Operation</strong> — тип операції</li>
+            <li><strong>Mult-Add</strong> — множник + зміщення</li>
+            <li><strong>Combine</strong> — як поєднати два входи</li>
+          </ul>
+        </div>
+      </div>
+      <div class="tags"><span class="tag">Math</span><span class="tag">Pixel</span></div>
+      <a class="doclink" href="https://docs.derivative.ca/Math_TOP" target="_blank">↗ docs.derivative.ca/Math_TOP</a>
+    </div>
+
+    <div id="displace-top" class="op">
+      <a class="back" href="#">↑ Повернутися</a>
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(90,180,212,0.15);color:var(--top-col);border:1px solid rgba(90,180,212,0.3);">TOP</span>
+        <div class="op-tb"><h3 class="op-h3">Displace TOP</h3><div class="op-sub">displacement map → texture</div></div>
+      </div>
+      <div class="io">
+        <div class="io-i"><span class="io-dot" style="background:var(--top-col)"></span>Вхід 0: source TOP</div>
+        <div class="io-i"><span class="io-dot" style="background:var(--top-col)"></span>Вхід 1: displacement map</div>
+        <div class="io-i"><span class="io-dot" style="background:var(--top-col)"></span>Вихід: 1 TOP</div>
+      </div>
+      <div class="cols">
+        <div class="block">
+          <div class="block-lbl">Опис</div>
+          <p>Зміщує пікселі за картою дисплейсменту: R-канал → X, G-канал → Y. Noise TOP — ідеальне джерело для органічного руху.</p>
+        </div>
+        <div class="block">
+          <div class="block-lbl">Ключові параметри</div>
+          <ul>
+            <li><strong>Displacement</strong> — сила ефекту</li>
+            <li><strong>X/Y Scale</strong> — масштаб по осях</li>
+          </ul>
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-lbl">Мережа</div>
+        <div class="net">
+          <div class="nr"><span class="nn nn-top">Video</span><span class="na">→</span><span class="nn nn-top">Displace TOP</span><span class="na">→</span><span class="nn nn-top">Out TOP</span></div>
+          <div class="nr"><span class="nn nn-top">Noise TOP</span><span class="na">↗</span></div>
+        </div>
+      </div>
+      <div class="tags"><span class="tag">Displacement</span><span class="tag">Warp</span></div>
+      <a class="doclink" href="https://docs.derivative.ca/Displace_TOP" target="_blank">↗ docs.derivative.ca/Displace_TOP</a>
+    </div>
+
+    <div id="crop-top" class="op op-compact">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(90,180,212,0.15);color:var(--top-col);border:1px solid rgba(90,180,212,0.3);">TOP</span>
+        <div class="op-tb"><h3 class="op-h3">Crop TOP</h3><div class="op-sub">crop region → texture</div></div>
+      </div>
+      <div class="block"><div class="block-lbl">Опис</div><p>Вирізає прямокутну область. <strong>Left/Right/Bottom/Top</strong> у нормалізованих координатах (0–1) або пікселях.</p></div>
+      <a class="doclink" href="https://docs.derivative.ca/Crop_TOP" target="_blank">↗ docs.derivative.ca/Crop_TOP</a>
+    </div>
+
+    <div id="flip-top" class="op op-compact">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(90,180,212,0.15);color:var(--top-col);border:1px solid rgba(90,180,212,0.3);">TOP</span>
+        <div class="op-tb"><h3 class="op-h3">Flip TOP</h3><div class="op-sub">flip/mirror → texture</div></div>
+      </div>
+      <div class="block"><div class="block-lbl">Опис</div><p>Дзеркальне відображення. <strong>Flip X</strong>, <strong>Flip Y</strong>. Також підтримує 90°/180°/270° поворот.</p></div>
+      <a class="doclink" href="https://docs.derivative.ca/Flip_TOP" target="_blank">↗ docs.derivative.ca/Flip_TOP</a>
+    </div>
+
+    <div id="lookup-top" class="op op-compact">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(90,180,212,0.15);color:var(--top-col);border:1px solid rgba(90,180,212,0.3);">TOP</span>
+        <div class="op-tb"><h3 class="op-h3">Lookup TOP</h3><div class="op-sub">LUT color grading → texture</div></div>
+      </div>
+      <div class="block"><div class="block-lbl">Опис</div><p>LUT колорація: яскравість пікселя → UV для вибірки другої текстури. Потужний інструмент кольорової стилізації.</p></div>
+      <a class="doclink" href="https://docs.derivative.ca/Lookup_TOP" target="_blank">↗ docs.derivative.ca/Lookup_TOP</a>
+    </div>
+
+    <div id="over-top" class="op op-compact">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(90,180,212,0.15);color:var(--top-col);border:1px solid rgba(90,180,212,0.3);">TOP</span>
+        <div class="op-tb"><h3 class="op-h3">Over TOP</h3><div class="op-sub">alpha over → composite</div></div>
+      </div>
+      <div class="block"><div class="block-lbl">Опис</div><p>Спрощений alpha-over: Input 1 поверх Input 0. Швидша альтернатива Composite TOP для простого накладення.</p></div>
+      <a class="doclink" href="https://docs.derivative.ca/Over_TOP" target="_blank">↗ docs.derivative.ca/Over_TOP</a>
+    </div>
+
+    <div id="monochrome-top" class="op op-compact">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(90,180,212,0.15);color:var(--top-col);border:1px solid rgba(90,180,212,0.3);">TOP</span>
+        <div class="op-tb"><h3 class="op-h3">Monochrome TOP</h3><div class="op-sub">grayscale → texture</div></div>
+      </div>
+      <div class="block"><div class="block-lbl">Опис</div><p>Перетворює на відтінки сірого. <strong>Channel</strong>: Luminance / Average / R / G / B / A.</p></div>
+      <a class="doclink" href="https://docs.derivative.ca/Monochrome_TOP" target="_blank">↗ docs.derivative.ca/Monochrome_TOP</a>
+    </div>
+
+    <div id="hsvadjust-top" class="op op-compact">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(90,180,212,0.15);color:var(--top-col);border:1px solid rgba(90,180,212,0.3);">TOP</span>
+        <div class="op-tb"><h3 class="op-h3">HSV Adjust TOP</h3><div class="op-sub">hue/sat/val → texture</div></div>
+      </div>
+      <div class="block"><div class="block-lbl">Опис</div><p>Регулює Hue, Saturation, Value незалежно. Зручніший за Level TOP для художньої корекції.</p></div>
+      <a class="doclink" href="https://docs.derivative.ca/HSV_Adjust_TOP" target="_blank">↗ docs.derivative.ca/HSV_Adjust_TOP</a>
+    </div>
+
+    <div id="edge-top" class="op op-compact">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(90,180,212,0.15);color:var(--top-col);border:1px solid rgba(90,180,212,0.3);">TOP</span>
+        <div class="op-tb"><h3 class="op-h3">Edge TOP</h3><div class="op-sub">edge detection → texture</div></div>
+      </div>
+      <div class="block"><div class="block-lbl">Опис</div><p>Виявлення країв: Sobel, Laplacian. <strong>Type</strong> вибирає алгоритм. Результат — маска країв.</p></div>
+      <a class="doclink" href="https://docs.derivative.ca/Edge_TOP" target="_blank">↗ docs.derivative.ca/Edge_TOP</a>
+    </div>
+
+    <div id="threshold-top" class="op op-compact">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(90,180,212,0.15);color:var(--top-col);border:1px solid rgba(90,180,212,0.3);">TOP</span>
+        <div class="op-tb"><h3 class="op-h3">Threshold TOP</h3><div class="op-sub">threshold → binary mask</div></div>
+      </div>
+      <div class="block"><div class="block-lbl">Опис</div><p>Бінаризує за порогом: вище — білий, нижче — чорний. <strong>Threshold</strong> задає рівень. Для створення масок.</p></div>
+      <a class="doclink" href="https://docs.derivative.ca/Threshold_TOP" target="_blank">↗ docs.derivative.ca/Threshold_TOP</a>
+    </div>
+
+    <div id="reorder-top" class="op op-compact">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(90,180,212,0.15);color:var(--top-col);border:1px solid rgba(90,180,212,0.3);">TOP</span>
+        <div class="op-tb"><h3 class="op-h3">Reorder TOP</h3><div class="op-sub">channel reorder → texture</div></div>
+      </div>
+      <div class="block"><div class="block-lbl">Опис</div><p>Переставляє RGBA канали. Формула для кожного каналу виходу (напр. R←B). Потужно для маніпуляцій каналами.</p></div>
+      <a class="doclink" href="https://docs.derivative.ca/Reorder_TOP" target="_blank">↗ docs.derivative.ca/Reorder_TOP</a>
+    </div>
+
+    <div id="tile-top" class="op op-compact">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(90,180,212,0.15);color:var(--top-col);border:1px solid rgba(90,180,212,0.3);">TOP</span>
+        <div class="op-tb"><h3 class="op-h3">Tile TOP</h3><div class="op-sub">tile/repeat → texture</div></div>
+      </div>
+      <div class="block"><div class="block-lbl">Опис</div><p>Тайлінг текстури. <strong>Rows/Cols</strong> — кількість повторів. Корисно для seamless патернів.</p></div>
+      <a class="doclink" href="https://docs.derivative.ca/Tile_TOP" target="_blank">↗ docs.derivative.ca/Tile_TOP</a>
+    </div>
+
+    <div id="resolution-top" class="op op-compact">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(90,180,212,0.15);color:var(--top-col);border:1px solid rgba(90,180,212,0.3);">TOP</span>
+        <div class="op-tb"><h3 class="op-h3">Resolution TOP</h3><div class="op-sub">resize → texture</div></div>
+      </div>
+      <div class="block"><div class="block-lbl">Опис</div><p>Масштабує роздільну здатність. <strong>Resolution</strong> задає новий розмір, <strong>Filter</strong> — алгоритм інтерполяції.</p></div>
+      <a class="doclink" href="https://docs.derivative.ca/Resolution_TOP" target="_blank">↗ docs.derivative.ca/Resolution_TOP</a>
+    </div>
+
+    <div id="fit-top" class="op op-compact">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(90,180,212,0.15);color:var(--top-col);border:1px solid rgba(90,180,212,0.3);">TOP</span>
+        <div class="op-tb"><h3 class="op-h3">Fit TOP</h3><div class="op-sub">fit/letterbox → texture</div></div>
+      </div>
+      <div class="block"><div class="block-lbl">Опис</div><p>Вписує текстуру з letterbox, crop або stretch. Вирішує різні співвідношення сторін.</p></div>
+      <a class="doclink" href="https://docs.derivative.ca/Fit_TOP" target="_blank">↗ docs.derivative.ca/Fit_TOP</a>
+    </div>
+
+    <div id="limit-top" class="op op-compact">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(90,180,212,0.15);color:var(--top-col);border:1px solid rgba(90,180,212,0.3);">TOP</span>
+        <div class="op-tb"><h3 class="op-h3">Limit TOP</h3><div class="op-sub">clamp/loop → texture</div></div>
+      </div>
+      <div class="block"><div class="block-lbl">Опис</div><p>Обмежує піксельні значення: Clamp, Loop, Mirror. <strong>Min/Max</strong> задають діапазон.</p></div>
+      <a class="doclink" href="https://docs.derivative.ca/Limit_TOP" target="_blank">↗ docs.derivative.ca/Limit_TOP</a>
+    </div>
+
+  </div>
+
+  <!-- РЕНДЕР / 3D -->
+  <div class="cat-header">
+    <h2 class="cat-h2" style="color:var(--top-col)">Рендер / 3D</h2>
+    <p class="cat-desc">Оператори для рендерингу 3D сцен та програмованих шейдерів.</p>
+  </div>
+  <div class="ops-wrap">
+
+    <div id="render-top" class="op">
+      <a class="back" href="#">↑ Повернутися</a>
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(90,180,212,0.15);color:var(--top-col);border:1px solid rgba(90,180,212,0.3);">TOP</span>
+        <div class="op-tb"><h3 class="op-h3">Render TOP</h3><div class="op-sub">3D scene → texture — рендер 3D сцени</div></div>
+      </div>
+      <div class="io">
+        <div class="io-i"><span class="io-dot" style="background:var(--top-col)"></span>Посилається на Camera COMP + Geometry COMP</div>
+        <div class="io-i"><span class="io-dot" style="background:var(--top-col)"></span>Вихід: 1 TOP</div>
+      </div>
+      <div class="cols">
+        <div class="block">
+          <div class="block-lbl">Опис</div>
+          <p>Рендерить 3D сцену в текстуру. Центральний вузол будь-якого 3D пайплайну. Підтримує PBR матеріали, тіні, multi-pass.</p>
+        </div>
+        <div class="block">
+          <div class="block-lbl">Типові застосування</div>
+          <ul>
+            <li>Рендер партиклів/інсталяцій</li>
+            <li>3D тайтли та VFX</li>
+            <li>Depth pass для постобробки</li>
+          </ul>
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-lbl">Параметри</div>
+        <table class="pt">
+          <thead><tr><th>Параметр</th><th>Тип</th><th>Опис</th></tr></thead>
+          <tbody>
+            <tr><td>Camera</td><td>OP Path</td><td>Шлях до Camera COMP</td></tr>
+            <tr><td>Geometry</td><td>OP Path</td><td>Шлях до Geometry COMP</td></tr>
+            <tr><td>Lights</td><td>OP Path</td><td>Шлях до Light COMP</td></tr>
+            <tr><td>Background Color</td><td>RGBA</td><td>Колір фону</td></tr>
+            <tr><td>Depth Buffer</td><td>Toggle</td><td>Увімкнути буфер глибини</td></tr>
+            <tr><td>Multi-Sample</td><td>Menu</td><td>Anti-aliasing: 1x/2x/4x/8x</td></tr>
+            <tr><td>Output</td><td>Menu</td><td>Color / Depth / Normal</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="block">
+        <div class="block-lbl">Мінімальна 3D мережа</div>
+        <div class="net">
+          <div class="nr"><span class="nn nn-comp">Geometry COMP</span><span class="na">→</span><span class="nn nn-top">Render TOP</span><span class="na">→</span><span class="nn nn-top">Out TOP</span></div>
+          <div class="nr"><span class="nn nn-comp">Camera COMP</span><span class="na">↗</span><span class="nn nn-comp" style="margin-left:8px">Light COMP</span><span class="na">↗</span></div>
+        </div>
+      </div>
+      <div class="tags"><span class="tag">3D</span><span class="tag">Render</span><span class="tag">PBR</span></div>
+      <a class="doclink" href="https://docs.derivative.ca/Render_TOP" target="_blank">↗ docs.derivative.ca/Render_TOP</a>
+    </div>
+
+    <div id="glsl-top" class="op">
+      <a class="back" href="#">↑ Повернутися</a>
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(90,180,212,0.15);color:var(--top-col);border:1px solid rgba(90,180,212,0.3);">TOP</span>
+        <div class="op-tb"><h3 class="op-h3">GLSL TOP</h3><div class="op-sub">custom shader → texture — власний шейдер</div></div>
+      </div>
+      <div class="io">
+        <div class="io-i"><span class="io-dot" style="background:var(--top-col)"></span>Вхід: 0–8 TOP (як sampler2D)</div>
+        <div class="io-i"><span class="io-dot" style="background:var(--top-col)"></span>Вихід: 1 TOP</div>
+      </div>
+      <div class="cols">
+        <div class="block">
+          <div class="block-lbl">Опис</div>
+          <p>Виконує власний GLSL фрагментний шейдер для кожного пікселя. Повний доступ до GPU: raymarching, generative art, складна математика. Входи доступні як семплери.</p>
+        </div>
+        <div class="block">
+          <div class="block-lbl">Типові застосування</div>
+          <ul>
+            <li>Raymarching (SDF)</li>
+            <li>Procedural art (Shadertoy-стиль)</li>
+            <li>Власні фільтри</li>
+            <li>GPU-симуляції</li>
+          </ul>
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-lbl">Параметри</div>
+        <table class="pt">
+          <thead><tr><th>Параметр</th><th>Тип</th><th>Опис</th></tr></thead>
+          <tbody>
+            <tr><td>GLSL Version</td><td>Menu</td><td>330 / 400 / 430 / 450</td></tr>
+            <tr><td>Output</td><td>Menu</td><td>Кількість вихідних буферів (MRT)</td></tr>
+            <tr><td>Uniforms</td><td>Table</td><td>Кастомні uniform-змінні</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="tip"><strong>Підказка</strong>Вхідні TOPs: <code>sTD2DInputs[0]</code>. Координати: <code>vUV.st</code>. Час: <code>uTDGeneral.sampleRate</code>.</div>
+      <div class="tags"><span class="tag">GLSL</span><span class="tag">Shader</span><span class="tag">GPU</span></div>
+      <a class="doclink" href="https://docs.derivative.ca/GLSL_TOP" target="_blank">↗ docs.derivative.ca/GLSL_TOP</a>
+    </div>
+
+    <div id="glslmulti-top" class="op op-compact">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(90,180,212,0.15);color:var(--top-col);border:1px solid rgba(90,180,212,0.3);">TOP</span>
+        <div class="op-tb"><h3 class="op-h3">GLSL Multi TOP</h3><div class="op-sub">multi-pass shader → textures</div></div>
+      </div>
+      <div class="block"><div class="block-lbl">Опис</div><p>Багатопрохідний шейдер (MRT). До 8 вихідних текстур з одного шейдера. Для G-buffer та складних симуляцій.</p></div>
+      <a class="doclink" href="https://docs.derivative.ca/GLSL_Multi_TOP" target="_blank">↗ docs.derivative.ca/GLSL_Multi_TOP</a>
+    </div>
+
+  </div>
+
+  <!-- ВІДЕО / IO -->
+  <div class="cat-header">
+    <h2 class="cat-h2" style="color:var(--top-col)">Відео та Введення/Виведення</h2>
+    <p class="cat-desc">Завантаження відео, захоплення, зворотній зв'язок та виведення.</p>
+  </div>
+  <div class="ops-wrap">
+
+    <div id="moviefilein-top" class="op">
+      <a class="back" href="#">↑ Повернутися</a>
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(90,180,212,0.15);color:var(--top-col);border:1px solid rgba(90,180,212,0.3);">TOP</span>
+        <div class="op-tb"><h3 class="op-h3">Movie File In TOP</h3><div class="op-sub">video/image file → texture</div></div>
+      </div>
+      <div class="io">
+        <div class="io-i"><span class="io-dot" style="background:var(--top-col)"></span>Вхід: 0</div>
+        <div class="io-i"><span class="io-dot" style="background:var(--top-col)"></span>Вихід: 1 TOP</div>
+      </div>
+      <div class="cols">
+        <div class="block">
+          <div class="block-lbl">Опис</div>
+          <p>Завантажує та відтворює відеофайли (MP4, MOV, HAP, PNG-seq) або зображення (PNG, JPG, EXR). Підтримує цикл, реверс, кешування в RAM.</p>
+        </div>
+        <div class="block">
+          <div class="block-lbl">Типові застосування</div>
+          <ul>
+            <li>VJ контент-відтворення</li>
+            <li>Фонові відео-петлі</li>
+            <li>HAP для великих резолюцій</li>
+          </ul>
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-lbl">Параметри</div>
+        <table class="pt">
+          <thead><tr><th>Параметр</th><th>Тип</th><th>Опис</th></tr></thead>
+          <tbody>
+            <tr><td>File</td><td>File Path</td><td>Шлях до файлу</td></tr>
+            <tr><td>Play Mode</td><td>Menu</td><td>Locked to Timeline / Independent / Specify Index</td></tr>
+            <tr><td>Speed</td><td>Float</td><td>Швидкість (від'ємне = реверс)</td></tr>
+            <tr><td>Loop</td><td>Toggle</td><td>Зациклити відтворення</td></tr>
+            <tr><td>Preload</td><td>Toggle</td><td>Кешувати в RAM</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="tags"><span class="tag">Video</span><span class="tag">Playback</span><span class="tag">HAP</span></div>
+      <a class="doclink" href="https://docs.derivative.ca/Movie_File_In_TOP" target="_blank">↗ docs.derivative.ca/Movie_File_In_TOP</a>
+    </div>
+
+    <div id="feedback-top" class="op">
+      <a class="back" href="#">↑ Повернутися</a>
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(90,180,212,0.15);color:var(--top-col);border:1px solid rgba(90,180,212,0.3);">TOP</span>
+        <div class="op-tb"><h3 class="op-h3">Feedback TOP</h3><div class="op-sub">frame delay loop → texture — зворотній зв'язок</div></div>
+      </div>
+      <div class="io">
+        <div class="io-i"><span class="io-dot" style="background:var(--top-col)"></span>Вхід: Target TOP</div>
+        <div class="io-i"><span class="io-dot" style="background:var(--top-col)"></span>Вихід: попередній кадр</div>
+      </div>
+      <div class="cols">
+        <div class="block">
+          <div class="block-lbl">Опис</div>
+          <p>Зберігає попередній кадр для використання в поточному. Ключовий оператор для trailing ефектів, cellular automata та симуляцій.</p>
+        </div>
+        <div class="block">
+          <div class="block-lbl">Типові застосування</div>
+          <ul>
+            <li>Хвостовий ефект (trail)</li>
+            <li>Cellular automata</li>
+            <li>Reaction-diffusion</li>
+            <li>Motion blur накопиченням</li>
+          </ul>
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-lbl">Trail мережа</div>
+        <div class="net">
+          <div class="nr"><span class="nn nn-top">Source</span><span class="na">→</span><span class="nn nn-top">Composite (Over)</span><span class="na">→</span><span class="nn nn-top">Level TOP</span><span class="na">→</span><span class="nn nn-top">Out TOP</span></div>
+          <div class="nr"><span class="nn nn-top">Feedback TOP</span><span class="na">↗</span><span class="nl">(Target=Out TOP)</span></div>
+        </div>
+      </div>
+      <div class="tags"><span class="tag">Feedback</span><span class="tag">Trail</span><span class="tag">Simulation</span></div>
+      <a class="doclink" href="https://docs.derivative.ca/Feedback_TOP" target="_blank">↗ docs.derivative.ca/Feedback_TOP</a>
+    </div>
+
+    <div id="null-top" class="op op-compact">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(90,180,212,0.15);color:var(--top-col);border:1px solid rgba(90,180,212,0.3);">TOP</span>
+        <div class="op-tb"><h3 class="op-h3">Null TOP</h3><div class="op-sub">passthrough → texture</div></div>
+      </div>
+      <div class="block"><div class="block-lbl">Опис</div><p>Прозорий прохідний оператор. Точка підключення для організації мережі без обчислень.</p></div>
+      <a class="doclink" href="https://docs.derivative.ca/Null_TOP" target="_blank">↗ docs.derivative.ca/Null_TOP</a>
+    </div>
+
+    <div id="out-top" class="op op-compact">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(90,180,212,0.15);color:var(--top-col);border:1px solid rgba(90,180,212,0.3);">TOP</span>
+        <div class="op-tb"><h3 class="op-h3">Out TOP</h3><div class="op-sub">network output → texture</div></div>
+      </div>
+      <div class="block"><div class="block-lbl">Опис</div><p>Позначає вихід мережі компонента. Батьківський COMP бачить цю текстуру як вихід.</p></div>
+      <a class="doclink" href="https://docs.derivative.ca/Out_TOP" target="_blank">↗ docs.derivative.ca/Out_TOP</a>
+    </div>
+
+    <div id="select-top" class="op op-compact">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(90,180,212,0.15);color:var(--top-col);border:1px solid rgba(90,180,212,0.3);">TOP</span>
+        <div class="op-tb"><h3 class="op-h3">Select TOP</h3><div class="op-sub">reference operator → texture</div></div>
+      </div>
+      <div class="block"><div class="block-lbl">Опис</div><p>Посилається на інший TOP за шляхом без дроту. <strong>TOP</strong> параметр задає джерело.</p></div>
+      <a class="doclink" href="https://docs.derivative.ca/Select_TOP" target="_blank">↗ docs.derivative.ca/Select_TOP</a>
+    </div>
+
+    <div id="switch-top" class="op op-compact">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(90,180,212,0.15);color:var(--top-col);border:1px solid rgba(90,180,212,0.3);">TOP</span>
+        <div class="op-tb"><h3 class="op-h3">Switch TOP</h3><div class="op-sub">input selector → texture</div></div>
+      </div>
+      <div class="block"><div class="block-lbl">Опис</div><p>Перемикач між кількома входами. <strong>Index</strong> вибирає активний (0-based). Підтримує інтерполяцію між входами.</p></div>
+      <a class="doclink" href="https://docs.derivative.ca/Switch_TOP" target="_blank">↗ docs.derivative.ca/Switch_TOP</a>
+    </div>
+
+    <div id="cache-top" class="op op-compact">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(90,180,212,0.15);color:var(--top-col);border:1px solid rgba(90,180,212,0.3);">TOP</span>
+        <div class="op-tb"><h3 class="op-h3">Cache TOP</h3><div class="op-sub">frame cache → texture</div></div>
+      </div>
+      <div class="block"><div class="block-lbl">Опис</div><p>Зберігає послідовність кадрів у RAM/GPU. <strong>Cache Size</strong> — кількість кадрів, <strong>Index</strong> — який виводити.</p></div>
+      <a class="doclink" href="https://docs.derivative.ca/Cache_TOP" target="_blank">↗ docs.derivative.ca/Cache_TOP</a>
+    </div>
+
+    <div id="videodevicein-top" class="op op-compact">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(90,180,212,0.15);color:var(--top-col);border:1px solid rgba(90,180,212,0.3);">TOP</span>
+        <div class="op-tb"><h3 class="op-h3">Video Device In TOP</h3><div class="op-sub">camera/capture card → texture</div></div>
+      </div>
+      <div class="block"><div class="block-lbl">Опис</div><p>Захоплення з webcam або карт (AJA, Blackmagic). <strong>Device</strong> вибирає джерело, <strong>Resolution/FPS</strong> — режим.</p></div>
+      <a class="doclink" href="https://docs.derivative.ca/Video_Device_In_TOP" target="_blank">↗ docs.derivative.ca/Video_Device_In_TOP</a>
+    </div>
+
+    <div id="videodeviceout-top" class="op op-compact">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(90,180,212,0.15);color:var(--top-col);border:1px solid rgba(90,180,212,0.3);">TOP</span>
+        <div class="op-tb"><h3 class="op-h3">Video Device Out TOP</h3><div class="op-sub">texture → output device</div></div>
+      </div>
+      <div class="block"><div class="block-lbl">Опис</div><p>Виведення на SDI/HDMI через карту захоплення. Налаштування аналогічні Video Device In TOP.</p></div>
+      <a class="doclink" href="https://docs.derivative.ca/Video_Device_Out_TOP" target="_blank">↗ docs.derivative.ca/Video_Device_Out_TOP</a>
+    </div>
+
+    <div id="ndi-top" class="op op-compact">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(90,180,212,0.15);color:var(--top-col);border:1px solid rgba(90,180,212,0.3);">TOP</span>
+        <div class="op-tb"><h3 class="op-h3">NDI In / NDI Out TOP</h3><div class="op-sub">NDI network stream</div></div>
+      </div>
+      <div class="block"><div class="block-lbl">Опис</div><p><strong>NDI In</strong> — отримання відеопотоку NDI по мережі. <strong>NDI Out</strong> — трансляція. Для multicam та колаборації між системами.</p></div>
+      <a class="doclink" href="https://docs.derivative.ca/NDI_In_TOP" target="_blank">↗ docs.derivative.ca/NDI_In_TOP</a>
+    </div>
+
+    <div id="syphon-top" class="op op-compact">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(90,180,212,0.15);color:var(--top-col);border:1px solid rgba(90,180,212,0.3);">TOP</span>
+        <div class="op-tb"><h3 class="op-h3">Syphon/Spout In/Out TOP</h3><div class="op-sub">inter-app texture sharing</div></div>
+      </div>
+      <div class="block"><div class="block-lbl">Опис</div><p>Обмін текстурами між програмами: Syphon (macOS) / Spout (Windows). Підключається до Resolume, MadMapper, Processing тощо без компресії.</p></div>
+      <a class="doclink" href="https://docs.derivative.ca/Syphon_Spout_In_TOP" target="_blank">↗ docs.derivative.ca/Syphon_Spout_In_TOP</a>
+    </div>
+
+    <div id="moviefileout-top" class="op op-compact">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(90,180,212,0.15);color:var(--top-col);border:1px solid rgba(90,180,212,0.3);">TOP</span>
+        <div class="op-tb"><h3 class="op-h3">Movie File Out TOP</h3><div class="op-sub">texture → video file</div></div>
+      </div>
+      <div class="block"><div class="block-lbl">Опис</div><p>Записує потік у відеофайл (HAP, H.264, ProRes). <strong>File</strong>, <strong>Codec</strong>, <strong>Record</strong> (pulse).</p></div>
+      <a class="doclink" href="https://docs.derivative.ca/Movie_File_Out_TOP" target="_blank">↗ docs.derivative.ca/Movie_File_Out_TOP</a>
+    </div>
+
+  </div>
+
+  <!-- АНАЛІЗ -->
+  <div class="cat-header">
+    <h2 class="cat-h2" style="color:var(--top-col)">Аналіз та передача даних</h2>
+    <p class="cat-desc">Аналіз текстур та обмін між системами операторів.</p>
+  </div>
+  <div class="ops-wrap">
+
+    <div id="analyze-top" class="op op-compact">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(90,180,212,0.15);color:var(--top-col);border:1px solid rgba(90,180,212,0.3);">TOP</span>
+        <div class="op-tb"><h3 class="op-h3">Analyze TOP</h3><div class="op-sub">pixel stats → 1px texture</div></div>
+      </div>
+      <div class="block"><div class="block-lbl">Опис</div><p>Агрегує пікселі: Average, Min, Max, Sum по каналах у 1-піксельну текстуру. Через CHOP отримуємо числові значення яскравості.</p></div>
+      <a class="doclink" href="https://docs.derivative.ca/Analyze_TOP" target="_blank">↗ docs.derivative.ca/Analyze_TOP</a>
+    </div>
+
+    <div id="histogram-top" class="op op-compact">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(90,180,212,0.15);color:var(--top-col);border:1px solid rgba(90,180,212,0.3);">TOP</span>
+        <div class="op-tb"><h3 class="op-h3">Histogram TOP</h3><div class="op-sub">histogram → texture</div></div>
+      </div>
+      <div class="block"><div class="block-lbl">Опис</div><p>Гістограма яскравості/кольору як 256-піксельна текстура. Для нормалізації та аналізу відео.</p></div>
+      <a class="doclink" href="https://docs.derivative.ca/Histogram_TOP" target="_blank">↗ docs.derivative.ca/Histogram_TOP</a>
+    </div>
+
+    <div id="choptotop-top" class="op op-compact">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(90,180,212,0.15);color:var(--top-col);border:1px solid rgba(90,180,212,0.3);">TOP</span>
+        <div class="op-tb"><h3 class="op-h3">CHOP to TOP</h3><div class="op-sub">CHOP data → texture</div></div>
+      </div>
+      <div class="block"><div class="block-lbl">Опис</div><p>Канали CHOP → пікселі текстури. Семпл CHOP = піксель X, канал = рядок Y. Для передачі даних у шейдери.</p></div>
+      <a class="doclink" href="https://docs.derivative.ca/CHOP_to_TOP" target="_blank">↗ docs.derivative.ca/CHOP_to_TOP</a>
+    </div>
+
+    <div id="toptochop-top" class="op op-compact">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(90,180,212,0.15);color:var(--top-col);border:1px solid rgba(90,180,212,0.3);">TOP</span>
+        <div class="op-tb"><h3 class="op-h3">TOP to CHOP</h3><div class="op-sub">texture → CHOP channels</div></div>
+      </div>
+      <div class="block"><div class="block-lbl">Опис</div><p>Читає пікселі → канали CHOP. Дорога операція (GPU→CPU). Для аналізу кольору та мостів даних.</p></div>
+      <a class="doclink" href="https://docs.derivative.ca/TOP_to_CHOP" target="_blank">↗ docs.derivative.ca/TOP_to_CHOP</a>
+    </div>
+
+    <div id="dattotop-top" class="op op-compact">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(90,180,212,0.15);color:var(--top-col);border:1px solid rgba(90,180,212,0.3);">TOP</span>
+        <div class="op-tb"><h3 class="op-h3">DAT to TOP</h3><div class="op-sub">DAT table → texture</div></div>
+      </div>
+      <div class="block"><div class="block-lbl">Опис</div><p>Таблиця DAT → текстура. Числові значення комірок → пікселі. Для передачі масивів даних у шейдер.</p></div>
+      <a class="doclink" href="https://docs.derivative.ca/DAT_to_TOP" target="_blank">↗ docs.derivative.ca/DAT_to_TOP</a>
+    </div>
+
+    <div id="canvas-top" class="op op-compact">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(90,180,212,0.15);color:var(--top-col);border:1px solid rgba(90,180,212,0.3);">TOP</span>
+        <div class="op-tb"><h3 class="op-h3">Canvas TOP</h3><div class="op-sub">draw operations → texture</div></div>
+      </div>
+      <div class="block"><div class="block-lbl">Опис</div><p>Процедурне малювання через Python або вбудовані примітиви. Накопичує між кадрами.</p></div>
+      <a class="doclink" href="https://docs.derivative.ca/Canvas_TOP" target="_blank">↗ docs.derivative.ca/Canvas_TOP</a>
+    </div>
+
+    <div id="warp-top" class="op op-compact">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(90,180,212,0.15);color:var(--top-col);border:1px solid rgba(90,180,212,0.3);">TOP</span>
+        <div class="op-tb"><h3 class="op-h3">Warp TOP</h3><div class="op-sub">mesh warp → texture</div></div>
+      </div>
+      <div class="block"><div class="block-lbl">Опис</div><p>Деформує через контрольну сітку. Для проекційного маппінгу та корекції дисторсії лінз.</p></div>
+      <a class="doclink" href="https://docs.derivative.ca/Warp_TOP" target="_blank">↗ docs.derivative.ca/Warp_TOP</a>
+    </div>
+
+    <div id="renderselect-top" class="op op-compact">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(90,180,212,0.15);color:var(--top-col);border:1px solid rgba(90,180,212,0.3);">TOP</span>
+        <div class="op-tb"><h3 class="op-h3">Render Select TOP</h3><div class="op-sub">render pass selector → texture</div></div>
+      </div>
+      <div class="block"><div class="block-lbl">Опис</div><p>Обирає конкретний пас Render TOP (Depth, Normal, Color, Custom). Для багатопасового рендерингу.</p></div>
+      <a class="doclink" href="https://docs.derivative.ca/Render_Select_TOP" target="_blank">↗ docs.derivative.ca/Render_Select_TOP</a>
+    </div>
+
+    <div id="screengrab-top" class="op op-compact">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(90,180,212,0.15);color:var(--top-col);border:1px solid rgba(90,180,212,0.3);">TOP</span>
+        <div class="op-tb"><h3 class="op-h3">Screen Grab TOP</h3><div class="op-sub">screen capture → texture</div></div>
+      </div>
+      <div class="block"><div class="block-lbl">Опис</div><p>Захоплює екран/вікно як текстуру. <strong>Monitor</strong> вибирає екран, <strong>Window</strong> — конкретне вікно.</p></div>
+      <a class="doclink" href="https://docs.derivative.ca/Screen_Grab_TOP" target="_blank">↗ docs.derivative.ca/Screen_Grab_TOP</a>
+    </div>
+
+    <div id="kinect-top" class="op op-compact">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(90,180,212,0.15);color:var(--top-col);border:1px solid rgba(90,180,212,0.3);">TOP</span>
+        <div class="op-tb"><h3 class="op-h3">Kinect Azure TOP</h3><div class="op-sub">depth sensor → texture</div></div>
+      </div>
+      <div class="block"><div class="block-lbl">Опис</div><p>Захоплення з Kinect Azure: Color, Depth, IR, Body Index. <strong>Output</strong> вибирає тип потоку.</p></div>
+      <a class="doclink" href="https://docs.derivative.ca/Kinect_Azure_TOP" target="_blank">↗ docs.derivative.ca/Kinect_Azure_TOP</a>
+    </div>
+
+    <div id="pointfilein-top" class="op op-compact">
+      <div class="op-head">
+        <span class="op-badge" style="background:rgba(90,180,212,0.15);color:var(--top-col);border:1px solid rgba(90,180,212,0.3);">TOP</span>
+        <div class="op-tb"><h3 class="op-h3">Point File In TOP</h3><div class="op-sub">point cloud → texture</div></div>
+      </div>
+      <div class="block"><div class="block-lbl">Опис</div><p>Хмара точок (.ply, .xyz) → текстура для GPU. Кожен рядок текстури — XYZ координати точки.</p></div>
+      <a class="doclink" href="https://docs.derivative.ca/Point_File_In_TOP" target="_blank">↗ docs.derivative.ca/Point_File_In_TOP</a>
+    </div>
+
+  </div>
+
+  <footer class="footer">
+    <span>TD Довідник — TouchDesigner українською</span>
+    <span><a href="https://docs.derivative.ca" target="_blank">docs.derivative.ca</a></span>
+  </footer>
+</main></div></body></html>
